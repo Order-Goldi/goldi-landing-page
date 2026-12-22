@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldi · Landing page concepts</title>
+<link rel="icon" href="assets/brand/goldi-logo.svg">
+<link rel="stylesheet" href="shared/goldi.css">
+<style>
+  body { background: var(--cream); color: var(--black); }
+  .wrap { width: min(1240px, 92vw); margin: 0 auto; }
+  header { padding: 56px 0 40px; display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; }
+  header .g-logo { font-size: 34px; }
+  h1 { font-size: clamp(2.6rem, 5vw, 4.6rem); letter-spacing: -.045em; line-height: .95; margin: 22px 0 0; }
+  header p { max-width: 30em; font-size: 17px; line-height: 1.5; color: #555; margin: 0; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .card { background: #fff; border-radius: 28px; overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 20px 40px -30px rgba(0,0,0,.4); transition: transform .4s var(--ease-spring), box-shadow .4s; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.5); }
+  .thumb { aspect-ratio: 16 / 10; overflow: hidden; background: #eee; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease-out); }
+  .card:hover .thumb img { transform: scale(1.04); }
+  .body { padding: 24px 26px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .letter { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font-weight: 700; font-size: 18px; }
+  .a .letter { background: var(--yellow); } .b .letter { background: var(--green); color: var(--yellow); } .c .letter { background: var(--orange); color: #fff; }
+  h2 { margin: 0; font-size: 28px; letter-spacing: -.03em; }
+  .vibe { margin: 0; color: #555; font-size: 16px; line-height: 1.5; }
+  ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; }
+  li { display: flex; gap: 10px; align-items: baseline; }
+  li b { flex: none; font-size: 12px; background: var(--cream); border-radius: 6px; padding: 3px 6px; min-width: 30px; text-align: center; }
+  .open { margin-top: auto; padding-top: 10px; font-weight: 700; }
+  .notes { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; margin: 46px 0 90px; }
+  .box { background: #fff; border-radius: 24px; padding: 28px 30px; }
+  .box h3 { margin: 0 0 12px; font-size: 20px; letter-spacing: -.02em; }
+  .box p, .box li { font-size: 15px; line-height: 1.55; color: #444; }
+  .box ul { gap: 8px; }
+  .box li::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); transform: translateY(-2px); }
+  .box.dark { background: var(--black); color: #fff; }
+  .box.dark p { color: #ddd; }
+  kbd { background: #eee; border-radius: 5px; padding: 1px 6px; font-family: inherit; font-size: 13px; }
+  .box.dark kbd { background: #333; color: #fff; }
+  .eg { display: block; background: #2a2a2a; border-radius: 12px; padding: 12px 14px; margin-top: 12px; font-size: 15px; color: var(--yellow); }
+  @media (max-width: 960px) { .cards, .notes { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <span class="g-logo"></span>
+      <h1>Landing page concepts,<br>ready for critique.</h1>
+    </div>
+    <p>Three directions for a new Goldi homepage. Every phone shows the real guest app (screen recordings and screenshots from the dev explorer), and every photo is real stock photography. No AI imagery anywhere.</p>
+  </header>
+
+  <div class="cards">
+    <a class="card a" href="concept-a-story/">
+      <div class="thumb"><img src="assets/hub/concept-a-story.jpg" alt="Concept A preview"></div>
+      <div class="body">
+        <span class="letter">A</span>
+        <h2>Your Menu, Your Way</h2>
+        <p class="vibe">Warm, playful and editorial, in Goldi's cream, yellow and orange. Tells the story as you scroll, with real recordings running throughout.</p>
+        <ul>
+          <li><b>A1</b>Hero: “One table. Every kind of eater.” beside a round photo of a full table, with a note on each plate and the rotating “Keto &amp; hates olives?” Sorted. “Book a demo” scrolls to the receipt footer, fully printed; “See it in action” jumps to A5b. No nav bar: a yellow logo on the page, and a Book a demo button that follows you</li>
+          <li><b>A2</b>Tilted marquee of real diet and allergen icons</li>
+          <li><b>A4</b>How it works: three looping phones side by side; on phones, one centred phone that pans as you scroll (HW-2)</li>
+          <li><b>A3</b>Full-width partner logo carousel: official logos of the 7 live hospitality clients</li>
+          <li><b>A5b</b>Try it yourself: the C3 build-a-menu demo, in A's style. On paper turns the whole card over to a marked-up menu (sorry, chef!)</li>
+          <li><b>A5</b>Tell your server: a moving wall of notes on green, every swap saying what it replaces (TS-3)</li>
+          <li><b>A10</b>Same table, same night: as you scroll on, the left check crumples into a ball and the right one lands on a ticket spike (CK-2)</li>
+          <li><b>A7</b>Eater cards that slide sideways as you scroll</li>
+          <li><b>A8</b>Good for the table: benefits on moving paper tickets</li>
+          <li><b>A9</b>Check, please: the demo form on a printed receipt, as the footer (CK-1B)</li>
+        </ul>
+        <span class="open">Open concept A →</span>
+      </div>
+    </a>
+    <a class="card b" href="concept-b-golden-hour/">
+      <div class="thumb"><img src="assets/hub/concept-b-golden-hour.jpg" alt="Concept B preview"></div>
+      <div class="body">
+        <span class="letter">B</span>
+        <h2>Golden Hour</h2>
+        <p class="vibe">Dark, cinematic and premium, aimed at hotels and resorts. Serif headlines, full-bleed photography and gold accents.</p>
+        <ul>
+          <li><b>B1</b>Ken Burns slideshow hero with story-style progress bars</li>
+          <li><b>B4</b>Horizontal “guest journey”: pool, room, restaurant, server</li>
+          <li><b>B5</b>Drag slider: the real Circa 55 menu, full vs. personalized</li>
+          <li><b>B6</b>Benefits list where photos follow your cursor</li>
+          <li><b>B3, B7</b>Manifesto with photo “pills”, photo gallery marquee</li>
+        </ul>
+        <span class="open">Open concept B →</span>
+      </div>
+    </a>
+    <a class="card c" href="concept-c-playground/">
+      <div class="thumb"><img src="assets/hub/concept-c-playground.jpg" alt="Concept C preview"></div>
+      <div class="body">
+        <span class="letter">C</span>
+        <h2>Playground</h2>
+        <p class="vibe">Bold, bright and hands-on. Chunky shapes and hard shadows, and almost everything can be clicked, dragged or thrown.</p>
+        <ul>
+          <li><b>C1</b>“Picky? Perfect.” hero with food you can throw around</li>
+          <li><b>C3</b>Build-a-menu demo: tap diets and avoids, watch the menu rewrite</li>
+          <li><b>C4</b>Three real recordings side by side</li>
+          <li><b>C6</b>Flip cards for the restaurant benefits</li>
+          <li><b>C7</b>CTA that bursts confetti made of Goldi's diet icons</li>
+        </ul>
+        <span class="open">Open concept C →</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="notes">
+    <div class="box dark">
+      <h3>How to give feedback</h3>
+      <p>On any concept, press <kbd>T</kbd> to label every section (B and C also have a <b>Section tags</b> button in their bottom bar; A no longer has the bar). Then mix and match freely:</p>
+      <span class="eg">“A1 hero, then B5 slider, then C3 playground, all in B's colors. Drop A2.”</span>
+      <p style="margin-top:14px">The bottom bar also jumps between concepts. It's critique scaffolding and won't ship.</p>
+    </div>
+    <div class="box">
+      <h3>Real vs. placeholder</h3>
+      <ul>
+        <li>Real: phone recordings and screenshots, captured from the dev guest app (Circa 55) on 20 Dec 2026.</li>
+        <li>Real: logo, Visuelt Pro font, colors and diet/allergen icons, copied from explorer-app.</li>
+        <li>Stock: Unsplash photos (free license, all uploaded before 2022, before AI image tools). Hotlinked for now.</li>
+        <li>Partner logos: concept A’s A3 shows the seven live hospitality clients’ official logos, loaded from each brand’s site (B and C still use placeholder wordmarks). Sources and variants are on the <a href="partner-logos.html">partner logo review sheet</a>.</li>
+        <li>Demo only: the “Sample Bistro” menu (C3 and A5b) and its allergen tags are invented for the interaction.</li>
+        <li>Section iterations: three takes each on concept A’s How it works (A4), Tell your server (A5) and Built for… everyone (A6), labelled HW-1…EV-3. HW-2 and TS-3 are now in concept A and A6 is removed; all nine takes are still on the <a href="concept-a-iterations/">section iterations page</a>.</li>
+        <li>New: four takes each on concept A’s hero (HE-1…4) and For restaurants &amp; hotels (RH-1…4) are on the <a href="concept-a-options/">options page</a>. Round 2, with three new versions each of HE-3 and RH-4, is <a href="concept-a-options-2/">here</a>. RH-4C is now concept A’s A8.</li>
+        <li>Round 3, with three new heroes (HE-5…7) and new uses for the two other checks (CK-1, CK-2), is <a href="concept-a-options-3/">here</a>. CK-2 is now concept A’s A10.</li>
+        <li>Round 4, with four heroes close to HE-3 (HE-3D…G) and a refined CK-1, is <a href="concept-a-options-4/">here</a>.</li>
+        <li>Round 5, with four candlelight heroes (CL-1…4, since dropped) and CK-1’s check ripping sideways off the printer, is <a href="concept-a-options-5/">here</a>.</li>
+        <li>Newest: round 12, with six headers to replace “Order up.” above the ticket rail (HD-1…6), is <a href="concept-a-options-12/">here</a>. HD-1 is now in concept A.</li>
+        <li>Round 11, concept A with five ways to handle the top nav, including none at all (NV-1…5), is <a href="concept-a-options-11/">here</a>. NV-3 is now in concept A.</li>
+        <li>Round 10, with three versions of Try it yourself where the whole card turns over to paper and you can draw with the red pen (FL-1 Same card, on paper, FL-2 One big menu, FL-3 The placemat), is <a href="concept-a-options-10/">here</a>. HX-2 is now concept A’s hero, and FL-2, redrawn like TY-3, is its Try it yourself.</li>
+        <li>Round 9, with the scribbled paper menu built into the original Try it yourself four ways (SM-1 Flip the card, SM-2 Flip the phone, SM-3 Behind the phone, SM-4 Peel the corner) and Garden toast without the dark layer (HX-1…3), is <a href="concept-a-options-9/">here</a>.</li>
+        <li>Round 8, with four new takes on Try it yourself (TY-1 Stickers, TY-2 Finish the sentence, TY-3 Put the red pen down, TY-4 Spin up a guest) and HE-3 on six tables with people at them (HE-3V, P, Q, W, X, Y), is <a href="concept-a-options-8/">here</a>. The receipt with the red pen and the bowls stamp is now concept A’s footer.</li>
+        <li>Round 7, with four error states (ER-1…4) and four “Got it” stamps (ST-1…4) for the register receipt, plus HE-3 on seven fuller tables (HE-3N…T), is <a href="concept-a-options-7/">here</a>.</li>
+        <li>Round 6, with six earlier hero photos (HE-3H…M) and four looks for the check (CK-1A…D), is <a href="concept-a-options-6/">here</a>.</li>
+        <li>To check: the “17 diets / 28 foods to avoid” counts come from the prod onboarding on 3 Dec.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

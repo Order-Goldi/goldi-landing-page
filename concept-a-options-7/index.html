@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldi · Concept A · Receipt errors, stamps and fuller tables</title>
+<link rel="icon" href="../assets/brand/goldi-logo.svg">
+<link rel="stylesheet" href="../shared/goldi.css">
+<style>
+  /* Review page, round 7: the register receipt (CK-1B) with four error states (ER-1…4) and four stamps (ST-1…4), and HE-3 on fuller tables (HE-3N…). Local only. */
+  body { background: var(--cream); color: var(--black); overflow-x: clip; }
+  .wrap { width: min(1240px, 92vw); margin: 0 auto; }
+  h1, h2, h3, h4, p { margin: 0; }
+  .label { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a857a; }
+  [id] { scroll-margin-top: 76px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; cursor: pointer; text-decoration: none; font: 700 16px/1 'Visuelt Pro', sans-serif; padding: 17px 26px; border-radius: 999px; white-space: nowrap; transition: transform .25s var(--ease-spring), box-shadow .25s; }
+  .btn:hover { transform: translateY(-2px) scale(1.03); }
+  .btn.primary { background: var(--orange); color: #fff; box-shadow: 0 10px 24px -10px rgba(254,129,84,.9); }
+  .btn.dark { background: var(--black); color: #fff; }
+  .btn.light { background: var(--cream); color: var(--black); }
+  .btn.ghost { box-shadow: inset 0 0 0 2px currentColor; }
+  .btn.small { padding: 12px 20px; font-size: 14px; }
+  .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+  /* ---------- review chrome ---------- */
+  .rv { position: sticky; top: 0; z-index: 90; background: rgba(248,245,235,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(19,19,19,.08); }
+  .rv .wrap { height: 76px; display: flex; align-items: center; gap: 22px; }
+  .rv .g-logo { font-size: 28px; }
+  .rv .ttl { font-weight: 700; font-size: 14px; background: var(--black); color: var(--yellow); padding: 7px 12px; border-radius: 9px; white-space: nowrap; }
+  .rv nav { display: flex; gap: 4px; margin-left: auto; }
+  .rv nav a { text-decoration: none; font-weight: 700; font-size: 14px; padding: 9px 11px; border-radius: 999px; white-space: nowrap; }
+  .rv nav a:hover { background: rgba(19,19,19,.07); }
+  .rv nav span { width: 1px; background: rgba(19,19,19,.16); margin: 4px 8px; }
+  .rv .back { font-size: 14px; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--black); white-space: nowrap; }
+  .intro { padding: 70px 0 60px; }
+  .intro h1 { font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: .95; letter-spacing: -.045em; margin: 0 0 18px; }
+  .intro p { font-size: 19px; line-height: 1.5; color: #555; max-width: 40em; }
+  .grp { padding: 100px 0 40px; }
+  .grp .hint { font-size: 19px; color: #555; margin-top: 14px; }
+  .grp h2 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -.04em; }
+  .ib { background: var(--black); color: #fff; position: relative; z-index: 5; }
+  .ib .wrap { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 12px 0; flex-wrap: wrap; }
+  .ib-id { font-weight: 700; font-size: 14px; color: var(--black); background: var(--yellow); padding: 6px 11px; border-radius: 8px; }
+  .ib b { font-size: 17px; }
+  .ib .what { color: #c9c4b6; font-size: 15px; line-height: 1.4; flex: 1 1 380px; }
+  .outro { padding: 110px 0 140px; text-align: center; }
+  .outro h2 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); letter-spacing: -.04em; line-height: 1; margin: 0 0 16px; }
+  .outro p { font-size: 19px; color: #555; max-width: 36em; margin: 0 auto; line-height: 1.5; }
+  @media (max-width: 1000px) { .rv .ttl { display: none; } }
+  @media (max-width: 760px) { .rv nav { overflow-x: auto; margin-left: 0; scrollbar-width: none; } .rv .back { display: none; } .rv .wrap { gap: 12px; } .intro { padding: 44px 0 40px; } .grp { padding: 70px 0 30px; } }
+
+  .navx { position: relative; z-index: 20; width: 100%; }
+  .navx .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .navx .g-logo { font-size: 30px; }
+  .navx ul { display: flex; gap: 34px; list-style: none; margin: 0; padding: 0; font-weight: 500; font-size: 15px; }
+  @media (max-width: 900px) { .navx ul { display: none; } }
+
+  .hx { position: relative; overflow: hidden; height: max(640px, calc(100vh - 76px)); display: flex; flex-direction: column; isolation: isolate; }
+  .hx h1 { font-weight: 700; letter-spacing: -.045em; line-height: .95; }
+  @media (max-width: 1240px) { .rv .ttl { display: none; } .rv nav a { padding: 9px 7px; font-size: 13px; } }
+
+  /* ====================================================================
+     HE-3 · One table, fuller tables
+     ==================================================================== */
+  .he3 { color: var(--cream); background: var(--bgc, #1d120b); container-type: size; }
+  .he3 .navx { width: 100%; }
+  .tbl { position: absolute; z-index: -1; left: 50%; top: -2cqh; width: var(--w, max(103cqw, 166cqh)); aspect-ratio: var(--ar, 3 / 2); transform: translate(calc(-50% + var(--sx, 0px) + var(--mx, 0px)), calc(var(--sy, 0px) + var(--my, 0px))); transition: transform .5s ease-out; }
+  .tbl > img { width: 100%; height: 100%; object-fit: cover; }
+  .he3::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(20,10,4,.92) 0%, rgba(20,10,4,.78) 30%, rgba(20,10,4,.12) 58%, transparent 70%), linear-gradient(rgba(20,10,4,.75), transparent 22%); }
+  .he3 .txt { position: relative; z-index: 3; margin-top: auto; padding-bottom: 7vh; pointer-events: none; }
+  .he3 .txt a { pointer-events: auto; }
+  .he3 h1 { font-size: min(7vw, 14vh); }
+  .he3 h1 span { color: var(--yellow); }
+  .he3 .lede { font-size: 19px; line-height: 1.5; color: #e4dccd; max-width: 27em; margin: 2.6vh 0 3vh; }
+  .pin { all: unset; cursor: pointer; position: absolute; z-index: 2; left: var(--x); top: var(--y); width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(255,255,255,.35), 0 8px 20px rgba(0,0,0,.5); transition: background .3s, scale .4s var(--ease-spring); }
+  .pin::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #fff; animation: ping 2.6s ease-out infinite; animation-delay: var(--dl, 0s); }
+  @keyframes ping { to { transform: scale(3.1); opacity: 0; } }
+  .pin .card { position: absolute; left: 50%; bottom: 40px; translate: calc(-50% + var(--dx, 0px)) 0; width: max-content; background: #fff; color: var(--black); border-radius: 18px; padding: 9px 16px 9px 10px; font-size: 15px; line-height: 1.35; white-space: nowrap; box-shadow: 0 18px 34px -14px rgba(0,0,0,.75); transition: border-radius .3s; }
+  .pin .who { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .pin .who img { width: 26px; height: 26px; object-fit: contain; }
+  .pin .note { display: grid; width: 0; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease-out); }
+  .pin .note > div { overflow: hidden; min-height: 0; padding-left: 4px; }
+  .pin .note p { border-top: 1px solid #ECE6D4; margin-top: 8px; padding-top: 7px; font-size: 14px; }
+  .pin .note b { color: #C9501F; }
+  .pin.on { background: var(--yellow); scale: 1.12; z-index: 4; }
+  .pin.on .note { width: auto; grid-template-rows: 1fr; }
+  .pin.on .card { animation: cardpop .45s var(--ease-spring); }
+  @keyframes cardpop { from { scale: .82; } }
+  .pin.dn .card { bottom: auto; top: 40px; }
+  .flip .tbl > img { transform: scaleX(-1); }
+  .fade .tbl > img { -webkit-mask: linear-gradient(90deg, transparent, #000 16%); mask: linear-gradient(90deg, transparent, #000 16%); }
+  @media (max-width: 760px) { /* same phone layout as HE-3: photo on top, words below */
+    .he3 { height: max(700px, calc(100svh - 76px)); }
+    .he3::before { background: linear-gradient(rgba(20,10,4,.7), transparent 20%, transparent 36%, rgba(20,10,4,.93) 60%, var(--bgc, #1d120b) 72%); }
+    .he3 .tbl { left: 50%; top: 0; width: var(--mw, 128cqh); transform: translate(calc(var(--fx, 65%) * -1), var(--fy, 0px)); }
+    .he3 .tbl > img { -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
+    .he3 h1 { font-size: 3.3rem; } .he3 .lede { font-size: 17px; margin: 14px 0 20px; } .he3 .txt { padding-bottom: 30px; } .he3 .btn { padding: 15px 20px; }
+    .pin:not(.on) .card { display: none; }
+  }
+
+  @media (min-width: 761px) and (max-width: 1240px) { .he3 .lede { max-width: 21em; } }
+  /* ====================================================================
+     CK-1B · Check, please: the register receipt
+     ==================================================================== */
+  .cp { position: relative; background: var(--orange); color: var(--black); height: calc(100vh + 900px); }
+  .cp-pin { --e: min(20px, calc((100vh - 162px) / 40)); position: sticky; top: 0; height: 100vh; min-height: 600px; overflow: hidden; overflow: clip; isolation: isolate; }
+  .cp h2 { position: absolute; z-index: 1; left: 2.6vw; right: 2.6vw; top: 47%; translate: 0 -50%; display: flex; justify-content: space-between; font-size: min(9.4vw, calc((100vw - var(--e) * 24 - 9vw) / 5.9)); letter-spacing: -.06em; line-height: .9; }
+  .cp h2 span { will-change: transform; }
+  .cp .sub { position: absolute; z-index: 0; left: 0; right: 0; top: calc(47% + 7.6vw); text-align: center; font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
+  .slot { position: absolute; z-index: 2; left: 50%; bottom: 62px; box-sizing: border-box; width: calc(var(--e) * 24 + 120px); height: calc(100% - 62px); translate: -50% 0; overflow: hidden; overflow: clip; pointer-events: none; padding: 0 60px; } /* the paper only exists above the printer's mouth */
+  .slip { --paper: #FFFDF8; --ink: #131313; --soft: #77715f; --rule: #cfc8b6; color: var(--ink); --tooth: calc(var(--e) * .56); position: absolute; left: 60px; right: 60px; top: 100%; font-size: var(--e); padding: 2em 1.9em 2.2em; pointer-events: auto; transform: translateY(calc(var(--v, 0) * -1px)); filter: drop-shadow(0 18px 22px rgba(120,45,15,.34)); }
+  .slip .bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(255,255,255,.4), transparent 9%), linear-gradient(90deg, rgba(110,80,30,.07), transparent 7%, transparent 93%, rgba(110,80,30,.09)), linear-gradient(transparent 82%, rgba(90,60,20,.14)), var(--paper); -webkit-mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%; mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%; }
+  .slip hr { border: 0; border-top: 2px dashed var(--rule); margin: 1em 0; }
+  .slip form { display: grid; grid-template-columns: minmax(0, 1fr); gap: .72em; }
+  .slip label { display: block; position: relative; font-size: .84em; font-weight: 700; color: var(--soft); }
+  .slip input { all: unset; display: block; width: 100%; box-sizing: border-box; color: var(--ink); border-bottom: 3px dotted var(--rule); padding: .16em 0 .2em; font: 700 max(1.36em, 16px)/1.25 'Visuelt Pro', sans-serif; letter-spacing: -.02em; transition: border-color .2s; cursor: text; }
+  .slip input:hover { border-bottom-color: var(--soft); } .slip input:focus { border-bottom: 3px solid var(--orange); }
+  .slip .btn { width: 100%; box-sizing: border-box; border-radius: .7em; font-size: 1.1em; padding: 1.08em; margin-top: .35em; } .slip .btn:hover { transform: none; background: #2b2b2b; }
+  .slip .fine { font-size: .78em; color: var(--soft); text-align: center; margin-top: .1em; }
+  .slip.ty { text-align: center; padding: 2.6em 1.9em 3em; } .slip.ty .g-logo { font-size: 2.3em; } .slip.ty b { display: block; font-size: 3.6em; letter-spacing: -.055em; line-height: .95; margin: .42em 0 .36em; overflow-wrap: anywhere; } .slip.ty p { font-size: 1.12em; line-height: 1.42; } .slip.ty { visibility: hidden; transition: transform 1.5s steps(24); } .cp.done .slip.ty { visibility: visible; transform: translateY(calc(var(--e) * -21)); }
+  .cp.rip .slip.ty { visibility: visible; transition: none; transform: translateY(calc(-12px - var(--tooth))); } /* the next bit of paper, already waiting behind the teeth */
+  .cp.done .slip.ty { transition: transform 1.5s steps(24); transform: translateY(calc(var(--e) * -21)); }
+  .cp .paper-cv { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; }
+  .prn { position: absolute; z-index: 4; left: 50%; bottom: 0; translate: -50% 0; width: calc(var(--e) * 24 + 78px); height: 74px; border-radius: 22px 22px 0 0; background: linear-gradient(#3b3a38, #232220 24%, #161514 70%, #100f0e); box-shadow: 0 -10px 40px -12px rgba(90,30,8,.55), inset 0 1.5px 0 rgba(255,255,255,.22); }
+  .prn::before { content: ''; position: absolute; left: 24px; right: 24px; top: 8px; height: 9px; border-radius: 5px; background: #050404; box-shadow: inset 0 2px 3px #000, 0 1px 0 rgba(255,255,255,.14); }
+  .prn .cut { position: absolute; left: 30px; right: 30px; top: 1px; height: 7px; background: linear-gradient(#f3f1ec, #a9a6a0); -webkit-mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 0 0 / 7px 100%; mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 0 0 / 7px 100%; }
+  .prn .g-logo { position: absolute; left: 32px; bottom: 17px; font-size: 19px; color: #8b8781; } .prn .led { position: absolute; right: 34px; bottom: 21px; width: 9px; height: 9px; border-radius: 50%; background: #2f5c3e; transition: background .15s, box-shadow .15s; } .prn .led.on { background: #7BE495; box-shadow: 0 0 12px #7BE495; }
+  .prn .feed { position: absolute; right: 56px; bottom: 19px; width: 34px; height: 13px; border-radius: 7px; background: #35332f; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 1px 2px #000; }
+  @media (max-width: 760px) {
+    .cp { height: calc(100svh + 760px); } .cp-pin { --e: min(16px, calc((100svh - 222px) / 40.5), calc(88vw / 24)); height: 100svh; } .slot { width: 88vw; padding: 0; } .slip { left: 0; right: 0; } .prn { width: 96vw; }
+    .cp h2 { left: 0; right: 0; top: 118px; justify-content: center; gap: .2em; font-size: 12.6vw; } .cp .sub { top: 118px; padding: 0 12vw; font-size: 19px; line-height: 1.35; }
+  }
+
+
+  .slip .tot { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; } .slip .tot b { font-size: 2.7em; letter-spacing: -.055em; line-height: .95; }
+  .slip.ty { background: none; }
+  .rr { --paper: #FFFFFF; --ink: #1c1c1e; --soft: #6d6c70; --rule: #b9b8bd; }
+  .rr.main { padding: 2.2em 2.1em 1.7em; } .rr hr { margin: .85em 0; border-top-color: #8f8e94; }
+  .rr .hd { text-align: center; } .rr .hd .g-logo { font-size: 2.8em; } .rr .hd p { font-size: .9em; font-weight: 500; line-height: 1.45; margin-top: .75em; color: var(--soft); }
+  .rr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .42em; } .rr li { display: flex; align-items: baseline; gap: .5em; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; } .rr li i { flex: 1; border-bottom: 2.5px dotted var(--rule); }
+  .rr .tot b { font-size: 3em; }
+  .rr form { gap: .62em; } .rr label { display: flex; align-items: baseline; gap: .6em; font-size: 1em; letter-spacing: -.02em; color: var(--ink); line-height: 1.2; } .rr label > span { white-space: nowrap; }
+  .rr .in { position: relative; flex: 1; min-width: 0; display: block; font-style: normal; } .rr .in input { font-size: max(1.12em, 16px); line-height: 1.15; padding: .3em 0 0; border-bottom-width: 2.5px; }
+  .rr .btn { margin-top: .7em; padding: 1em; border-radius: .25em; } .rr .foot { margin-top: .8em; } .bar { display: block; width: 100%; height: 2.7em; fill: var(--ink); }
+
+
+  /* ---------- missed blanks: shared parts ---------- */
+  .rr .in em { position: absolute; left: 0; top: .36em; font-style: normal; font-weight: 500; font-size: 1em; line-height: 1.29; letter-spacing: -.015em; white-space: nowrap; pointer-events: none; visibility: hidden; }
+  .rr label.bad.blank em { visibility: visible; }
+  .rr .typo { display: grid; grid-template-rows: 0fr; font-size: .86em; line-height: 1.3; transition: grid-template-rows .35s var(--ease-out); } .rr .typo b { font-weight: 500; overflow: hidden; min-height: 0; letter-spacing: -.01em; visibility: hidden; }
+  .rr label.bad:not(.blank):not(.typing) .typo { grid-template-rows: 1fr; } .rr label.bad:not(.blank):not(.typing) .typo b { padding-top: .25em; visibility: visible; }
+  .slip .btn { position: relative; } .slip .todo { display: none; }
+
+  /* ER-1 · highlighter */
+  [data-err=mark] label { transition: none; } [data-err=mark] label::before { content: ''; position: absolute; z-index: -1; inset: -.06em -.75em -.3em; background: linear-gradient(rgba(255,255,255,.28), transparent 30%, transparent 74%, rgba(214,140,0,.16)), var(--yellow); clip-path: inset(0 100% 0 0); rotate: -.35deg; transition: clip-path .3s var(--ease-out);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M2.4 5.5C40 3 92 5 140 3.2S186 4 197.6 3C199.6 12 197.8 25 199.4 35.6 160 37.6 112 35.6 60 37.4S14 36.6 1.4 37.6C.2 27 3 15.6 2.4 5.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100%; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M2.4 5.5C40 3 92 5 140 3.2S186 4 197.6 3C199.6 12 197.8 25 199.4 35.6 160 37.6 112 35.6 60 37.4S14 36.6 1.4 37.6C.2 27 3 15.6 2.4 5.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
+  [data-err=mark] label.bad::before { clip-path: inset(0 0 0 0); transition: clip-path .42s cubic-bezier(.3, .1, .2, 1) calc(var(--i) * 130ms); }
+  [data-err=mark] label.bad input { border-bottom-color: rgba(28,28,30,.42); } [data-err=mark] label.bad em { animation: fadein .25s calc(var(--i) * 130ms + 180ms) both; }
+  @keyframes fadein { from { opacity: 0; } }
+
+  /* ER-2 · red pen */
+  [data-err=pen] { --pen: #D63A22; } .pen { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; fill: none; stroke: var(--pen); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+  [data-err=pen] label.bad em, [data-err=pen] .typo b { color: var(--pen); } [data-err=pen] label.bad em { left: .35em; rotate: -1.4deg; animation: fadein .25s calc(var(--i) * 170ms + 300ms) both; } [data-err=pen] label.bad input { border-bottom-color: transparent; }
+  .pen path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .55s cubic-bezier(.45, .1, .3, 1) calc(var(--i) * 170ms) forwards; } .pen.tick path { animation-duration: .28s; animation-delay: 0s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  /* ER-3 · typed in */
+  [data-err=type] { --pen: #CF4418; } [data-err=type] label.bad em, [data-err=type] .typo b { color: var(--pen); } [data-err=type] label.bad input { border-bottom-color: var(--pen); }
+  [data-err=type] label.bad em { animation: typein calc(var(--n) * 24ms) steps(var(--n)) calc(var(--i) * 420ms) both; } @keyframes typein { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .prn .led.err { background: #FF5A36; box-shadow: 0 0 12px #FF5A36; }
+
+  /* ER-4 · on the button */
+  [data-err=button] em { display: none; } [data-err=button] label.bad input { border-bottom: 2.5px solid var(--orange); } [data-err=button] label.bad > span::before { content: ''; display: inline-block; width: .5em; height: .5em; border-radius: 50%; background: var(--orange); margin-right: .4em; translate: 0 -.1em; animation: dot .35s var(--ease-spring) calc(var(--i) * 90ms) both; } @keyframes dot { from { scale: 0; } }
+  [data-err=button] .typo b { color: #B4461C; }
+  [data-err=button] form.need .btn { background: var(--yellow); color: var(--black); } [data-err=button] form.need .go { display: none; } [data-err=button] form.need .todo { display: inline; animation: fadein .2s; }
+  .todo { font-size: .94em; letter-spacing: -.02em; } .todo i { font-style: normal; position: relative; } .todo i::after { content: ''; position: absolute; left: -.12em; right: -.12em; top: 54%; height: 2px; border-radius: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease-out); } .todo i.ok { opacity: .5; } .todo i.ok::after { transform: scaleX(1); }
+
+  /* ---------- stamps ---------- */
+  .ink { position: absolute; inset: 0; overflow: hidden; overflow: clip; pointer-events: none; } .ink canvas, .ink .sheen, .ink .shade { position: absolute; }
+  .ink canvas.mul { mix-blend-mode: multiply; } .ink .shade { border-radius: 50%; background: radial-gradient(closest-side, rgba(60,25,5,.5), rgba(60,25,5,.22) 55%, transparent); opacity: 0; }
+  .ink .sheen { border-radius: 50%; overflow: hidden; } .ink .sheen::before { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.85) 50%, transparent 62%); transform: translateX(-100%); animation: sheen 1s .28s ease-in-out both; } @keyframes sheen { to { transform: translateX(100%); } }
+
+  /* ---------- side by side ---------- */
+  .row { background: var(--orange); padding: 56px 0 64px; } .row .in4 { display: flex; justify-content: center; align-items: flex-start; gap: clamp(18px, 2.2vw, 36px); width: min(1380px, 95vw); margin: 0 auto; }
+  .row .card { --e: min(12.9px, .9vw); flex: none; width: calc(var(--e) * 24); } .row h3 { font-size: 19px; font-weight: 500; letter-spacing: -.01em; margin: 0 0 16px 2px; } .row h3 b { font-weight: 700; }
+  .row .card > p { font-size: 16px; line-height: 1.42; margin: 20px 2px 14px; min-height: 4.3em; } .row .re { all: unset; cursor: pointer; font: 700 15px/1 'Visuelt Pro', sans-serif; padding: 12px 18px; border-radius: 99px; box-shadow: inset 0 0 0 2px var(--black); transition: background .2s, color .2s; } .row .re:hover { background: var(--black); color: #fff; } .row .re:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .row .slip { position: relative; left: 0; right: 0; top: 0; transform: none; padding-bottom: 2.6em; } .row .slip.short { padding-top: 2.4em; } .row .in input { font-size: 1.12em; }
+  .row .bg { -webkit-mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%, conic-gradient(from -45deg at 50% 100%, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%; mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%, conic-gradient(from -45deg at 50% 100%, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%; -webkit-mask-composite: source-in; mask-composite: intersect; }
+
+  /* ---------- picker on the full-size check ---------- */
+  .picks button { all: unset; cursor: pointer; font: 700 15px/1 'Visuelt Pro', sans-serif; padding: 11px 15px; border-radius: 99px; box-shadow: inset 0 0 0 2px var(--black); white-space: nowrap; transition: background .2s, color .2s; } .picks button:hover { background: rgba(19,19,19,.1); } .picks button.on { background: var(--black); color: #fff; } .picks button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .picks b { flex: 1 0 100%; font-size: 15px; } .picks > div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .picks.side > div { position: absolute; z-index: 5; bottom: 30px; left: 2.6vw; width: calc(50vw - var(--e) * 12 - 39px - 5vw); max-width: 330px; } .picks.side > div + div { left: auto; right: 2.6vw; } .picks.side > div + div, .picks.side > div + div b { justify-content: flex-end; text-align: right; }
+  .picks.strip { display: none; }
+  @media (max-width: 1000px) { .picks.side { display: none; } .picks.strip { display: block; width: 92vw; margin: 0 auto; padding: 4px 0 22px; } .picks.strip > div + div { margin-top: 16px; } .picks.strip button { box-shadow: inset 0 0 0 2px rgba(255,255,255,.55); font-size: 14px; padding: 10px 13px; } .picks.strip button.on { background: var(--yellow); color: var(--black); box-shadow: none; } }
+  @media (max-width: 1000px) { .row { padding: 36px 0 44px; } .row .in4 { justify-content: flex-start; overflow-x: auto; width: 100%; padding: 6px 5vw 18px; box-sizing: border-box; scroll-snap-type: x mandatory; scrollbar-width: none; } .row .card { --e: min(13.2px, 3.5vw); scroll-snap-align: center; } .row .in input { font-size: max(1.12em, 16px); } }
+</style>
+</head>
+<body>
+
+<header class="rv">
+  <div class="wrap">
+    <a href="../concept-a-story/" aria-label="Concept A"><span class="g-logo"></span></a>
+    <span class="ttl">Round 7</span>
+    <nav><a href="#errors">Errors</a><a href="#stamps">Stamps</a><a href="#check">The check</a><span></span><a href="#he3n">HE-3N</a><a href="#he3o">HE-3O</a><a href="#he3p">HE-3P</a><a href="#he3q">HE-3Q</a><a href="#he3r">HE-3R</a><a href="#he3s">HE-3S</a><a href="#he3t">HE-3T</a></nav>
+    <a class="back" href="../concept-a-options-6/">← Round 6</a>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <h1>Nicer misses.<br>Better stamps.<br>Fuller tables.</h1>
+    <p>The receipt you picked, with four ways to say a blank was missed and four new stamps. Then the HE-3 hero again, on photos with at least four full dishes. Those start <a href="#heroes">here</a>.</p>
+  </div>
+</section>
+
+<section class="grp" id="errtop"><div class="wrap"><h2>When a blank gets missed</h2><p class="hint">All four are live. Type in them and watch what clears.</p></div></section>
+<div class="row" id="errors"><div class="in4"><div class="card" id="er1"><h3><b>ER-1</b> Highlighter</h3><div class="slip main rr short" data-err="mark" data-stamp="bowls"><div class="bg"></div>
+        
+        <div class="tot"><span>Total</span><b>Just right.</b></div>
+        <hr>
+        <form novalidate>
+          <label><span>Name</span><i class="in"><input name="name" autocomplete="name" required><em>Who should we ask for?</em></i></label>
+          <label><span>Email</span><i class="in"><input name="email" type="email" autocomplete="email" required><em>Where can we reach you?</em><small class="typo"><b>Is that the right email?</b></small></i></label>
+          <label><span>Restaurant or hotel</span><i class="in"><input name="venue" autocomplete="organization" required><em>Where are you?</em></i></label>
+          <button class="btn dark" type="submit"><span class="go">Book a demo</span><span class="todo" role="status"></span></button>
+          <p class="fine">We’ll only use this to set up your demo.</p>
+        </form>
+        
+        <div class="ink" aria-hidden="true"></div>
+      </div><p>Someone ran a yellow marker over what’s missing. No red, no scolding.</p><button type="button" class="re">Show it again</button></div><div class="card" id="er2"><h3><b>ER-2</b> Red pen</h3><div class="slip main rr short" data-err="pen" data-stamp="bowls"><div class="bg"></div>
+        
+        <div class="tot"><span>Total</span><b>Just right.</b></div>
+        <hr>
+        <form novalidate>
+          <label><span>Name</span><i class="in"><input name="name" autocomplete="name" required><em>Who should we ask for?</em></i></label>
+          <label><span>Email</span><i class="in"><input name="email" type="email" autocomplete="email" required><em>Where can we reach you?</em><small class="typo"><b>Is that the right email?</b></small></i></label>
+          <label><span>Restaurant or hotel</span><i class="in"><input name="venue" autocomplete="organization" required><em>Where are you?</em></i></label>
+          <button class="btn dark" type="submit"><span class="go">Book a demo</span><span class="todo" role="status"></span></button>
+          <p class="fine">We’ll only use this to set up your demo.</p>
+        </form>
+        
+        <div class="ink" aria-hidden="true"></div>
+      </div><p>Circled by hand, the way a server flags a check. Fill it in and it gets a tick.</p><button type="button" class="re">Show it again</button></div><div class="card" id="er3"><h3><b>ER-3</b> Typed in</h3><div class="slip main rr short" data-err="type" data-stamp="bowls"><div class="bg"></div>
+        
+        <div class="tot"><span>Total</span><b>Just right.</b></div>
+        <hr>
+        <form novalidate>
+          <label><span>Name</span><i class="in"><input name="name" autocomplete="name" required><em>Who should we ask for?</em></i></label>
+          <label><span>Email</span><i class="in"><input name="email" type="email" autocomplete="email" required><em>Where can we reach you?</em><small class="typo"><b>Is that the right email?</b></small></i></label>
+          <label><span>Restaurant or hotel</span><i class="in"><input name="venue" autocomplete="organization" required><em>Where are you?</em></i></label>
+          <button class="btn dark" type="submit"><span class="go">Book a demo</span><span class="todo" role="status"></span></button>
+          <p class="fine">We’ll only use this to set up your demo.</p>
+        </form>
+        
+        <div class="ink" aria-hidden="true"></div>
+      </div><p>The printer asks, right on the blank line. Quietest of the four.</p><button type="button" class="re">Show it again</button></div><div class="card" id="er4"><h3><b>ER-4</b> On the button</h3><div class="slip main rr short" data-err="button" data-stamp="bowls"><div class="bg"></div>
+        
+        <div class="tot"><span>Total</span><b>Just right.</b></div>
+        <hr>
+        <form novalidate>
+          <label><span>Name</span><i class="in"><input name="name" autocomplete="name" required><em>Who should we ask for?</em></i></label>
+          <label><span>Email</span><i class="in"><input name="email" type="email" autocomplete="email" required><em>Where can we reach you?</em><small class="typo"><b>Is that the right email?</b></small></i></label>
+          <label><span>Restaurant or hotel</span><i class="in"><input name="venue" autocomplete="organization" required><em>Where are you?</em></i></label>
+          <button class="btn dark" type="submit"><span class="go">Book a demo</span><span class="todo" role="status"></span></button>
+          <p class="fine">We’ll only use this to set up your demo.</p>
+        </form>
+        
+        <div class="ink" aria-hidden="true"></div>
+      </div><p>The button says what’s left and crosses it off as you go.</p><button type="button" class="re">Show it again</button></div></div></div>
+<section class="grp"><div class="wrap"><h2>When it’s booked</h2><p class="hint">Tap a receipt to stamp it again.</p></div></section>
+<div class="row" id="stamps"><div class="in4"><div class="card" id="st1"><h3><b>ST-1</b> Postmark</h3><div class="slip main rr" data-err="mark" data-stamp="postmark"><div class="bg"></div>
+        <div class="hd"><span class="g-logo"></span><p>Your menu, your way<br><span data-d="long"></span></p></div>
+        <hr>
+        <ul><li><span>Demo, with your own dishes</span><i></i><b>1</b></li><li><span>Apps to download</span><i></i><b>0</b></li><li><span>Integrations required</span><i></i><b>0</b></li></ul>
+        <hr>
+        <div class="tot"><span>Total</span><b>Just right.</b></div>
+        <hr>
+        <form novalidate>
+          <label><span>Name</span><i class="in"><input name="name" autocomplete="name" required><em>Who should we ask for?</em></i></label>
+          <label><span>Email</span><i class="in"><input name="email" type="email" autocomplete="email" required><em>Where can we reach you?</em><small class="typo"><b>Is that the right email?</b></small></i></label>
+          <label><span>Restaurant or hotel</span><i class="in"><input name="venue" autocomplete="organization" required><em>Where are you?</em></i></label>
+          <button class="btn dark" type="submit"><span class="go">Book a demo</span><span class="todo" role="status"></span></button>
+          <p class="fine">We’ll only use this to set up your demo.</p>
+        </form>
+        <div class="foot"><svg class="bar" viewBox="0 0 193 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v24h-2zM3 0h2v24h-2zM6 0h1v24h-1zM8 0h2v24h-2zM11 0h3v24h-3zM15 0h1v24h-1zM17 0h2v24h-2zM22 0h1v24h-1zM24 0h1v24h-1zM28 0h1v24h-1zM30 0h1v24h-1zM32 0h3v24h-3zM38 0h1v24h-1zM40 0h1v24h-1zM42 0h2v24h-2zM47 0h1v24h-1zM49 0h3v24h-3zM54 0h3v24h-3zM58 0h1v24h-1zM60 0h2v24h-2zM63 0h3v24h-3zM67 0h3v24h-3zM71 0h3v24h-3zM75 0h2v24h-2zM80 0h2v24h-2zM85 0h3v24h-3zM91 0h2v24h-2zM95 0h1v24h-1zM97 0h4v24h-4zM102 0h1v24h-1zM105 0h3v24h-3zM111 0h2v24h-2zM116 0h2v24h-2zM119 0h1v24h-1zM123 0h1v24h-1zM126 0h1v24h-1zM130 0h2v24h-2zM133 0h4v24h-4zM138 0h3v24h-3zM143 0h2v24h-2zM147 0h3v24h-3zM153 0h3v24h-3zM159 0h1v24h-1zM161 0h2v24h-2zM166 0h4v24h-4zM171 0h1v24h-1zM174 0h4v24h-4zM181 0h2v24h-2zM186 0h4v24h-4zM192 0h1v24h-1z"/></svg></div>
+        <div class="ink" aria-hidden="true"></div>
+      </div><p>Round date stamp, with the bowls on top and today’s date underneath.</p><button type="button" class="re">Stamp it again</button></div><div class="card" id="st2"><h3><b>ST-2</b> Three bowls</h3><div class="slip main rr" data-err="mark" data-stamp="bowls"><div class="bg"></div>
+        <div class="hd"><span class="g-logo"></span><p>Your menu, your way<br><span data-d="long"></span></p></div>
+        <hr>
+        <ul><li><span>Demo, with your own dishes</span><i></i><b>1</b></li><li><span>Apps to download</span><i></i><b>0</b></li><li><span>Integrations required</span><i></i><b>0</b></li></ul>
+        <hr>
+        <div class="tot"><span>Total</span><b>Just right.</b></div>
+        <hr>
+        <form novalidate>
+          <label><span>Name</span><i class="in"><input name="name" autocomplete="name" required><em>Who should we ask for?</em></i></label>
+          <label><span>Email</span><i class="in"><input name="email" type="email" autocomplete="email" required><em>Where can we reach you?</em><small class="typo"><b>Is that the right email?</b></small></i></label>
+          <label><span>Restaurant or hotel</span><i class="in"><input name="venue" autocomplete="organization" required><em>Where are you?</em></i></label>
+          <button class="btn dark" type="submit"><span class="go">Book a demo</span><span class="todo" role="status"></span></button>
+          <p class="fine">We’ll only use this to set up your demo.</p>
+        </form>
+        <div class="foot"><svg class="bar" viewBox="0 0 193 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v24h-2zM3 0h2v24h-2zM6 0h1v24h-1zM8 0h2v24h-2zM11 0h3v24h-3zM15 0h1v24h-1zM17 0h2v24h-2zM22 0h1v24h-1zM24 0h1v24h-1zM28 0h1v24h-1zM30 0h1v24h-1zM32 0h3v24h-3zM38 0h1v24h-1zM40 0h1v24h-1zM42 0h2v24h-2zM47 0h1v24h-1zM49 0h3v24h-3zM54 0h3v24h-3zM58 0h1v24h-1zM60 0h2v24h-2zM63 0h3v24h-3zM67 0h3v24h-3zM71 0h3v24h-3zM75 0h2v24h-2zM80 0h2v24h-2zM85 0h3v24h-3zM91 0h2v24h-2zM95 0h1v24h-1zM97 0h4v24h-4zM102 0h1v24h-1zM105 0h3v24h-3zM111 0h2v24h-2zM116 0h2v24h-2zM119 0h1v24h-1zM123 0h1v24h-1zM126 0h1v24h-1zM130 0h2v24h-2zM133 0h4v24h-4zM138 0h3v24h-3zM143 0h2v24h-2zM147 0h3v24h-3zM153 0h3v24h-3zM159 0h1v24h-1zM161 0h2v24h-2zM166 0h4v24h-4zM171 0h1v24h-1zM174 0h4v24h-4zM181 0h2v24h-2zM186 0h4v24h-4zM192 0h1v24h-1z"/></svg></div>
+        <div class="ink" aria-hidden="true"></div>
+      </div><p>Three thumps: small, medium, just right. Only Goldi could have this one.</p><button type="button" class="re">Stamp it again</button></div><div class="card" id="st3"><h3><b>ST-3</b> Oversized</h3><div class="slip main rr" data-err="mark" data-stamp="big"><div class="bg"></div>
+        <div class="hd"><span class="g-logo"></span><p>Your menu, your way<br><span data-d="long"></span></p></div>
+        <hr>
+        <ul><li><span>Demo, with your own dishes</span><i></i><b>1</b></li><li><span>Apps to download</span><i></i><b>0</b></li><li><span>Integrations required</span><i></i><b>0</b></li></ul>
+        <hr>
+        <div class="tot"><span>Total</span><b>Just right.</b></div>
+        <hr>
+        <form novalidate>
+          <label><span>Name</span><i class="in"><input name="name" autocomplete="name" required><em>Who should we ask for?</em></i></label>
+          <label><span>Email</span><i class="in"><input name="email" type="email" autocomplete="email" required><em>Where can we reach you?</em><small class="typo"><b>Is that the right email?</b></small></i></label>
+          <label><span>Restaurant or hotel</span><i class="in"><input name="venue" autocomplete="organization" required><em>Where are you?</em></i></label>
+          <button class="btn dark" type="submit"><span class="go">Book a demo</span><span class="todo" role="status"></span></button>
+          <p class="fine">We’ll only use this to set up your demo.</p>
+        </form>
+        <div class="foot"><svg class="bar" viewBox="0 0 193 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v24h-2zM3 0h2v24h-2zM6 0h1v24h-1zM8 0h2v24h-2zM11 0h3v24h-3zM15 0h1v24h-1zM17 0h2v24h-2zM22 0h1v24h-1zM24 0h1v24h-1zM28 0h1v24h-1zM30 0h1v24h-1zM32 0h3v24h-3zM38 0h1v24h-1zM40 0h1v24h-1zM42 0h2v24h-2zM47 0h1v24h-1zM49 0h3v24h-3zM54 0h3v24h-3zM58 0h1v24h-1zM60 0h2v24h-2zM63 0h3v24h-3zM67 0h3v24h-3zM71 0h3v24h-3zM75 0h2v24h-2zM80 0h2v24h-2zM85 0h3v24h-3zM91 0h2v24h-2zM95 0h1v24h-1zM97 0h4v24h-4zM102 0h1v24h-1zM105 0h3v24h-3zM111 0h2v24h-2zM116 0h2v24h-2zM119 0h1v24h-1zM123 0h1v24h-1zM126 0h1v24h-1zM130 0h2v24h-2zM133 0h4v24h-4zM138 0h3v24h-3zM143 0h2v24h-2zM147 0h3v24h-3zM153 0h3v24h-3zM159 0h1v24h-1zM161 0h2v24h-2zM166 0h4v24h-4zM171 0h1v24h-1zM174 0h4v24h-4zM181 0h2v24h-2zM186 0h4v24h-4zM192 0h1v24h-1z"/></svg></div>
+        <div class="ink" aria-hidden="true"></div>
+      </div><p>One huge hit across the whole receipt.</p><button type="button" class="re">Stamp it again</button></div><div class="card" id="st4"><h3><b>ST-4</b> Gold seal</h3><div class="slip main rr" data-err="mark" data-stamp="seal"><div class="bg"></div>
+        <div class="hd"><span class="g-logo"></span><p>Your menu, your way<br><span data-d="long"></span></p></div>
+        <hr>
+        <ul><li><span>Demo, with your own dishes</span><i></i><b>1</b></li><li><span>Apps to download</span><i></i><b>0</b></li><li><span>Integrations required</span><i></i><b>0</b></li></ul>
+        <hr>
+        <div class="tot"><span>Total</span><b>Just right.</b></div>
+        <hr>
+        <form novalidate>
+          <label><span>Name</span><i class="in"><input name="name" autocomplete="name" required><em>Who should we ask for?</em></i></label>
+          <label><span>Email</span><i class="in"><input name="email" type="email" autocomplete="email" required><em>Where can we reach you?</em><small class="typo"><b>Is that the right email?</b></small></i></label>
+          <label><span>Restaurant or hotel</span><i class="in"><input name="venue" autocomplete="organization" required><em>Where are you?</em></i></label>
+          <button class="btn dark" type="submit"><span class="go">Book a demo</span><span class="todo" role="status"></span></button>
+          <p class="fine">We’ll only use this to set up your demo.</p>
+        </form>
+        <div class="foot"><svg class="bar" viewBox="0 0 193 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v24h-2zM3 0h2v24h-2zM6 0h1v24h-1zM8 0h2v24h-2zM11 0h3v24h-3zM15 0h1v24h-1zM17 0h2v24h-2zM22 0h1v24h-1zM24 0h1v24h-1zM28 0h1v24h-1zM30 0h1v24h-1zM32 0h3v24h-3zM38 0h1v24h-1zM40 0h1v24h-1zM42 0h2v24h-2zM47 0h1v24h-1zM49 0h3v24h-3zM54 0h3v24h-3zM58 0h1v24h-1zM60 0h2v24h-2zM63 0h3v24h-3zM67 0h3v24h-3zM71 0h3v24h-3zM75 0h2v24h-2zM80 0h2v24h-2zM85 0h3v24h-3zM91 0h2v24h-2zM95 0h1v24h-1zM97 0h4v24h-4zM102 0h1v24h-1zM105 0h3v24h-3zM111 0h2v24h-2zM116 0h2v24h-2zM119 0h1v24h-1zM123 0h1v24h-1zM126 0h1v24h-1zM130 0h2v24h-2zM133 0h4v24h-4zM138 0h3v24h-3zM143 0h2v24h-2zM147 0h3v24h-3zM153 0h3v24h-3zM159 0h1v24h-1zM161 0h2v24h-2zM166 0h4v24h-4zM171 0h1v24h-1zM174 0h4v24h-4zM181 0h2v24h-2zM186 0h4v24h-4zM192 0h1v24h-1z"/></svg></div>
+        <div class="ink" aria-hidden="true"></div>
+      </div><p>A foil sticker instead of ink. Catches the light as it lands.</p><button type="button" class="re">Stamp it again</button></div></div></div>
+<div class="ib full"><div class="wrap"><span class="ib-id">CK-1B</span><b>Try any pair, full size</b><span class="what">Pick an error to see it, or a stamp to watch it land and rip off the printer.</span></div><div class="picks strip"><div role="group" aria-label="Error style"><b>Miss a blank</b><button type="button" data-err="mark">Highlighter</button><button type="button" data-err="pen">Red pen</button><button type="button" data-err="type">Typed in</button><button type="button" data-err="button">On the button</button></div><div role="group" aria-label="Stamp"><b>Book it</b><button type="button" data-stamp="postmark">Postmark</button><button type="button" data-stamp="bowls">Three bowls</button><button type="button" data-stamp="big">Oversized</button><button type="button" data-stamp="seal">Gold seal</button></div></div></div>
+
+<section class="cp" id="check">
+  <div class="cp-pin">
+    <h2><span>Check,</span> <span>please.</span></h2>
+    <p class="sub">See Goldi on your own menu.</p>
+    <div class="slot">
+      <div class="slip main rr" data-err="mark" data-stamp="bowls"><div class="bg"></div>
+        <div class="hd"><span class="g-logo"></span><p>Your menu, your way<br><span data-d="long"></span></p></div>
+        <hr>
+        <ul><li><span>Demo, with your own dishes</span><i></i><b>1</b></li><li><span>Apps to download</span><i></i><b>0</b></li><li><span>Integrations required</span><i></i><b>0</b></li></ul>
+        <hr>
+        <div class="tot"><span>Total</span><b>Just right.</b></div>
+        <hr>
+        <form novalidate>
+          <label><span>Name</span><i class="in"><input name="name" autocomplete="name" required><em>Who should we ask for?</em></i></label>
+          <label><span>Email</span><i class="in"><input name="email" type="email" autocomplete="email" required><em>Where can we reach you?</em><small class="typo"><b>Is that the right email?</b></small></i></label>
+          <label><span>Restaurant or hotel</span><i class="in"><input name="venue" autocomplete="organization" required><em>Where are you?</em></i></label>
+          <button class="btn dark" type="submit"><span class="go">Book a demo</span><span class="todo" role="status"></span></button>
+          <p class="fine">We’ll only use this to set up your demo.</p>
+        </form>
+        <div class="foot"><svg class="bar" viewBox="0 0 193 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v24h-2zM3 0h2v24h-2zM6 0h1v24h-1zM8 0h2v24h-2zM11 0h3v24h-3zM15 0h1v24h-1zM17 0h2v24h-2zM22 0h1v24h-1zM24 0h1v24h-1zM28 0h1v24h-1zM30 0h1v24h-1zM32 0h3v24h-3zM38 0h1v24h-1zM40 0h1v24h-1zM42 0h2v24h-2zM47 0h1v24h-1zM49 0h3v24h-3zM54 0h3v24h-3zM58 0h1v24h-1zM60 0h2v24h-2zM63 0h3v24h-3zM67 0h3v24h-3zM71 0h3v24h-3zM75 0h2v24h-2zM80 0h2v24h-2zM85 0h3v24h-3zM91 0h2v24h-2zM95 0h1v24h-1zM97 0h4v24h-4zM102 0h1v24h-1zM105 0h3v24h-3zM111 0h2v24h-2zM116 0h2v24h-2zM119 0h1v24h-1zM123 0h1v24h-1zM126 0h1v24h-1zM130 0h2v24h-2zM133 0h4v24h-4zM138 0h3v24h-3zM143 0h2v24h-2zM147 0h3v24h-3zM153 0h3v24h-3zM159 0h1v24h-1zM161 0h2v24h-2zM166 0h4v24h-4zM171 0h1v24h-1zM174 0h4v24h-4zM181 0h2v24h-2zM186 0h4v24h-4zM192 0h1v24h-1z"/></svg></div>
+        <div class="ink" aria-hidden="true"></div>
+      </div>
+      <div class="slip ty rr" role="status"><div class="bg"></div><span class="g-logo"></span><b></b><p>We’ll be in touch soon<br>to set up your demo.</p></div>
+    </div>
+    <div class="prn" aria-hidden="true"><div class="cut"></div><span class="g-logo"></span><div class="feed"></div><div class="led"></div></div>
+    <div class="picks side"><div role="group" aria-label="Error style"><b>Miss a blank</b><button type="button" data-err="mark">Highlighter</button><button type="button" data-err="pen">Red pen</button><button type="button" data-err="type">Typed in</button><button type="button" data-err="button">On the button</button></div><div role="group" aria-label="Stamp"><b>Book it</b><button type="button" data-stamp="postmark">Postmark</button><button type="button" data-stamp="bowls">Three bowls</button><button type="button" data-stamp="big">Oversized</button><button type="button" data-stamp="seal">Gold seal</button></div></div>
+  </div>
+</section>
+
+<section class="grp" id="heroes"><div class="wrap"><h2>Same hero, fuller tables</h2></div></section>
+
+<div class="ib" id="he3n"><div class="wrap"><span class="ib-id">HE-3N</span><b>Dinner rush</b><span class="what">A full restaurant order on black linen: salmon, pasta, short rib, steak, sliders and dessert.</span></div></div>
+<section class="hx he3 fade" data-pins="N" style="--ar:1000 / 629; --w:max(100cqw, 164cqh); --sx:14cqw; --bgc:#120d0a; --fx:59%; --mw:103cqh;">
+  <div class="tbl"><img src="https://images.pexels.com/photos/9659592/pexels-photo-9659592.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2400" alt="Salmon, shrimp pasta, short rib, tacos, steak and a skillet brownie on white plates on a black table, seen from above"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<div class="ib" id="he3o"><div class="wrap"><span class="ib-id">HE-3O</span><b>Big order</b><span class="what">Seven full plates on warm wood, every one a different dish. Closest layout to the original.</span></div></div>
+<section class="hx he3 " data-pins="O" style="--ar:1000 / 678; --fx:67%; --mw:96cqh;">
+  <div class="tbl"><img src="https://images.pexels.com/photos/9738985/pexels-photo-9738985.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2400" alt="Noodles, dumplings, fried rice, soup and chicken on white plates on a wood table, seen from above"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<div class="ib" id="he3p"><div class="wrap"><span class="ib-id">HE-3P</span><b>Cheers</b><span class="what">Dark wood again, this time with the people who ordered.</span></div></div>
+<section class="hx he3 " data-pins="P" style="--w:max(112cqw, 172cqh); --sy:-7cqh; --fx:65%; --mw:118cqh; --fy:-12cqh;">
+  <div class="tbl"><img src="https://images.pexels.com/photos/3184183/pexels-photo-3184183.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2400" alt="Friends clinking glasses over plates of pasta and salad on a dark wood table, seen from above"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<div class="ib" id="he3q"><div class="wrap"><span class="ib-id">HE-3Q</span><b>Long table</b><span class="what">A long dinner with everyone mid-bite. The most food of any of them.</span></div></div>
+<section class="hx he3 " data-pins="Q" style="--ar:1000 / 569; --w:max(108cqw, 190cqh); --fx:69%; --mw:114cqh;">
+  <div class="tbl"><img src="https://images.pexels.com/photos/5638752/pexels-photo-5638752.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2400" alt="Hands reaching for pasta, tarts, salads and mushrooms along a candlelit wooden table, seen from above"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<div class="ib" id="he3r"><div class="wrap"><span class="ib-id">HE-3R</span><b>Round table</b><span class="what">A carved wood table that sits right where the notes go. Nine dishes.</span></div></div>
+<section class="hx he3 " data-pins="R" style="--fx:62%; --mw:99cqh;">
+  <div class="tbl"><img src="https://images.pexels.com/photos/7182077/pexels-photo-7182077.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2400" alt="Curries, kebabs, biryani and mango salad in black bowls on a carved round wood table, seen from above"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<div class="ib" id="he3s"><div class="wrap"><span class="ib-id">HE-3S</span><b>Chef’s table</b><span class="what">The most polished plating. Lighter, so it feels more like a hotel restaurant.</span></div></div>
+<section class="hx he3 fade" data-pins="S" style="--w:max(92cqw, 160cqh); --sx:5cqw; --fx:71%; --mw:97cqh;">
+  <div class="tbl"><img src="https://images.pexels.com/photos/4669298/pexels-photo-4669298.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2400" alt="Seven plated restaurant dishes on a cream table, seen from above"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<div class="ib" id="he3t"><div class="wrap"><span class="ib-id">HE-3T</span><b>Curry house</b><span class="what">Curries, biryani, kebabs and naan on grey stone.</span></div></div>
+<section class="hx he3 fade" data-pins="T" style="--ar:1000 / 626; --sx:8cqw; --bgc:#1a1512; --fx:55%; --mw:103cqh;">
+  <div class="tbl"><img src="https://images.pexels.com/photos/9738992/pexels-photo-9738992.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2400" alt="Curries, biryani, fritters and naan in white bowls on a grey stone table, seen from above"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<section class="outro">
+  <div class="wrap">
+    <h2>One of each?</h2>
+    <p>Tell me which error, which stamp and which photo, and I’ll put them in concept A. <a href="../concept-a-story/">Back to concept A</a>.</p>
+  </div>
+</section>
+
+<script src="../shared/goldi.js" data-assets="../assets"></script>
+<script src="../shared/paper.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 760px)');
+  const I = (n) => `../assets/brand/icons/${/^(dairy|onion)$/.test(n) ? n + '_slashed.svg' : n + '_filled.png'}`;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const seen = (el, th = .25) => { const s = { on: false }; new IntersectionObserver(([e]) => { s.on = e.isIntersecting; }, { threshold: th }).observe(el); return s; };
+  const once = (el, th, f) => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); f(); } }, { threshold: th }); o.observe(el); };
+  document.querySelectorAll('.navx').forEach((n) => { n.innerHTML = '<div class="wrap"><span class="g-logo"></span><ul><li>How it works</li><li>Try it</li><li>Tell your server</li><li>For restaurants &amp; hotels</li><li>Partners</li></ul><a class="btn small light" href="../concept-a-story/#contact">Book a demo</a></div>'; });
+  const now = new Date(); document.querySelectorAll('[data-d]').forEach((e) => { e.textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); });
+
+  /* ---------- the form: marks what's missing, in one of four ways ---------- */
+  const NS = 'http://www.w3.org/2000/svg', KEYS = { name: 'name', email: 'email', venue: 'restaurant' };
+  const pen = (l) => { // a loop drawn by hand around the blank, a little different every time
+    const box = l.querySelector('.in'), em = parseFloat(getComputedStyle(l).fontSize), w = box.clientWidth, h = box.clientHeight, rx = w / 2 + em * .36, ry = h / 2 + em * .17, P = [], j = () => (Math.random() - .5) * em * .16, turn = 1.14, N = 44;
+    for (let i = 0; i <= N; i++) { const t = -2.5 + i / N * turn * Math.PI * 2, c = Math.cos(t), s = Math.sin(t), k = 1.02 - i / N * .05, f = (v) => Math.sign(v) * Math.abs(v) ** .62; P.push([w / 2 + em * .1 + rx * f(c) * k + j() * .4, h / 2 + em * .06 + ry * f(s) * (k + (i > N * .86 ? .16 : 0)) + j() * .5]); }
+    let d = `M${P[0]}`; for (let i = 1; i < P.length - 1; i++) d += `Q${P[i]} ${(P[i][0] + P[i + 1][0]) / 2} ${(P[i][1] + P[i + 1][1]) / 2}`; return d;
+  };
+  const wave = (l) => { const f = l.querySelector('input'), s = getComputedStyle(f), c = document.createElement('canvas').getContext('2d'), em = parseFloat(s.fontSize); c.font = `700 ${s.fontSize} ${s.fontFamily}`; const w = Math.min(f.clientWidth, c.measureText(f.value).width + em * .5), y = f.offsetHeight - 1, k = em * .34; let d = `M0 ${y}`; for (let x = 0, i = 0; x < w; x += k, i++) d += `q${k / 2} ${(i % 2 ? 1 : -1) * em * .2} ${k} 0`; return d; };
+  const scrawl = (l, d, cls) => { l.querySelector('.pen')?.remove(); if (!d) return; const s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'); s.setAttribute('class', 'pen ' + cls); s.setAttribute('width', 1); s.setAttribute('height', 1); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', d); p.setAttribute('pathLength', 1); s.append(p); l.querySelector('.in').append(s); };
+  const wire = (slip, done) => {
+    const form = slip.querySelector('form'), todo = form.querySelector('.todo'), L = [...form.querySelectorAll('label')], inp = (l) => l.querySelector('input');
+    const sync = () => {
+      const need = L.some((l) => l.classList.contains('bad')); form.classList.toggle('need', need);
+      if (need) L.forEach((l) => { const t = todo.querySelector(`[data-k=${inp(l).name}]`); if (t) t.classList.toggle('ok', !l.classList.contains('bad')); });
+      L.forEach((l) => inp(l).setAttribute('aria-invalid', l.classList.contains('bad')));
+    };
+    const flag = (l) => { l.classList.remove('bad', 'ok', 'typing'); void l.offsetWidth; l.classList.toggle('blank', !inp(l).value); l.classList.add('bad'); scrawl(l, slip.dataset.err !== 'pen' ? '' : inp(l).value ? wave(l) : pen(l), 'loop'); };
+    const list = () => { const bad = L.filter((l) => l.classList.contains('bad')).map((l) => inp(l).name); todo.innerHTML = 'Still need: ' + bad.map((k) => `<i data-k="${k}">${KEYS[k]}</i>`).join(', '); };
+    const check = () => { const bad = L.filter((l) => !inp(l).validity.valid); L.forEach((l) => l.classList.remove('bad')); bad.forEach(flag); if (bad.length) list(); sync(); if (bad.length && !reduce) slip.animate([0, -6, 5, -3, 2, 0].map((x) => ({ translate: x + 'px 0' })), { duration: 320, easing: 'ease-out' }); return bad.map(inp); };
+    L.forEach((l, i) => {
+      l.style.setProperty('--i', i); l.querySelector('em').style.setProperty('--n', l.querySelector('em').textContent.length); const f = inp(l);
+      f.addEventListener('input', () => { const was = l.classList.contains('bad'); l.classList.toggle('blank', !f.value); if (f.value) scrawl(l, ''); l.classList.add('typing'); if (was && f.validity.valid) { l.classList.remove('bad'); if (slip.dataset.err === 'pen') l.dataset.fixed = 1; } sync(); });
+      f.addEventListener('blur', () => { l.classList.remove('typing'); if (f.value && !f.validity.valid) { flag(l); if (!form.classList.contains('need')) list(); sync(); } if (l.dataset.fixed && f.validity.valid) { delete l.dataset.fixed; const w = l.querySelector('.in').clientWidth, e = parseFloat(getComputedStyle(l).fontSize); scrawl(l, `M${w - e * 1.1} ${e * .9}L${w - e * .72} ${e * 1.32}Q${w - e * .3} ${e * .5} ${w + e * .35} ${-e * .02}`, 'tick'); } });
+    });
+    const clear = () => { form.reset(); L.forEach((l) => { l.classList.remove('bad', 'blank', 'typing'); delete l.dataset.fixed; scrawl(l, ''); }); sync(); };
+    const fill = (o) => { clear(); Object.entries(o).forEach(([k, v]) => { form.elements[k].value = v; }); };
+    form.addEventListener('submit', (e) => { e.preventDefault(); const bad = check(); if (bad.length) { bad[0].focus({ preventScroll: true }); slip.dispatchEvent(new Event('missed')); return; } done(); }); // nothing is sent anywhere
+    return { check, clear, fill, form };
+  };
+
+  /* ---------- stamps: drawn once as rough ink, used on the page and on the torn sheet ---------- */
+  const BOWLS = ['M14.8238 .53955C14.8238 3.26798 12.6141 5.47762 9.8857 5.47762C7.15727 5.47762 4.94763 3.26798 4.94763 .53955Z', 'M17.2928 6.08252C17.2928 10.1752 13.9784 13.4896 9.88574 13.4896C5.7931 13.4896 2.47864 10.1752 2.47864 6.08252Z', 'M19.7427 14.124C19.7427 19.5809 15.3234 24.0002 9.86653 24.0002C4.40968 24.0002 0 19.5713 0 14.124Z'].map((d) => new Path2D(d));
+  const PX = 40, F = "'Visuelt Pro', sans-serif", day = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const rnd = (n) => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
+  const noise = (x, y, s) => { const X = Math.floor(x), Y = Math.floor(y), f = x - X, g = y - Y, h = (a, b) => rnd(a * 1.31 + b * 57.7 + s), u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return (h(X, Y) * (1 - u) + h(X + 1, Y) * u) * (1 - v) + (h(X, Y + 1) * (1 - u) + h(X + 1, Y + 1) * u) * v; };
+  const worn = (c, amt, seed) => { // rubber never prints evenly: patches run dry and specks drop out
+    const { width: w, height: h } = c.canvas, im = c.getImageData(0, 0, w, h), d = im.data;
+    for (let y = 0, i = 3; y < h; y++) for (let x = 0; x < w; x++, i += 4) if (d[i]) { const dry = noise(x / 90, y / 90, seed), g = noise(x / 5, y / 5, seed + 9) * .6 + noise(x / 2.1, y / 2.1, seed + 3) * .4, cut = clamp((g + dry * .55 - (1.18 - amt * .42)) / .13); d[i] *= 1 - cut * .92 - dry * .12; }
+    c.putImageData(im, 0, 0);
+  };
+  const say = (c, t, x, y, f, sp = -.045) => { c.save(); c.scale(1 / PX, 1 / PX); x *= PX; y *= PX; f *= PX; c.font = `700 ${f}px ${F}`; c.letterSpacing = sp * f + 'px'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(t, x + sp * f / 2, y); c.restore(); };
+  const ring = (c, t, r, f, mid, under) => { c.save(); c.scale(1 / PX, 1 / PX); r *= PX; f *= PX; c.font = `700 ${f}px ${F}`; c.letterSpacing = '0px'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; const G = [...t], W = G.map((g) => c.measureText(g).width + f * .06), all = W.reduce((a, b) => a + b, 0); let a = mid - (under ? -1 : 1) * all / r / 2; G.forEach((g, i) => { const s = W[i] / r, k = a + (under ? -1 : 1) * s / 2; c.save(); c.rotate(k); c.translate(0, under ? r + f * .7 : -r); c.fillText(g, 0, 0); c.restore(); a += (under ? -1 : 1) * s; }); c.restore(); };
+  const bowls = (c, x, y, w, which = [0, 1, 2]) => { c.save(); const k = w / 19.7427; c.translate(x - w / 2, y); c.scale(k, k); which.forEach((i) => c.fill(BOWLS[i])); c.restore(); };
+  const circle = (c, r, lw) => { c.lineWidth = lw; c.beginPath(); c.arc(0, 0, r, 0, 7); c.stroke(); };
+  const GREEN = '#1B6B50', STAMPS = {
+    postmark: { hold: 1050, layers: [{ w: 13, h: 11.4, x: 73, y: 27.5, r: -13, at: 0, mul: 1, draw(c) {
+      c.fillStyle = c.strokeStyle = GREEN; circle(c, 5.35, .3); circle(c, 4.95, .09); circle(c, 3.55, .09); ring(c, 'Your menu, your way', 3.93, .92, 0); ring(c, 'Just right', 3.93, .92, 0, true);
+      c.globalCompositeOperation = 'destination-out'; c.fillRect(-6.2, -1.5, 12.4, 3); c.globalCompositeOperation = 'source-over'; c.lineWidth = .24; c.beginPath(); c.roundRect(-6.15, -1.42, 12.3, 2.84, .3); c.stroke();
+      say(c, 'Got it', 0, 1.02, 3); bowls(c, 0, -3.2, 1.2); say(c, day, 0, 2.62, .98, -.01); worn(c, .42, 4); } }] },
+    bowls: { hold: 1500, layers: [[0, '#FFB81F', -.05, .03], [1, '#FE7A4B', .06, 0], [2, GREEN, 0, 0]].map(([i, col, dx, dy], n) => ({ w: 9.4, h: 10.4, x: 80, y: 25.5, r: -9, at: n * 230, mul: 1, draw(c) { c.fillStyle = col; bowls(c, dx, -4.9 + dy, 5.7, [i]); if (i === 2) say(c, 'Got it', 0, 4.55, 3.15); worn(c, .5, 11 + i * 7); } })) },
+    big: { hold: 1000, layers: [{ w: 27, h: 13, x: 49.5, y: 46, r: -15, at: 0, mul: 1, draw(c) { c.fillStyle = '#FF6A3A'; c.globalAlpha = .22; say(c, 'Got it', .24, 2.8, 9.7, -.06); c.globalAlpha = 1; say(c, 'Got it', 0, 3.05, 9.7, -.06); worn(c, .58, 23); } }] },
+    seal: { hold: 1500, layers: [{ w: 11.4, h: 11.4, x: 79, y: 26, r: 9, at: 0, sheen: 9.2, draw(c) {
+      const sc = (r, a) => { c.beginPath(); for (let i = 0; i <= 336; i++) { const t = i / 336 * Math.PI * 2, q = r + a * Math.cos(t * 28); c[i ? 'lineTo' : 'moveTo'](Math.cos(t) * q, Math.sin(t) * q); } c.closePath(); };
+      const foil = (o) => { const g = c.createConicGradient ? c.createConicGradient(o, 0, 0) : c.createLinearGradient(-5, -5, 5, 5); ['#FFD763', '#F2A51A', '#FFF0B8', '#F6B62B', '#E2930C', '#FFE28A', '#F4AC1E', '#FFF3C4', '#EBA014', '#FFD763'].forEach((s, i) => g.addColorStop(i / 9, s)); return g; };
+      c.save(); c.shadowColor = 'rgba(70,35,0,.42)'; c.shadowBlur = .55 * PX; c.shadowOffsetY = .24 * PX; c.fillStyle = foil(.4); sc(4.9, .17); c.fill(); c.restore();
+      c.strokeStyle = 'rgba(140,82,0,.55)'; circle(c, 4.3, .07); c.strokeStyle = 'rgba(255,248,215,.9)'; circle(c, 4.23, .06); c.fillStyle = foil(2.2); c.beginPath(); c.arc(0, 0, 3.02, 0, 7); c.fill(); c.strokeStyle = 'rgba(140,82,0,.5)'; circle(c, 3.02, .06); c.strokeStyle = 'rgba(255,248,215,.9)'; circle(c, 2.95, .05);
+      [['rgba(255,248,215,.95)', .05], ['#7C4600', 0]].forEach(([col, k]) => { c.save(); c.translate(k, k); c.fillStyle = col; ring(c, 'Your menu, your way', 3.38, .72, 0); ring(c, 'Just right', 3.38, .78, 0, true); [-1, 1].forEach((s) => { c.beginPath(); c.arc(s * 3.66, 0, .13, 0, 7); c.fill(); }); bowls(c, 0, -2.2, 1.3); say(c, 'Got it', 0, 1.02, 2.12); c.restore(); }); } }] },
+  };
+  const ready = document.fonts.load("700 20px 'Visuelt Pro'").then(() => Object.values(STAMPS).forEach((s) => s.layers.forEach((l) => { const cv = l.cv = document.createElement('canvas'); cv.width = l.w * PX; cv.height = l.h * PX; const c = cv.getContext('2d', { willReadFrequently: true }); c.scale(PX, PX); c.translate(l.w / 2, l.h / 2); l.draw(c); })));
+  const stampOn = async (slip) => { // each hit: a shadow closes in, the ink lands, the paper jumps
+    await ready; const s = STAMPS[slip.dataset.stamp], ink = slip.querySelector('.ink'); ink.replaceChildren();
+    s.layers.forEach((l) => {
+      const at = reduce ? 0 : l.at + 170, spot = (e, w = l.w, h = l.h) => { e.style.cssText = `left:${l.x}%;top:${l.y}%;width:${w}em;height:${h}em;margin:${-h / 2}em 0 0 ${-w / 2}em;rotate:${l.r}deg`; ink.append(e); return e; };
+      const cv = document.createElement('canvas'); cv.width = l.cv.width; cv.height = l.cv.height; cv.getContext('2d').drawImage(l.cv, 0, 0); if (l.mul) cv.className = 'mul'; if (reduce) { spot(cv); return; }
+      const sh = document.createElement('i'); sh.className = 'shade'; spot(sh, Math.min(l.w, 14), Math.min(l.h, 10)).animate([{ opacity: 0, transform: 'translate(3em, 3.4em) scale(1.5)' }, { opacity: .55, transform: 'translate(.2em, .3em) scale(1)' }, { opacity: 0, transform: 'none' }], { duration: 230, delay: at - 170, easing: 'ease-in', fill: 'both' });
+      spot(cv).animate(l.mul ? [{ opacity: 0, transform: 'scale(1.55)' }, { opacity: 1, transform: 'scale(.975)', offset: .55 }, { opacity: 1, transform: 'none' }] : [{ opacity: 0, transform: 'scale(1.7) rotate(-26deg)' }, { opacity: 1, transform: 'scale(.95) rotate(2deg)', offset: .6 }, { opacity: 1, transform: 'none' }], { duration: l.mul ? 190 : 340, delay: at, easing: 'cubic-bezier(.3, 0, .4, 1)', fill: 'both' });
+      slip.animate([{ translate: '0 0', rotate: '0deg' }, { translate: '0 5px', rotate: l.r > 0 ? '-.4deg' : '.4deg' }, { translate: '0 0', rotate: '0deg' }], { duration: 210, delay: at + 90, easing: 'ease-out' });
+      if (l.sheen) { const g = document.createElement('i'); g.className = 'sheen'; spot(g, l.sheen, l.sheen); g.style.setProperty('animation-delay', at + 'ms'); }
+    });
+    return reduce ? 300 : s.hold;
+  };
+
+  /* ---------- side by side ---------- */
+  const SAMPLE = { name: 'Alex Moreno', email: 'alex@samplebistro.com', venue: 'Sample Bistro' };
+  document.querySelectorAll('#errors .card').forEach((card, i) => { const slip = card.querySelector('.slip'), f = wire(slip, () => { f.form.querySelector('.go').textContent = 'That’s everything'; setTimeout(() => { f.form.querySelector('.go').textContent = 'Book a demo'; f.clear(); }, 1800); }), show = () => { f.fill({ email: 'alex@' }); f.check(); }; card.querySelector('.re').addEventListener('click', show); once(card, .5, () => setTimeout(show, 250 + i * 220)); });
+  document.querySelectorAll('#stamps .card').forEach((card, i) => { const slip = card.querySelector('.slip'), f = wire(slip, () => hit()), hit = () => stampOn(slip); f.fill(SAMPLE); slip.querySelector('form').inert = true; slip.style.cursor = 'pointer'; slip.addEventListener('click', hit); card.querySelector('.re').addEventListener('click', hit); once(card, .5, () => setTimeout(hit, 250 + i * 480)); });
+
+  /* ---------- the full-size check ---------- */
+  document.querySelectorAll('.cp').forEach((sec) => {
+    const pin = sec.querySelector('.cp-pin'), slip = sec.querySelector('.slip.main'), ty = sec.querySelector('.slip.ty'), led = sec.querySelector('.prn .led'), [w1, w2] = sec.querySelectorAll('h2 span'), sub = sec.querySelector('.sub'), h2 = sec.querySelector('h2');
+    let H = 0, x1 = 0, x2 = 0, lit = 0; const ease = (t) => t * t * (3 - 2 * t);
+    const place = () => {
+      const p = reduce ? 1 : clamp(-sec.getBoundingClientRect().top / (sec.offsetHeight - pin.offsetHeight)), a = 1 - ease(clamp((p - .03) / .34)), peek = small.matches ? 70 : 86;
+      slip.style.setProperty('--v', (peek + (H - peek) * clamp(p / .92)).toFixed(1));
+      if (small.matches) { const up = `translateY(${(a * 30).toFixed(2)}svh) scale(${(1 + a * .12).toFixed(3)})`; h2.style.transform = up; sub.style.transform = `translateY(${(a * 30 + 9).toFixed(2)}svh)`; }
+      else { h2.style.transform = ''; w1.style.transform = `translateX(${(x1 * a).toFixed(1)}px)`; w2.style.transform = `translateX(${(x2 * a).toFixed(1)}px)`; sub.style.transform = ''; }
+      sub.style.opacity = clamp(1 - (1 - a) * 2.4).toFixed(2);
+    };
+    const measure = () => { w1.style.transform = w2.style.transform = ''; H = slip.offsetHeight - 14; const a = w1.getBoundingClientRect(), b = w2.getBoundingClientRect(), gap = a.height * .2, W = a.width + b.width + gap, l = (pin.clientWidth - W) / 2; x1 = l - a.left; x2 = l + a.width + gap - b.left; place(); };
+    measure(); document.fonts.ready.then(measure); addEventListener('load', measure); addEventListener('resize', measure);
+    addEventListener('scroll', () => { place(); led.classList.add('on'); clearTimeout(lit); lit = setTimeout(() => led.classList.remove('on'), 160); }, { passive: true });
+
+    let busy = false;
+    const f = wire(slip, async () => {
+      if (busy || sec.classList.contains('got')) return; busy = true;
+      const who = f.form.elements.name.value.trim().split(/\s+/)[0]; ty.querySelector('b').textContent = `Thank you, ${who}.`; document.activeElement.blur(); sec.classList.add('got');
+      await wait(await stampOn(slip)); await rip().catch((err) => console.warn('paper:', err.message)); slip.style.visibility = 'hidden'; led.classList.add('on'); sec.classList.add('done'); await wait(reduce ? 0 : 1500); led.classList.remove('on'); busy = false;
+    });
+    slip.addEventListener('missed', () => { led.classList.add('err'); setTimeout(() => led.classList.remove('err'), 1300); });
+    const reset = () => { sec.classList.remove('got', 'rip', 'done'); slip.style.visibility = ''; slip.querySelector('.ink').replaceChildren(); f.clear(); measure(); };
+    const there = async () => { const y = () => sec.getBoundingClientRect().bottom - innerHeight; if (Math.abs(y()) < 40) return; scrollTo({ top: scrollY + y(), behavior: reduce ? 'auto' : 'smooth' }); for (let i = 0; i < 60 && Math.abs(y()) > 4; i++) await wait(50); await wait(200); };
+    const P = [...document.querySelectorAll('.picks button')], mark = () => P.forEach((b) => { const on = b.dataset.err ? b.dataset.err === slip.dataset.err : b.dataset.stamp === slip.dataset.stamp; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); mark();
+    P.forEach((b) => b.addEventListener('click', async () => {
+      if (busy) return; reset(); if (b.dataset.err) slip.dataset.err = b.dataset.err; else slip.dataset.stamp = b.dataset.stamp; mark(); await there(); await wait(250);
+      if (b.dataset.err) { f.check(); slip.dispatchEvent(new Event('missed')); } else { f.fill(SAMPLE); f.form.requestSubmit(); }
+    }));
+
+    // the filled-in check becomes a real sheet, gripped along the printer's teeth. A pull to the right starts the tear at
+    // the left corner, it runs along the teeth, and the freed check swings away
+    const rip = async () => {
+      const st = await GoldiPaper.stage(pin); if (!st) return;
+      st.size(pin.clientWidth, pin.clientHeight); const b = slip.getBoundingClientRect(), o = pin.getBoundingClientRect(), em = parseFloat(getComputedStyle(slip).fontSize), tooth = em * .56, prn = sec.querySelector('.prn'), mouth = prn.getBoundingClientRect().top - b.top;
+      const look = getComputedStyle(slip), paper = look.getPropertyValue('--paper').trim(), ink = look.getPropertyValue('--ink').trim(), mark = slip.querySelector('.g-logo'), m0 = mark.getBoundingClientRect(), logo = new Image(); logo.src = '../assets/brand/goldi-logo.svg'; await logo.decode();
+      const over = (c, w, h) => {
+        { const k = 4, l = document.createElement('canvas'); l.width = m0.width * k; l.height = m0.height * k; const x = l.getContext('2d'); x.drawImage(logo, 0, 0, l.width, l.height); x.globalCompositeOperation = 'source-in'; x.fillStyle = ink; x.fillRect(0, 0, l.width, l.height); c.drawImage(l, m0.left - b.left, m0.top - b.top, m0.width, m0.height); }
+        wet.forEach((l) => { c.save(); c.translate(w * l.x / 100, b.height * l.y / 100); c.rotate(l.r * Math.PI / 180); c.globalCompositeOperation = l.mul ? 'multiply' : 'source-over'; c.drawImage(l.cv, -l.w * em / 2, -l.h * em / 2, l.w * em, l.h * em); c.restore(); });
+        c.globalCompositeOperation = 'destination-out'; c.beginPath(); for (let x = w / 2 % (tooth * 2) - tooth * 2; x < w + tooth * 2; x += tooth * 2) { c.moveTo(x, 0); c.lineTo(x + tooth, tooth); c.lineTo(x + tooth * 2, 0); c.moveTo(x - tooth, h + 1); c.lineTo(x, h - tooth); c.lineTo(x + tooth, h + 1); } c.fill(); c.globalCompositeOperation = 'source-over'; // torn teeth, top and bottom
+      };
+      const blocks = [...slip.querySelectorAll('[data-fill]')].map((e) => { const r = e.getBoundingClientRect(); return [getComputedStyle(e).backgroundColor, r.left - b.left, r.top - b.top, r.width, r.height]; });
+      const bg = (c, w, h) => { c.fillStyle = paper; c.fillRect(0, 0, w, h); blocks.forEach(([f, ...r]) => { c.fillStyle = f; c.fillRect(...r); }); }, inkEl = slip.querySelector('.ink'), wet = STAMPS[slip.dataset.stamp].layers, layer = slip.querySelector('.bg'); inkEl.remove(); layer.remove();
+      const t = st.texture(slip, { zig: false, fills: true, bg, over, h: mouth }); slip.prepend(layer); slip.append(inkEl);
+      const s = st.add(t, () => [b.left - o.left, b.top - o.top], { nx: 20, seed: 1, g: 620, curl: 0, rest: 0, wall: -400, bend: .03, cross: .3, its: 9 }), foot = s.ny * s.C, W = t.w, H = t.h;
+      s.pin = new Uint8Array(s.n); for (let i = 0; i < s.C; i++) s.pin[foot + i] = 1; for (let k = 2; k < s.n * 3; k += 3) s.P[k] = s.O[k] = 0;
+      const TUG = .2, TEAR = .66, sm = (x) => x * x * (3 - 2 * x); let q = 0, front = -1;
+      s.top = (u) => { // where the hand takes the top edge
+        const a = sm(clamp(q / TUG)), r = clamp((q - TUG) / TEAR), e = Math.max(0, q - TUG - TEAR + .05), ang = a * .024 + r * (.35 + .65 * r) * .25 + Math.min(.34, e * .85), px = W * (.42 + .58 * r), x = u * W - px, cs = Math.cos(ang), sn = Math.sin(ang);
+        return [px + x * cs + H * sn + e * e * 2500, H + x * sn - H * cs - a * 3 - e * 150, a * 10 + r * 60 + Math.min(1, e * 4) * 40 + Math.sin(u * Math.PI) * r * 26];
+      };
+      pin.append(st.cv); st.seen = true; st.draw(); slip.style.visibility = 'hidden'; sec.classList.add('rip');
+      await new Promise((done) => {
+        const end = () => { if (!st.busy) return; st.busy = null; st.seen = false; st.cv.remove(); done(); }; setTimeout(end, 4000);
+        st.busy = (dt) => {
+          q += dt; const r = clamp((q - TUG) / TEAR), f = Math.floor((r + Math.sin(r * Math.PI * 7) * .028) * (s.nx + 1)) - (r > 0 ? 0 : 1); // it catches on the teeth as it goes
+          if (r > 0 && front < 0) prn.animate([0, 2.5, -2, 2, -1.5, 1.5, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: TEAR * 1000 });
+          while (front < Math.min(s.nx, f)) { front++; s.pin[foot + front] = 0; }
+          if (r >= 1 && s.pin) s.pin = null;
+          if (q > 1.62) end(); else st.wake();
+        }; st.wake();
+      });
+    };
+  });
+
+  /* ---------- HE-3N…: HE-3's pins, one set per photo ---------- */
+  // position on the photo (%), icon, who, verb, note. Diets and notes are illustrative, but each one matches what's on that plate.
+  const PINS = {
+    N: [[56.5, 17.5, 'low_carb', 'Low carb', 'Substitute', 'greens for rice'], [32.9, 37, 'shellfish', 'No shellfish', 'Substitute', 'chicken for shrimp'], [55.9, 55.8, 'dairy_free', 'Dairy free', 'Substitute', 'roast potatoes for mash'], [77.5, 73.4, 'tree_nuts', 'No tree nuts', 'Omit', 'chopped nuts'], [36.7, 76, 'keto', 'Keto', 'Substitute', 'side salad for chips'], [77.6, 38, 'onion', 'No onion', 'Omit', 'fried onions']],
+    O: [[64.8, 17, 'gluten_free', 'Gluten free', 'Substitute', 'grilled chicken for fried'], [42.7, 27.8, 'onion', 'No onion', 'Omit', 'red onion'], [64.3, 48.4, 'vegetarian', 'Vegetarian', 'Substitute', 'veggie dumplings for pork'], [85, 37.5, 'low_carb', 'Low carb', 'Substitute', 'greens for rice'], [62.3, 80.8, 'vegan', 'Vegan', 'Substitute', 'tofu for chicken'], [86.3, 79.4, 'soy', 'No soy', 'Omit', 'soy sauce']],
+    P: [[68.6, 30.3, 'tree_nuts', 'No tree nuts', 'Substitute', 'herb oil for pesto'], [50.4, 27.2, 'dairy_free', 'Dairy free', 'Omit', 'parmesan'], [79.2, 54, 'gluten_free', 'Gluten free', 'Substitute', 'rice noodles for spaghetti'], [55.3, 62.5, 'tomatoes', 'No tomatoes', 'Omit', 'cherry tomatoes'], [71.3, 76.4, 'vegan', 'Vegan', 'Omit', 'parmesan']],
+    Q: [[66, 53.9, 'dairy_free', 'Dairy free', 'Omit', 'mozzarella'], [57.6, 13.3, 'gluten_free', 'Gluten free', 'Omit', 'toast'], [83.3, 21.9, 'tomatoes', 'No tomatoes', 'Omit', 'cherry tomatoes'], [83.1, 83.6, 'low_carb', 'Low carb', 'Substitute', 'greens for noodles'], [44.9, 85.2, 'onion', 'No onion', 'Omit', 'scallions'], [36.3, 57, 'vegan', 'Vegan', 'Omit', 'quail eggs']],
+    R: [[60.5, 27.3, 'vegan', 'Vegan', 'Substitute', 'coconut milk for cream'], [42.2, 30.5, 'tree_nuts', 'No tree nuts', 'Omit', 'toasted almonds'], [73.6, 43.8, 'vegetarian', 'Vegetarian', 'Substitute', 'lentils for lamb'], [53.4, 53, 'dairy_free', 'Dairy free', 'Omit', 'cream'], [62, 81, 'onion', 'No onion', 'Omit', 'raw onion'], [82.4, 71, 'keto', 'Keto', 'Substitute', 'cauliflower for rice']],
+    S: [[63.8, 29.7, 'tree_nuts', 'No tree nuts', 'Omit', 'sliced almonds'], [89.1, 42.2, 'dairy_free', 'Dairy free', 'Omit', 'hollandaise'], [72, 80.5, 'vegan', 'Vegan', 'Substitute', 'avocado for burrata'], [32.8, 22.6, 'garlic', 'No garlic', 'Omit', 'garlic sauce'], [48, 69.5, 'low_carb', 'Low carb', 'Substitute', 'side salad for fries']],
+    T: [[51.2, 20, 'dairy_free', 'Dairy free', 'Substitute', 'coconut milk for cream'], [67.6, 30.8, 'onion', 'No onion', 'Omit', 'pickled onion'], [46, 76.6, 'vegetarian', 'Vegetarian', 'Substitute', 'paneer for chicken'], [67.4, 75, 'gluten_free', 'Gluten free', 'Omit', 'samosas'], [86.2, 71, 'garlic', 'No garlic', 'Omit', 'garlic butter'], [33, 19.8, 'vegan', 'Vegan', 'Substitute', 'tofu for paneer']],
+  };
+  const DOWN = 82 + 40 * 1.12 + 92; // pins this close to the menu hang their card below
+  document.querySelectorAll('.he3').forEach((sec) => {
+    const tbl = sec.querySelector('.tbl'), txt = sec.querySelector('.txt'), vis = seen(sec);
+    tbl.insertAdjacentHTML('beforeend', PINS[sec.dataset.pins].map(([x, y, ic, who, verb, what], i) => `<button type="button" class="pin" style="--x:${x}%;--y:${y}%;--dl:${-i * .4}s"><span class="card"><span class="who"><img src="${I(ic)}" alt="">${who}</span><span class="note"><div><p><b>${verb}:</b> ${what}</p></div></span></span></button>`).join(''));
+    const pins = [...tbl.querySelectorAll('.pin')]; let i = -1, held = 0, shown = [];
+    const words = () => [...txt.querySelectorAll('h1, h2, p, .btn')].flatMap((e) => { if (e.matches('.btn')) return [e.getBoundingClientRect()]; const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()]; });
+    const reach = (p, on) => (Math.max(p.querySelector('.who').offsetWidth, on ? p.querySelector('.note p').scrollWidth + 4 : 0) + 26) * (on ? 1.12 : 1) / 2;
+    const edge = (x, y, b) => small.matches ? 0 : Math.max(0, ...words().filter((q) => q.width && q.left - b.left < x && q.bottom - b.top > y - (y < DOWN ? 22 : 120) && q.top - b.top < y + (y < DOWN ? 128 : 22)).map((q) => q.right - b.left)); // where the headline and paragraph end beside this pin
+    const fit = (p) => { // keep the whole card on screen and off the words: slide it sideways, or hang it below the pin
+      const b = sec.getBoundingClientRect(), r = p.getBoundingClientRect(), x = r.left + r.width / 2 - b.left, y = r.top + r.height / 2 - b.top, on = p.classList.contains('on'), k = on ? 1.12 : 1, w = reach(p, on), m = 16, lo = Math.max(m, edge(x, y, b));
+      p.style.setProperty('--dx', (clamp(x, lo + w, b.width - m - w) - x) / k + 'px'); p.classList.toggle('dn', y < DOWN);
+    };
+    const open = (n) => { i = n; pins.forEach((p, j) => p.classList.toggle('on', j === n)); pins.forEach(fit); };
+    const lay = () => { const b = sec.getBoundingClientRect(), t = txt.getBoundingClientRect().top; shown = pins.filter((p) => { p.style.display = ''; const r = p.getBoundingClientRect(), x = r.left + 13, y = r.top + 13, ok = x > b.left + 24 && x < b.right - 24 && y > b.top + 84 && y < (small.matches ? t - 24 : b.bottom - 26) && x - b.left > edge(x - b.left, y - b.top, b) + 24; if (!ok) p.style.display = 'none'; return ok; }).map((p) => pins.indexOf(p)); open(shown.includes(i) ? i : shown[0] ?? -1); };
+    pins.forEach((p, n) => ['pointerenter', 'focus', 'click'].forEach((ev) => p.addEventListener(ev, () => { held = Date.now(); if (i !== n) open(n); })));
+    document.fonts.ready.then(lay); addEventListener('resize', lay);
+    if (reduce) return;
+    setInterval(() => { if (!vis.on || document.hidden || Date.now() - held < 5000 || shown.length < 2) return; open(shown[(shown.indexOf(i) + 1) % shown.length]); }, 2600);
+    if (matchMedia('(hover: hover) and (min-width: 761px)').matches) sec.addEventListener('pointermove', (e) => { const r = sec.getBoundingClientRect(); tbl.style.setProperty('--mx', ((.5 - (e.clientX - r.left) / r.width) * 20).toFixed(1) + 'px'); tbl.style.setProperty('--my', ((.5 - (e.clientY - r.top) / r.height) * 14).toFixed(1) + 'px'); });
+  });
+
+})();
+</script>
+</body>
+</html>

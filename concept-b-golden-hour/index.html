@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldi · Concept B · Golden Hour</title>
+<link rel="icon" href="../assets/brand/goldi-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/goldi.css">
+<style>
+  :root { --ink: #0E1714; --deep: #13241F; --gold: #FFBF30; --gold-soft: #E9C77A; --line: rgba(248,245,235,.14); }
+  body { background: var(--ink); color: var(--cream); overflow-x: hidden; }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -.01em; }
+  .wrap { width: min(1280px, 92vw); margin: 0 auto; }
+  .label { font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-soft); display: inline-flex; align-items: center; gap: 12px; }
+  .label::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font: 500 15px/1 'Visuelt Pro', sans-serif; letter-spacing: .02em; padding: 18px 28px; border-radius: 999px; transition: transform .3s var(--ease-out), background .3s, color .3s; }
+  .btn.gold { background: var(--gold); color: var(--ink); }
+  .btn.gold:hover { transform: translateY(-2px); background: #ffd15e; }
+  .btn.line { box-shadow: inset 0 0 0 1px rgba(248,245,235,.5); color: var(--cream); }
+  .btn.line:hover { background: rgba(248,245,235,.1); }
+  .btn .arr { transition: transform .3s var(--ease-out); }
+  .btn:hover .arr { transform: translateX(4px); }
+
+  /* ---------- nav ---------- */
+  .nav { position: fixed; inset: 0 0 auto; z-index: 60; transition: background .4s, backdrop-filter .4s; }
+  .nav.solid { background: rgba(14,23,20,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+  .nav .g-logo { font-size: 30px; color: var(--gold); }
+  .nav ul { display: flex; gap: 38px; list-style: none; margin: 0; padding: 0; font-size: 14px; letter-spacing: .04em; }
+  .nav ul a { text-decoration: none; opacity: .85; }
+  .nav ul a:hover { opacity: 1; color: var(--gold); }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; height: 100vh; min-height: 720px; overflow: hidden; }
+  .slides { position: absolute; inset: 0; }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+  .slide.on { opacity: 1; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+  .slide.on img { animation: kenburns 9s linear forwards; }
+  @keyframes kenburns { from { transform: scale(1.12) translate(1.5%, 1%); } to { transform: scale(1.02) translate(0, 0); } }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,16,14,.88) 0%, rgba(10,16,14,.55) 45%, rgba(10,16,14,.2) 100%), linear-gradient(0deg, rgba(10,16,14,.85) 0%, transparent 40%); }
+  .hero .wrap { position: relative; z-index: 3; height: 100%; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 30px; }
+  .hero h1 { font-size: clamp(3.6rem, 7.6vw, 8.2rem); line-height: .9; margin: 22px 0 26px; }
+  .hero h1 em { color: var(--gold); }
+  .hero h1 .line { display: block; overflow: hidden; }
+  .hero h1 .line span { display: block; transform: translateY(105%); animation: rise 1.2s var(--ease-out) forwards; }
+  .hero h1 .line:nth-child(2) span { animation-delay: .12s; } .hero h1 .line:nth-child(3) span { animation-delay: .24s; }
+  @keyframes rise { to { transform: none; } }
+  .hero p { font-size: 19px; line-height: 1.55; max-width: 31em; color: rgba(248,245,235,.82); margin: 0 0 34px; }
+  .hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-phone { justify-self: center; perspective: 1400px; }
+  .hero-phone .phone { --pw: min(300px, 22vw); transform: rotateY(-16deg) rotateX(4deg) rotateZ(1deg); transform-style: preserve-3d; animation: phoneIn 1.6s .3s var(--ease-out) both; box-shadow: inset 0 0 0 1.5px #4a4a4f, inset 0 0 0 4px #0b0b0c, 40px 60px 90px -30px rgba(0,0,0,.8); }
+  @keyframes phoneIn { from { opacity: 0; transform: translateY(80px) rotateY(-30deg) rotateX(10deg); } }
+  .story-bar { position: absolute; z-index: 4; left: 0; right: 0; bottom: 34px; }
+  .story-bar .wrap { display: flex; gap: 18px; align-items: end; height: auto; grid-template-columns: none; }
+  .sb { flex: 1; cursor: pointer; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(248,245,235,.6); transition: color .3s; background: none; border: 0; padding: 0; text-align: left; font-family: inherit; }
+  .sb.on { color: var(--cream); }
+  .sb i { display: block; height: 2px; background: rgba(248,245,235,.2); margin-top: 10px; position: relative; overflow: hidden; }
+  .sb i::after { content: ''; position: absolute; inset: 0; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+  .sb.on i::after { animation: fill var(--slide, 6s) linear forwards; }
+  .sb.done i::after { transform: scaleX(1); }
+  @keyframes fill { to { transform: scaleX(1); } }
+
+  /* ---------- partners ---------- */
+  .partners { border-block: 1px solid var(--line); padding: 34px 0; display: flex; align-items: center; gap: 40px; }
+  .partners .label { flex: none; padding-left: 4vw; }
+  .partners .marquee { --gap: 90px; --dur: 38s; flex: 1 1 0; min-width: 0; }
+  .pmark { display: flex; align-items: center; height: 56px; white-space: nowrap; color: rgba(248,245,235,.7); transition: color .3s; }
+  .pmark:hover { color: var(--gold); }
+  .pm-hyatt { font: 400 21px/1 'Instrument Serif', Georgia, serif; letter-spacing: .34em; }
+  .pm-hyatt small { display: block; font-size: 10px; letter-spacing: .5em; margin-top: 6px; text-align: center; font-family: 'Visuelt Pro'; }
+  .pm-circa { font: italic 400 34px/1 'Instrument Serif', Georgia, serif; }
+  .pm-circa b { font: 700 30px/1 'Visuelt Pro'; margin-left: 6px; }
+  .pm-army { font: 700 18px/1 'Visuelt Pro', sans-serif; letter-spacing: .24em; border: 1px solid currentColor; padding: 12px 16px; height: auto; }
+  .pm-bci { font: 500 22px/1 'Visuelt Pro', sans-serif; letter-spacing: .12em; text-transform: uppercase; gap: 12px; }
+  .pm-bci i { width: 24px; height: 24px; border: 2px solid currentColor; transform: rotate(45deg); }
+
+  /* ---------- manifesto ---------- */
+  .manifesto { padding: 160px 0 130px; text-align: center; }
+  .manifesto h2 { font-size: clamp(2.6rem, 5.4vw, 5.6rem); line-height: 1.04; margin: 26px auto 0; max-width: 15em; }
+  .pill { display: inline-block; width: 1.9em; height: .88em; border-radius: 999px; overflow: hidden; vertical-align: -.06em; margin: 0 .08em; }
+  .pill img { width: 100%; height: 100%; object-fit: cover; }
+  .manifesto h2 em { color: var(--gold); }
+
+  /* ---------- journey (horizontal pinned) ---------- */
+  .journey { height: 360vh; position: relative; }
+  .journey .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+  .journey .head { position: absolute; top: 120px; left: 4vw; right: 4vw; display: flex; justify-content: space-between; align-items: end; z-index: 2; }
+  .journey .head h3 { font-size: clamp(2.2rem, 3.6vw, 3.6rem); margin: 10px 0 0; line-height: 1; }
+  .journey .count { font-size: 14px; letter-spacing: .2em; color: rgba(248,245,235,.6); }
+  .journey .count b { color: var(--gold); font-weight: 500; }
+  .track { display: flex; gap: 6vw; padding: 120px 4vw 0; will-change: transform; }
+  .panel { flex: none; width: min(980px, 76vw); height: min(560px, 62vh); position: relative; display: grid; grid-template-columns: 1.25fr .75fr; gap: 0; }
+  .panel .photo { border-radius: 26px; overflow: hidden; position: relative; }
+  .panel .photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.6s var(--ease-out); }
+  .panel.vis .photo img { transform: scale(1); }
+  .panel .photo .where { position: absolute; left: 24px; top: 22px; background: rgba(14,23,20,.65); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 10px 16px; border-radius: 999px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+  .panel .copy { padding: 0 0 10px 120px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .panel .copy h4 { font-size: clamp(2rem, 2.8vw, 2.9rem); line-height: 1.02; margin: 0 0 14px; }
+  .panel .copy p { color: rgba(248,245,235,.74); font-size: 17px; line-height: 1.55; margin: 0; }
+  .panel .phone { --pw: min(232px, 17vw); position: absolute; left: 52%; top: 50%; transform: translate(-50%, -50%) rotate(-4deg); transition: transform 1s var(--ease-out); }
+  .panel:nth-child(odd) .phone { transform: translate(-50%, -46%) rotate(4deg); }
+
+  /* ---------- before / after ---------- */
+  .compare { padding: 150px 0; }
+  .compare .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 80px; }
+  .compare h2 { font-size: clamp(2.8rem, 5vw, 5rem); line-height: 1; margin: 20px 0 22px; }
+  .compare h2 em { color: var(--gold); }
+  .compare p { color: rgba(248,245,235,.75); font-size: 18px; line-height: 1.6; max-width: 30em; }
+  .legend { display: flex; gap: 26px; margin-top: 30px; font-size: 14px; }
+  .legend span { display: flex; gap: 10px; align-items: center; }
+  .legend i { width: 12px; height: 12px; border-radius: 50%; background: rgba(248,245,235,.35); }
+  .legend span + span i { background: var(--gold); }
+  .ba { justify-self: center; position: relative; }
+  .ba .phone { --pw: min(330px, 25vw); }
+  .ba .screen { cursor: ew-resize; touch-action: none; }
+  .ba .screen .after { clip-path: inset(0 0 0 var(--cut, 50%)); }
+  .ba .handle { position: absolute; z-index: 5; top: 0; bottom: 0; left: var(--cut, 50%); width: 2px; background: var(--gold); transform: translateX(-1px); pointer-events: none; }
+  .ba .handle::after { content: '‹ ›'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 46px; height: 46px; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; font: 700 18px/1 'Visuelt Pro'; letter-spacing: 2px; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+  .ba .tagl, .ba .tagr { position: absolute; z-index: 6; top: 18%; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; padding: 9px 14px; border-radius: 999px; white-space: nowrap; }
+  .ba .tagl { right: calc(100% + 18px); background: rgba(248,245,235,.12); }
+  .ba .tagr { left: calc(100% + 18px); background: var(--gold); color: var(--ink); top: 30%; }
+  .ba .hint { text-align: center; margin-top: 22px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: rgba(248,245,235,.5); }
+
+  /* ---------- benefits list with cursor image ---------- */
+  .benefits { padding: 60px 0 160px; }
+  .benefits h2 { font-size: clamp(2.6rem, 4.6vw, 4.6rem); line-height: 1; margin: 20px 0 60px; max-width: 12em; }
+  .row { display: grid; grid-template-columns: 90px 1.1fr 1fr 40px; gap: 30px; align-items: center; padding: 34px 0; border-top: 1px solid var(--line); cursor: default; transition: padding .4s var(--ease-out), color .3s; }
+  .row:last-child { border-bottom: 1px solid var(--line); }
+  .row .no { font-size: 14px; letter-spacing: .16em; color: var(--gold-soft); }
+  .row h3 { font-size: clamp(1.9rem, 3vw, 3rem); line-height: 1; margin: 0; transition: transform .5s var(--ease-out), color .3s; }
+  .row p { margin: 0; color: rgba(248,245,235,.66); font-size: 16px; line-height: 1.55; }
+  .row .plus { font-size: 26px; color: var(--gold); transition: transform .4s var(--ease-out); justify-self: end; }
+  .row:hover { padding: 46px 0; }
+  .row:hover h3 { transform: translateX(14px); color: var(--gold); }
+  .row:hover .plus { transform: rotate(45deg); }
+  .peek { position: fixed; z-index: 40; left: 0; top: 0; width: 300px; height: 210px; border-radius: 18px; overflow: hidden; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.7) rotate(-4deg); transition: opacity .3s, transform .4s var(--ease-out); box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); }
+  .peek.on { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-4deg); }
+  .peek img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- gallery strip ---------- */
+  .gallery { padding: 0 0 150px; }
+  .gallery .marquee { --gap: 20px; --dur: 70s; -webkit-mask: none; mask: none; }
+  .gallery figure { margin: 0; width: 340px; height: 440px; border-radius: 22px; overflow: hidden; position: relative; }
+  .gallery figure:nth-child(even) { height: 380px; margin-top: 60px; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.92); transition: filter .5s, transform 1s var(--ease-out); }
+  .gallery figure:hover img { filter: saturate(1.1); transform: scale(1.05); }
+  .gallery figcaption { position: absolute; left: 16px; bottom: 14px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; background: rgba(14,23,20,.6); padding: 8px 12px; border-radius: 999px; backdrop-filter: blur(6px); }
+
+  /* ---------- CTA ---------- */
+  .cta { position: relative; padding: 170px 0 150px; text-align: center; overflow: hidden; background: var(--deep); }
+  .cta::before { content: ''; position: absolute; left: 50%; top: 100%; width: 1400px; height: 1400px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255,191,48,.38), rgba(255,191,48,0) 62%); animation: sun 8s ease-in-out infinite alternate; }
+  @keyframes sun { to { transform: translate(-50%, -56%) scale(1.08); } }
+  .cta .wrap { position: relative; }
+  .cta h2 { font-size: clamp(3.2rem, 7.4vw, 8rem); line-height: .92; margin: 24px 0 26px; }
+  .cta h2 em { color: var(--gold); }
+  .cta p { color: rgba(248,245,235,.75); font-size: 19px; max-width: 30em; margin: 0 auto 38px; line-height: 1.55; }
+  footer { border-top: 1px solid var(--line); padding: 36px 0 96px; font-size: 13px; color: rgba(248,245,235,.55); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  footer .g-logo { color: var(--gold); font-size: 26px; }
+  footer nav { display: flex; gap: 26px; }
+  footer a { text-decoration: none; }
+
+  @media (max-width: 900px) {
+    .nav ul { display: none; }
+    .hero .wrap { grid-template-columns: 1fr; padding-top: 110px; align-content: center; }
+    .hero-phone { display: none; }
+    .sb { font-size: 0; }
+    .partners { flex-direction: column; align-items: stretch; }
+    .partners .marquee { flex: none; width: 100%; }
+    .journey { height: auto; }
+    .journey .pin { position: static; height: auto; padding: 80px 0; }
+    .journey .head { position: static; margin-bottom: 30px; }
+    .track { flex-direction: column; padding-top: 0; transform: none !important; }
+    .panel { width: 92vw; height: auto; grid-template-columns: 1fr; }
+    .panel .photo { height: 340px; }
+    .panel .phone { display: none; }
+    .panel .copy { padding: 22px 0 0; }
+    .compare .wrap { grid-template-columns: 1fr; }
+    .ba .tagl, .ba .tagr { display: none; }
+    .ba .phone { --pw: 300px; }
+    .row { grid-template-columns: 50px 1fr; }
+    .row p, .row .plus { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" aria-label="Goldi home"><span class="g-logo"></span></a>
+    <ul>
+      <li><a href="#journey">The guest journey</a></li>
+      <li><a href="#compare">See the difference</a></li>
+      <li><a href="#benefits">For operators</a></li>
+      <li><a href="#partners">Partners</a></li>
+    </ul>
+    <a class="btn gold" href="#cta" style="padding:13px 22px">Request a demo</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" data-section="B1 · Cinematic slideshow hero">
+  <div class="slides" id="slides">
+    <div class="slide on"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=2200&q=80&auto=format&fit=crop" alt="Resort pool lined with palms"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=2200&q=80&auto=format&fit=crop" alt="Plated dish in a fine dining room"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1596701062351-8c2c14d1fdd0?w=2200&q=80&auto=format&fit=crop" alt="Room service breakfast tray"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1572715376701-98568319fd0b?w=2200&q=80&auto=format&fit=crop" alt="Chef finishing a plate"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1611765083444-a3ce30f1c885?w=2200&q=80&auto=format&fit=crop" alt="Guests toasting over dinner"></div>
+  </div>
+  <div class="wrap">
+    <div>
+      <span class="label">For hotels, resorts &amp; restaurants</span>
+      <h1 class="serif"><span class="line"><span>Hospitality,</span></span><span class="line"><span>personalized to</span></span><span class="line"><span>the <em>plate.</em></span></span></h1>
+      <p>Goldi turns every menu on property, from the pool to in-room dining, into a personal menu for each guest. Diets, allergies and dislikes handled before the server even arrives.</p>
+      <div class="ctas"><a class="btn gold" href="#cta">Request a demo <span class="arr">→</span></a><a class="btn line" href="#journey">Follow a guest</a></div>
+    </div>
+    <div class="hero-phone"><div class="phone" data-clips="diet,avoid,menu" aria-label="Recording of the Goldi guest app"></div></div>
+  </div>
+  <div class="story-bar">
+    <div class="wrap" id="storyBar">
+      <button class="sb on">Poolside<i></i></button>
+      <button class="sb">The dining room<i></i></button>
+      <button class="sb">In-room dining<i></i></button>
+      <button class="sb">The kitchen<i></i></button>
+      <button class="sb">The table<i></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTNERS ================= -->
+<section class="partners" id="partners" data-section="B2 · Partner strip">
+  <span class="label">Trusted by teams at</span>
+  <div class="marquee">
+    <div class="marquee__track">
+      <div class="pmark pm-hyatt"><div>HYATT REGENCY<small>MAUI · IN-ROOM DINING</small></div></div>
+      <div class="pmark pm-circa">Circa<b>55</b></div>
+      <div class="pmark pm-army">ARMY DINEX</div>
+      <div class="pmark pm-bci"><i></i>BCI Marines</div>
+      <div class="pmark pm-hyatt"><div>HYATT REGENCY<small>MAUI · IN-ROOM DINING</small></div></div>
+      <div class="pmark pm-circa">Circa<b>55</b></div>
+      <div class="pmark pm-army">ARMY DINEX</div>
+      <div class="pmark pm-bci"><i></i>BCI Marines</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MANIFESTO ================= -->
+<section class="manifesto" data-section="B3 · Manifesto with photo pills">
+  <div class="wrap">
+    <span class="label" data-reveal>Why Goldi</span>
+    <h2 class="serif" data-reveal style="--d:.1s">Every guest <span class="pill"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=300&h=140&fit=crop&q=80&auto=format" alt=""></span> deserves a menu that already <em>knows</em> them <span class="pill"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&h=140&fit=crop&q=80&auto=format" alt=""></span> and a server who never has to guess.</h2>
+  </div>
+</section>
+
+<!-- ================= JOURNEY ================= -->
+<section class="journey" id="journey" data-section="B4 · Horizontal guest journey">
+  <div class="pin">
+    <div class="head">
+      <div><span class="label">The guest journey</span><h3 class="serif">One guest. Every outlet.</h3></div>
+      <div class="count"><b id="jc">01</b> / 04</div>
+    </div>
+    <div class="track" id="track">
+      <article class="panel">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1623718649591-311775a30c43?w=1400&q=80&auto=format&fit=crop" alt="Pool with palm trees"><span class="where">By the pool</span></div>
+        <div class="copy"><h4 class="serif">Scan from the lounger.</h4><p>A QR code on the table or the umbrella. No app, no account, no flagging anyone down to ask what's in the ceviche.</p></div>
+        <div class="phone" data-shot="01-diets.png" data-alt="Goldi diet picker"></div>
+      </article>
+      <article class="panel">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1596701062351-8c2c14d1fdd0?w=1400&q=80&auto=format&fit=crop" alt="Room service tray"><span class="where">In the room</span></div>
+        <div class="copy"><h4 class="serif">Room service that remembers.</h4><p>Saved preferences mean returning guests skip the questions and land straight on what they can eat.</p></div>
+        <div class="phone" data-shot="03-avoid.png" data-alt="Goldi avoid-foods picker"></div>
+      </article>
+      <article class="panel">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1508424757105-b6d5ad9329d0?w=1400&q=80&auto=format&fit=crop" alt="Busy restaurant dining room"><span class="where">At the restaurant</span></div>
+        <div class="copy"><h4 class="serif">The menu, rewritten for them.</h4><p>Dishes that don't fit quietly step aside. Dishes that fit with a tweak say exactly what to ask for.</p></div>
+        <div class="phone" data-shot="05-menu.png" data-alt="Goldi personalized menu"></div>
+      </article>
+      <article class="panel">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1516788875874-c5912cae7b43?w=1400&q=80&auto=format&fit=crop" alt="Server carrying drinks"><span class="where">With the server</span></div>
+        <div class="copy"><h4 class="serif">The modifier, already written.</h4><p>“Substitute vegan patty for Wagyu beef.” Clear notes mean fewer send-backs and a calmer pass.</p></div>
+        <div class="phone" data-shot="07-entrees.png" data-alt="Goldi menu with substitution note"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BEFORE / AFTER ================= -->
+<section class="compare" id="compare" data-section="B5 · Before / after drag slider">
+  <div class="wrap">
+    <div data-reveal>
+      <span class="label">See the difference</span>
+      <h2 class="serif">Same kitchen.<br><em>Their</em> menu.</h2>
+      <p>Both screens are the real Circa 55 menu in Goldi. On the left, a guest with no preferences sees everything, starting with the raw bar. On the right, a vegetarian guest avoiding peanuts and tree nuts never sees the oysters, and gets a note on the burrata: <em>omit prosciutto.</em></p>
+      <div class="legend"><span><i></i>Full menu</span><span><i></i>Vegetarian · no peanuts · no tree nuts</span></div>
+    </div>
+    <div class="ba" data-reveal style="--d:.15s">
+      <div class="phone" id="baPhone" data-built="1">
+        <div class="screen" id="baScreen">
+          <img class="shot" src="../assets/app/05b-menu-all.png" alt="Circa 55 menu with no preferences" draggable="false">
+          <img class="shot after" src="../assets/app/05-menu.png" alt="Circa 55 menu for a vegetarian guest avoiding nuts" draggable="false">
+          <div class="handle"></div>
+          <div class="status"><span>9:41</span><span class="icons"><i class="sig"></i><i class="bat"></i></span></div>
+          <div class="island"></div><div class="home-bar"></div>
+        </div>
+      </div>
+      <span class="tagl">Everyone</span>
+      <span class="tagr">Just right</span>
+      <div class="hint">Drag to compare</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENEFITS ================= -->
+<section class="benefits" id="benefits" data-section="B6 · Benefits list, hover photos">
+  <div class="wrap">
+    <span class="label">For operators</span>
+    <h2 class="serif" data-reveal>Good for guests. Better for the business.</h2>
+    <div class="rows" id="rows">
+      <div class="row" data-img="photo-1577106263724-2c8e03bfe9cf"><span class="no">01</span><h3 class="serif">Personalization at scale</h3><p>Every guest gets a menu tailored to them, across every outlet, without reprinting a thing.</p><span class="plus">+</span></div>
+      <div class="row" data-img="photo-1611765083444-a3ce30f1c885"><span class="no">02</span><h3 class="serif">Bigger checks</h3><p>Personalized recommendations and upsells raise average check size.</p><span class="plus">+</span></div>
+      <div class="row" data-img="photo-1516788875874-c5912cae7b43"><span class="no">03</span><h3 class="serif">Fewer errors &amp; returns</h3><p>Orders arrive with clear omit and substitute notes. Staff spend less time translating.</p><span class="plus">+</span></div>
+      <div class="row" data-img="photo-1592861956120-e524fc739696"><span class="no">04</span><h3 class="serif">Allergen clarity</h3><p>Allergens and accommodations communicated clearly, supporting accessibility for every guest.</p><span class="plus">+</span></div>
+      <div class="row" data-img="photo-1564697364552-7f25dd160f2f"><span class="no">05</span><h3 class="serif">Real-time insights</h3><p>See what guests eat and avoid, and shape menus that sell.</p><span class="plus">+</span></div>
+      <div class="row" data-img="photo-1517248135467-4c7edcad34c4"><span class="no">06</span><h3 class="serif">No integration needed</h3><p>Start with a QR code. Connect to leading ordering platforms when you're ready.</p><span class="plus">+</span></div>
+    </div>
+  </div>
+  <div class="peek" id="peek"><img alt=""></div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery" aria-label="Moments" data-section="B7 · Photo gallery marquee">
+  <div class="marquee">
+    <div class="marquee__track">
+      <figure><img src="https://images.unsplash.com/photo-1563612116625-3012372fccce?w=700&h=900&fit=crop&q=80&auto=format" alt="Sushi platter"><figcaption>Pescatarian</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=700&h=800&fit=crop&q=80&auto=format" alt="Cocktail being poured"><figcaption>Bar menu</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700&h=900&fit=crop&q=80&auto=format" alt="Salad bowl"><figcaption>Gluten free</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=700&h=800&fit=crop&q=80&auto=format" alt="Lounge chairs on a deck by the sea"><figcaption>Poolside</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700&h=900&fit=crop&q=80&auto=format" alt="Pesto pasta"><figcaption>Vegetarian</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=700&h=800&fit=crop&q=80&auto=format" alt="Chef plating"><figcaption>The pass</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=700&h=900&fit=crop&q=80&auto=format" alt="Grilled meats"><figcaption>Keto</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=700&h=800&fit=crop&q=80&auto=format" alt="Pancakes"><figcaption>Brunch</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta" id="cta" data-section="B8 · Golden CTA">
+  <div class="wrap">
+    <span class="label" data-reveal>Bring Goldi to your property</span>
+    <h2 class="serif" data-reveal style="--d:.1s">Get food.<br><em>Just right.</em></h2>
+    <p data-reveal style="--d:.2s">We'll load your real menus and walk your team through it from the guest's side of the table.</p>
+    <a class="btn gold" href="#" data-reveal style="--d:.3s">Request a demo <span class="arr">→</span></a>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span class="g-logo"></span>
+    <nav><a href="#">Allergy disclaimer</a><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Instagram</a></nav>
+    <span>© 2026 Goldi</span>
+  </div>
+</footer>
+
+<nav class="concept-switch" aria-label="Concepts">
+  <a href="../">All concepts</a><a href="../concept-a-story/">A · Story</a><a class="on" href="../concept-b-golden-hour/">B · Golden Hour</a><a href="../concept-c-playground/">C · Playground</a><button type="button" class="tags-toggle">Section tags</button>
+</nav>
+
+<script src="../shared/goldi.js" data-assets="../assets"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), { passive: true });
+
+  // hero slideshow with story-style progress bars
+  const slides = [...document.querySelectorAll('.slide')];
+  const bars = [...document.querySelectorAll('.sb')];
+  const DUR = 6000; let si = 0, timer;
+  document.documentElement.style.setProperty('--slide', DUR + 'ms');
+  const go = (n) => {
+    si = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('on', i === si));
+    bars.forEach((b, i) => { b.classList.remove('on'); b.classList.toggle('done', i < si); });
+    void bars[si].offsetWidth; bars[si].classList.add('on');
+    clearTimeout(timer); if (!reduce) timer = setTimeout(() => go(si + 1), DUR);
+  };
+  bars.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  go(0);
+
+  // horizontal journey driven by vertical scroll
+  const journey = document.getElementById('journey');
+  const track = document.getElementById('track');
+  const panels = [...track.children];
+  const jc = document.getElementById('jc');
+  const onScroll = () => {
+    if (innerWidth <= 900) return;
+    const r = journey.getBoundingClientRect();
+    const total = journey.offsetHeight - innerHeight;
+    const k = Math.min(1, Math.max(0, -r.top / total));
+    const max = track.scrollWidth - innerWidth;
+    track.style.transform = `translate3d(${-k * max}px,0,0)`;
+    const idx = Math.min(panels.length - 1, Math.round(k * (panels.length - 1)));
+    jc.textContent = String(idx + 1).padStart(2, '0');
+    panels.forEach((p) => { const pr = p.getBoundingClientRect(); p.classList.toggle('vis', pr.left < innerWidth * .8 && pr.right > innerWidth * .2); });
+  };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+
+  // before / after drag
+  const scr = document.getElementById('baScreen');
+  const ba = document.querySelector('.ba');
+  let dragging = false;
+  const setCut = (x) => { const r = scr.getBoundingClientRect(); const k = Math.min(.96, Math.max(.04, (x - r.left) / r.width)); scr.style.setProperty('--cut', (k * 100) + '%'); };
+  scr.addEventListener('pointerdown', (e) => { dragging = true; scr.setPointerCapture(e.pointerId); setCut(e.clientX); });
+  scr.addEventListener('pointermove', (e) => dragging && setCut(e.clientX));
+  scr.addEventListener('pointerup', () => dragging = false);
+  // gentle demo sweep the first time it is seen
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting || reduce) return; o.disconnect();
+    const t0 = performance.now();
+    const sweep = (t) => { if (dragging) return; const k = (t - t0) / 2400; if (k > 1) { scr.style.setProperty('--cut', '50%'); return; } const v = 50 + Math.sin(k * Math.PI * 2) * 32; scr.style.setProperty('--cut', v + '%'); requestAnimationFrame(sweep); };
+    setTimeout(() => requestAnimationFrame(sweep), 500);
+  }, { threshold: .6 }).observe(ba);
+
+  // benefits rows: floating photo follows the cursor
+  const peek = document.getElementById('peek'); const pimg = peek.querySelector('img');
+  let px = 0, py = 0, tx = 0, ty = 0;
+  document.querySelectorAll('.row').forEach((row) => {
+    row.addEventListener('pointerenter', () => { pimg.src = `https://images.unsplash.com/${row.dataset.img}?w=640&h=440&fit=crop&q=80&auto=format`; peek.classList.add('on'); });
+    row.addEventListener('pointerleave', () => peek.classList.remove('on'));
+  });
+  addEventListener('pointermove', (e) => { tx = e.clientX + 230; ty = e.clientY - 30; });
+  const loop = () => { px += (tx - px) * .14; py += (ty - py) * .14; peek.style.left = px + 'px'; peek.style.top = py + 'px'; requestAnimationFrame(loop); };
+  loop();
+})();
+</script>
+</body>
+</html>

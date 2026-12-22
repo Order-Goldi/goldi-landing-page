@@ -1,0 +1,71 @@
+<!-- Concept A's A8 before 2026-12-21, when RH-4C (Order up) replaced it. Not a page: paste the CSS and HTML back into concept-a-story/index.html to restore. The bars also need: new IntersectionObserver(([e], o) => { if (e.isIntersecting) { e.target.classList.add('in'); o.disconnect(); } }, { threshold: .5 }).observe(document.querySelector('.t2')); -->
+<style>
+  /* ---------- bento ---------- */
+  .bento { padding: 60px 0 120px; }
+  .bento h2 { max-width: 13em; }
+  .grid-b { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 250px; gap: 18px; margin-top: 40px; }
+  .tile { border-radius: 30px; padding: 28px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; transition: transform .4s var(--ease-spring); }
+  .tile:hover { transform: scale(1.015) rotate(-.4deg); }
+  .tile h4 { font-size: 26px; letter-spacing: -.03em; margin: 0 0 8px; position: relative; z-index: 2; line-height: 1.05; }
+  .tile p { margin: 0; font-size: 16px; line-height: 1.45; position: relative; z-index: 2; max-width: 26em; }
+  .t1 { grid-column: span 3; grid-row: span 2; color: #fff; }
+  .t1 img, .t5 img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
+  .t1:hover img, .t5:hover img { transform: scale(1.06); }
+  .t1::after, .t5::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(0,0,0,.72)); }
+  .t2 { grid-column: span 3; background: var(--yellow); }
+  .t3 { grid-column: span 3; background: var(--green); color: var(--cream); }
+  .t4 { grid-column: span 2; background: #fff; }
+  .t5 { grid-column: span 2; color: #fff; }
+  .t6 { grid-column: span 2; background: var(--pink); }
+  .tile .big-ico { position: absolute; top: 24px; right: 24px; font-size: 46px; font-weight: 700; letter-spacing: -.04em; }
+  .bars { position: absolute; top: 28px; right: 28px; display: flex; align-items: end; gap: 7px; height: 90px; }
+  .bars i { width: 18px; background: var(--black); border-radius: 6px 6px 2px 2px; height: 20%; transition: height 1.2s var(--ease-spring); }
+  .t2.in .bars i:nth-child(1) { height: 35%; } .t2.in .bars i:nth-child(2) { height: 55%; transition-delay: .1s; } .t2.in .bars i:nth-child(3) { height: 48%; transition-delay: .2s; } .t2.in .bars i:nth-child(4) { height: 78%; transition-delay: .3s; } .t2.in .bars i:nth-child(5) { height: 100%; transition-delay: .4s; background: var(--orange); }
+  .ticket { position: absolute; top: 24px; right: 24px; width: 210px; background: #fff; color: var(--black); border-radius: 12px; padding: 14px; font-size: 13px; line-height: 1.45; transform: rotate(4deg); box-shadow: 0 16px 30px -16px rgba(0,0,0,.6); }
+  .ticket b { display: block; font-size: 14px; margin-bottom: 4px; }
+  .ticket s { color: #999; }
+  .ticket em { font-style: normal; background: #fff1b8; padding: 0 4px; border-radius: 4px; }
+  .mini-qr { position: absolute; top: 24px; right: 24px; width: 70px; height: 70px; }
+
+  /* ---------- final CTA ---------- */
+</style>
+<!-- ================= BENTO ================= -->
+<section class="bento" id="teams" data-section="A8 · Benefits bento">
+  <div class="wrap">
+    <div class="label">For restaurants &amp; hotels</div>
+    <h2 data-reveal>Happier guests. Cleaner tickets. Bigger checks.</h2>
+    <div class="grid-b">
+      <div class="tile t1" data-reveal>
+        <img src="https://images.unsplash.com/photo-1577106263724-2c8e03bfe9cf?w=1000&q=80&auto=format&fit=crop" alt="Chef plating a dish">
+        <h4>Personalization at scale</h4>
+        <p>Every guest sees a menu tailored to their needs, without your team rewriting a thing.</p>
+      </div>
+      <div class="tile t2" data-reveal style="--d:.1s">
+        <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
+        <h4>Increased revenue</h4>
+        <p>Personalized recommendations and upsells nudge average check size up.</p>
+      </div>
+      <div class="tile t3" data-reveal style="--d:.15s">
+        <div class="ticket"><b>Table 12 · Wagyu Burger</b><s>Wagyu beef</s> → <em>Vegan patty</em><br>No peanuts · No tree nuts</div>
+        <h4>Streamlined operations</h4>
+        <p>Fewer errors, less back-and-forth, fewer returns.</p>
+      </div>
+      <div class="tile t4" data-reveal>
+        <svg class="mini-qr" viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="#131313" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h3v1H9zM8 5h2v2H8zM11 5h1v3h-1zM8 8h2v1H8zM0 8h2v1H0zM3 8h3v1H3zM13 8h3v1h-3zM17 8h4v1h-4zM1 10h3v1H1zM5 10h3v2H5zM9 10h3v1H9zM14 10h2v2h-2zM18 10h2v1h-2zM0 12h2v1H0zM10 12h3v1h-3zM16 12h4v1h-4zM8 14h2v1H8zM12 14h3v2h-3zM17 14h2v1h-2zM9 16h2v2H9zM16 16h5v1h-5zM13 18h3v1h-3zM18 18h2v3h-2zM8 19h4v1H8zM14 20h3v1h-3z"/></svg>
+        <h4>No integration needed</h4>
+        <p>Just a QR code. Optional hookups to leading ordering platforms.</p>
+      </div>
+      <div class="tile t5" data-reveal style="--d:.1s">
+        <img src="https://images.unsplash.com/photo-1596701062351-8c2c14d1fdd0?w=800&q=80&auto=format&fit=crop" alt="Room service breakfast tray">
+        <h4>In-room dining, too</h4>
+        <p>Room service menus that know the guest.</p>
+      </div>
+      <div class="tile t6" data-reveal style="--d:.2s">
+        <div class="big-ico">♿︎</div>
+        <h4>Accessibility, simplified</h4>
+        <p>Allergens and accommodations, communicated clearly to every guest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+

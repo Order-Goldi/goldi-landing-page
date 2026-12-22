@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldi · Concept A · HE-3 with new photos, four new checks</title>
+<link rel="icon" href="../assets/brand/goldi-logo.svg">
+<link rel="stylesheet" href="../shared/goldi.css">
+<style>
+  /* Review page, round 6: HE-3's exact format with six new photos (HE-3H…M), and four new looks for the check (CK-1A…D). Local only. */
+  body { background: var(--cream); color: var(--black); overflow-x: clip; }
+  .wrap { width: min(1240px, 92vw); margin: 0 auto; }
+  h1, h2, h3, h4, p { margin: 0; }
+  .label { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a857a; }
+  [id] { scroll-margin-top: 76px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; cursor: pointer; text-decoration: none; font: 700 16px/1 'Visuelt Pro', sans-serif; padding: 17px 26px; border-radius: 999px; white-space: nowrap; transition: transform .25s var(--ease-spring), box-shadow .25s; }
+  .btn:hover { transform: translateY(-2px) scale(1.03); }
+  .btn.primary { background: var(--orange); color: #fff; box-shadow: 0 10px 24px -10px rgba(254,129,84,.9); }
+  .btn.dark { background: var(--black); color: #fff; }
+  .btn.light { background: var(--cream); color: var(--black); }
+  .btn.ghost { box-shadow: inset 0 0 0 2px currentColor; }
+  .btn.small { padding: 12px 20px; font-size: 14px; }
+  .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+  /* ---------- review chrome ---------- */
+  .rv { position: sticky; top: 0; z-index: 90; background: rgba(248,245,235,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(19,19,19,.08); }
+  .rv .wrap { height: 76px; display: flex; align-items: center; gap: 22px; }
+  .rv .g-logo { font-size: 28px; }
+  .rv .ttl { font-weight: 700; font-size: 14px; background: var(--black); color: var(--yellow); padding: 7px 12px; border-radius: 9px; white-space: nowrap; }
+  .rv nav { display: flex; gap: 4px; margin-left: auto; }
+  .rv nav a { text-decoration: none; font-weight: 700; font-size: 14px; padding: 9px 11px; border-radius: 999px; white-space: nowrap; }
+  .rv nav a:hover { background: rgba(19,19,19,.07); }
+  .rv nav span { width: 1px; background: rgba(19,19,19,.16); margin: 4px 8px; }
+  .rv .back { font-size: 14px; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--black); white-space: nowrap; }
+  .intro { padding: 70px 0 60px; }
+  .intro h1 { font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: .95; letter-spacing: -.045em; margin: 0 0 18px; }
+  .intro p { font-size: 19px; line-height: 1.5; color: #555; max-width: 40em; }
+  .grp { padding: 100px 0 40px; }
+  .grp h2 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -.04em; }
+  .ib { background: var(--black); color: #fff; position: relative; z-index: 5; }
+  .ib .wrap { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 12px 0; flex-wrap: wrap; }
+  .ib-id { font-weight: 700; font-size: 14px; color: var(--black); background: var(--yellow); padding: 6px 11px; border-radius: 8px; }
+  .ib b { font-size: 17px; }
+  .ib .what { color: #c9c4b6; font-size: 15px; line-height: 1.4; flex: 1 1 380px; }
+  .outro { padding: 110px 0 140px; text-align: center; }
+  .outro h2 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); letter-spacing: -.04em; line-height: 1; margin: 0 0 16px; }
+  .outro p { font-size: 19px; color: #555; max-width: 36em; margin: 0 auto; line-height: 1.5; }
+  @media (max-width: 1000px) { .rv .ttl { display: none; } }
+  @media (max-width: 760px) { .rv nav { overflow-x: auto; margin-left: 0; scrollbar-width: none; } .rv .back { display: none; } .rv .wrap { gap: 12px; } .intro { padding: 44px 0 40px; } .grp { padding: 70px 0 30px; } }
+
+  .navx { position: relative; z-index: 20; width: 100%; }
+  .navx .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .navx .g-logo { font-size: 30px; }
+  .navx ul { display: flex; gap: 34px; list-style: none; margin: 0; padding: 0; font-weight: 500; font-size: 15px; }
+  @media (max-width: 900px) { .navx ul { display: none; } }
+
+  .hx { position: relative; overflow: hidden; height: max(640px, calc(100vh - 76px)); display: flex; flex-direction: column; isolation: isolate; }
+  .hx h1 { font-weight: 700; letter-spacing: -.045em; line-height: .95; }
+  @media (max-width: 1240px) { .rv .ttl { display: none; } .rv nav a { padding: 9px 7px; font-size: 13px; } }
+
+  /* ====================================================================
+     HE-3 · One table, new photos
+     ==================================================================== */
+  .he3 { color: var(--cream); background: #1d120b; container-type: size; }
+  .he3 .navx { width: 100%; }
+  .tbl { position: absolute; z-index: -1; left: 50%; top: -2cqh; width: var(--w, max(103cqw, 166cqh)); aspect-ratio: var(--ar, 3 / 2); transform: translate(calc(-50% + var(--sx, 0px) + var(--mx, 0px)), var(--my, 0px)); transition: transform .5s ease-out; }
+  .tbl > img { width: 100%; height: 100%; object-fit: cover; }
+  .he3::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(20,10,4,.92) 0%, rgba(20,10,4,.78) 30%, rgba(20,10,4,.12) 58%, transparent 70%), linear-gradient(rgba(20,10,4,.75), transparent 22%); }
+  .he3 .txt { position: relative; z-index: 3; margin-top: auto; padding-bottom: 7vh; pointer-events: none; }
+  .he3 .txt a { pointer-events: auto; }
+  .he3 h1 { font-size: min(7vw, 14vh); }
+  .he3 h1 span { color: var(--yellow); }
+  .he3 .lede { font-size: 19px; line-height: 1.5; color: #e4dccd; max-width: 27em; margin: 2.6vh 0 3vh; }
+  .pin { all: unset; cursor: pointer; position: absolute; z-index: 2; left: var(--x); top: var(--y); width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(255,255,255,.35), 0 8px 20px rgba(0,0,0,.5); transition: background .3s, scale .4s var(--ease-spring); }
+  .pin::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #fff; animation: ping 2.6s ease-out infinite; animation-delay: var(--dl, 0s); }
+  @keyframes ping { to { transform: scale(3.1); opacity: 0; } }
+  .pin .card { position: absolute; left: 50%; bottom: 40px; translate: calc(-50% + var(--dx, 0px)) 0; width: max-content; background: #fff; color: var(--black); border-radius: 18px; padding: 9px 16px 9px 10px; font-size: 15px; line-height: 1.35; white-space: nowrap; box-shadow: 0 18px 34px -14px rgba(0,0,0,.75); transition: border-radius .3s; }
+  .pin .who { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .pin .who img { width: 26px; height: 26px; object-fit: contain; }
+  .pin .note { display: grid; width: 0; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease-out); }
+  .pin .note > div { overflow: hidden; min-height: 0; padding-left: 4px; }
+  .pin .note p { border-top: 1px solid #ECE6D4; margin-top: 8px; padding-top: 7px; font-size: 14px; }
+  .pin .note b { color: #C9501F; }
+  .pin.on { background: var(--yellow); scale: 1.12; z-index: 4; }
+  .pin.on .note { width: auto; grid-template-rows: 1fr; }
+  .pin.on .card { animation: cardpop .45s var(--ease-spring); }
+  @keyframes cardpop { from { scale: .82; } }
+  .pin.dn .card { bottom: auto; top: 40px; }
+  .flip .tbl > img { transform: scaleX(-1); }
+  .fade .tbl > img { -webkit-mask: linear-gradient(90deg, transparent, #000 16%); mask: linear-gradient(90deg, transparent, #000 16%); }
+  @media (max-width: 760px) { /* same phone layout as HE-3: photo on top, words below */
+    .he3 { height: max(700px, calc(100svh - 76px)); }
+    .he3::before { background: linear-gradient(rgba(20,10,4,.7), transparent 20%, transparent 36%, rgba(20,10,4,.93) 60%, #1d120b 72%); }
+    .he3 .tbl { left: 50%; top: 0; width: var(--mw, 128cqh); transform: translate(calc(var(--fx, 65%) * -1), var(--fy, 0px)); }
+    .fade .tbl > img { -webkit-mask: none; mask: none; }
+    .he3 h1 { font-size: 3.3rem; } .he3 .lede { font-size: 17px; margin: 14px 0 20px; } .he3 .txt { padding-bottom: 30px; } .he3 .btn { padding: 15px 20px; }
+    .pin:not(.on) .card { display: none; }
+  }
+
+  /* ====================================================================
+     CK-1 · Check, please: same form, printer and rip, four looks
+     ==================================================================== */
+  .cp { position: relative; background: var(--orange); color: var(--black); height: calc(100vh + 900px); }
+  .cp-pin { --e: min(20px, calc((100vh - 162px) / 40)); position: sticky; top: 0; height: 100vh; min-height: 600px; overflow: hidden; overflow: clip; isolation: isolate; }
+  .cp h2 { position: absolute; z-index: 1; left: 2.6vw; right: 2.6vw; top: 47%; translate: 0 -50%; display: flex; justify-content: space-between; font-size: min(9.4vw, calc((100vw - var(--e) * 24 - 9vw) / 5.9)); letter-spacing: -.06em; line-height: .9; }
+  .cp h2 span { will-change: transform; }
+  .cp .sub { position: absolute; z-index: 0; left: 0; right: 0; top: calc(47% + 7.6vw); text-align: center; font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
+  .slot { position: absolute; z-index: 2; left: 50%; bottom: 62px; box-sizing: border-box; width: calc(var(--e) * 24 + 120px); height: calc(100% - 62px); translate: -50% 0; overflow: hidden; overflow: clip; pointer-events: none; padding: 0 60px; } /* the paper only exists above the printer's mouth */
+  .slip { --paper: #FFFDF8; --ink: #131313; --soft: #77715f; --rule: #cfc8b6; color: var(--ink); --tooth: calc(var(--e) * .56); position: absolute; left: 60px; right: 60px; top: 100%; font-size: var(--e); padding: 2em 1.9em 2.2em; pointer-events: auto; transform: translateY(calc(var(--v, 0) * -1px)); filter: drop-shadow(0 18px 22px rgba(120,45,15,.34)); }
+  .slip .bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(255,255,255,.4), transparent 9%), linear-gradient(90deg, rgba(110,80,30,.07), transparent 7%, transparent 93%, rgba(110,80,30,.09)), linear-gradient(transparent 82%, rgba(90,60,20,.14)), var(--paper); -webkit-mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%; mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%; }
+  .slip hr { border: 0; border-top: 2px dashed var(--rule); margin: 1em 0; }
+  .slip form { display: grid; grid-template-columns: minmax(0, 1fr); gap: .72em; }
+  .slip label { display: block; position: relative; font-size: .84em; font-weight: 700; color: var(--soft); } .slip label em { font-style: normal; font-weight: 500; color: #C43D1C; position: absolute; right: 0; top: 0; visibility: hidden; } .slip label:has(input:user-invalid) em { visibility: visible; }
+  .slip input { all: unset; display: block; width: 100%; box-sizing: border-box; color: var(--ink); border-bottom: 3px dotted var(--rule); padding: .16em 0 .2em; font: 700 max(1.36em, 16px)/1.25 'Visuelt Pro', sans-serif; letter-spacing: -.02em; transition: border-color .2s; cursor: text; }
+  .slip input:hover { border-bottom-color: var(--soft); } .slip input:focus { border-bottom: 3px solid var(--orange); } .slip input:user-invalid { border-bottom-color: #C43D1C; }
+  .slip .btn { width: 100%; box-sizing: border-box; border-radius: .7em; font-size: 1.1em; padding: 1.08em; margin-top: .35em; } .slip .btn:hover { transform: none; background: #2b2b2b; }
+  .slip .fine { font-size: .78em; color: var(--soft); text-align: center; margin-top: .1em; }
+  .stampy { position: absolute; z-index: 2; left: var(--sl, 79%); top: var(--st, 25%); translate: -50% -50%; rotate: -11deg; font-weight: 700; font-size: 2.9em; letter-spacing: -.03em; line-height: 1; color: var(--stamp, #1f7a5c); border: .1em solid; border-radius: .22em; padding: .1em .3em .15em; mix-blend-mode: multiply; opacity: 0; pointer-events: none; white-space: nowrap; } .cp.got .stampy { animation: slam .4s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+  @keyframes slam { from { opacity: 0; transform: scale(2.4); } to { opacity: .92; transform: scale(1); } }
+  .slip.ty { text-align: center; padding: 2.6em 1.9em 3em; } .slip.ty .g-logo { font-size: 2.3em; } .slip.ty b { display: block; font-size: 3.6em; letter-spacing: -.055em; line-height: .95; margin: .42em 0 .36em; overflow-wrap: anywhere; } .slip.ty p { font-size: 1.12em; line-height: 1.42; } .slip.ty { visibility: hidden; transition: transform 1.5s steps(24); } .cp.done .slip.ty { visibility: visible; transform: translateY(calc(var(--e) * -21)); }
+  .cp.rip .slip.ty { visibility: visible; transition: none; transform: translateY(calc(-12px - var(--tooth))); } /* the next bit of paper, already waiting behind the teeth */
+  .cp.done .slip.ty { transition: transform 1.5s steps(24); transform: translateY(calc(var(--e) * -21)); }
+  .cp .paper-cv { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; }
+  .prn { position: absolute; z-index: 4; left: 50%; bottom: 0; translate: -50% 0; width: calc(var(--e) * 24 + 78px); height: 74px; border-radius: 22px 22px 0 0; background: linear-gradient(#3b3a38, #232220 24%, #161514 70%, #100f0e); box-shadow: 0 -10px 40px -12px rgba(90,30,8,.55), inset 0 1.5px 0 rgba(255,255,255,.22); }
+  .prn::before { content: ''; position: absolute; left: 24px; right: 24px; top: 8px; height: 9px; border-radius: 5px; background: #050404; box-shadow: inset 0 2px 3px #000, 0 1px 0 rgba(255,255,255,.14); }
+  .prn .cut { position: absolute; left: 30px; right: 30px; top: 1px; height: 7px; background: linear-gradient(#f3f1ec, #a9a6a0); -webkit-mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 0 0 / 7px 100%; mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 0 0 / 7px 100%; }
+  .prn .g-logo { position: absolute; left: 32px; bottom: 17px; font-size: 19px; color: #8b8781; } .prn .led { position: absolute; right: 34px; bottom: 21px; width: 9px; height: 9px; border-radius: 50%; background: #2f5c3e; transition: background .15s, box-shadow .15s; } .prn .led.on { background: #7BE495; box-shadow: 0 0 12px #7BE495; }
+  .prn .feed { position: absolute; right: 56px; bottom: 19px; width: 34px; height: 13px; border-radius: 7px; background: #35332f; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 1px 2px #000; }
+  @media (max-width: 760px) {
+    .cp { height: calc(100svh + 760px); } .cp-pin { --e: min(16px, calc((100svh - 222px) / 40.5), calc(88vw / 24)); height: 100svh; } .slot { width: 88vw; padding: 0; } .slip { left: 0; right: 0; } .prn { width: 96vw; }
+    .cp h2 { left: 0; right: 0; top: 118px; justify-content: center; gap: .2em; font-size: 12.6vw; } .cp .sub { top: 118px; padding: 0 12vw; font-size: 19px; line-height: 1.35; }
+  }
+
+  /* ---------- the four looks ---------- */
+  .slip .tot { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; } .slip .tot b { font-size: 2.7em; letter-spacing: -.055em; line-height: .95; }
+  .slip.ty { background: none; }
+
+  /* A · guest check: green ledger */
+  .ga { --paper: #EDF4E3; --ink: #1E423A; --soft: #4d6f62; --rule: #9dbb9f; --sl: 80.5%; --st: 31%; }
+  .ga.main { padding-top: 2.1em; }
+  .ga .hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1em; } .ga .hd b { font-size: 2.35em; letter-spacing: -.055em; line-height: 1; } .ga .hd .g-logo { font-size: 1.7em; }
+  .ga .boxes, .ga .led, .ga .tot { margin: 0 -1.9em; position: relative; }
+  .ga .boxes { display: grid; grid-template-columns: 6em 5em 6.4em 6.6em; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  .ga .boxes > div { padding: .5em 0 .55em .8em; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; } .ga .boxes > div:first-child { padding-left: 1.2em; } .ga .boxes i { display: block; font-style: normal; font-weight: 500; font-size: .72em; letter-spacing: 0; color: var(--soft); }
+  .ga u { position: absolute; top: 0; bottom: 0; width: 1.5px; background: var(--rule); } .ga .boxes u:nth-of-type(1) { left: 6em; } .ga .boxes u:nth-of-type(2) { left: 11em; } .ga .boxes u:nth-of-type(3) { left: 17.4em; }
+  .ga .led u { left: 3.7em; background: #dd8a78; } .ga .led p { padding: .47em 0 .47em 4.7em; font-weight: 700; font-size: 1em; letter-spacing: -.02em; line-height: 1.25; border-bottom: 1.5px solid var(--rule); } .ga .led p span { position: absolute; left: 1.9em; }
+  .ga .tot { background: var(--ink); color: #EDF4E3; padding: .62em 1.9em .68em; margin-bottom: 1em; }
+  .ga form { gap: .62em; } .ga .stampy { font-size: 2.5em; } .ga input { border-bottom: 1.5px solid var(--rule); } .ga .btn { background: var(--ink); } .ga .btn:hover { background: #2b5a50; } .ga { --stamp: #C4381F; }
+
+  /* B · register receipt */
+  .rr { --paper: #FFFFFF; --ink: #1c1c1e; --soft: #6d6c70; --rule: #b9b8bd; --sl: 84.5%; --st: 17%; } .rr .stampy { font-size: 2.15em; }
+  .rr.main { padding: 2.2em 2.1em 1.7em; } .rr hr { margin: .85em 0; border-top-color: #8f8e94; }
+  .rr .hd { text-align: center; } .rr .hd .g-logo { font-size: 2.8em; } .rr .hd p { font-size: .9em; font-weight: 500; line-height: 1.45; margin-top: .75em; color: var(--soft); }
+  .rr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .42em; } .rr li { display: flex; align-items: baseline; gap: .5em; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; } .rr li i { flex: 1; border-bottom: 2.5px dotted var(--rule); }
+  .rr .tot b { font-size: 3em; }
+  .rr form { gap: .62em; } .rr label { display: flex; align-items: baseline; gap: .6em; font-size: 1em; letter-spacing: -.02em; color: var(--ink); line-height: 1.2; } .rr label span { white-space: nowrap; } .rr label input { flex: 1; min-width: 0; font-size: max(1.12em, 16px); line-height: 1.15; padding: .3em 0 0; border-bottom-width: 2.5px; } .rr label em { top: .1em; font-size: .84em; } .rr label:has(input:user-invalid:not(:placeholder-shown)) em { top: -1em; background: #fff; }
+  .rr .btn { margin-top: .7em; padding: 1em; border-radius: .25em; } .rr .foot { margin-top: .8em; } .bar { display: block; width: 100%; height: 2.7em; fill: var(--ink); }
+
+  /* C · color block */
+  .cb { --paper: #FFFFFF; --soft: #6a6353; --rule: #ded7c4; --sl: 77%; --st: 57.5%; } .cb.ty { --paper: var(--yellow); }
+  .cb.main { padding: 0 1.9em 1.8em; } .cb .blk { margin: 0 -1.9em 1.35em; padding: 2em 1.9em 1.3em; background: var(--yellow); -webkit-mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%; mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%; }
+  .cb .hd { display: flex; justify-content: space-between; align-items: center; } .cb .hd .g-logo { font-size: 1.95em; } .cb .hd span:last-child { font-size: .84em; font-weight: 500; }
+  .cb .nums { display: grid; position: relative; grid-template-columns: 8.1em 6.05em 6.05em; margin: 1.15em 0 1.1em; } .cb .nums u { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); } .cb .nums u:nth-of-type(1) { left: 7.35em; } .cb .nums u:nth-of-type(2) { left: 13.4em; } .cb .nums div + div { padding-left: .1em; } .cb .nums div { font-weight: 700; font-size: .87em; letter-spacing: -.02em; line-height: 1.2; } .cb .nums b { display: block; font-size: 7.2em; letter-spacing: -.07em; line-height: .8; margin: 0 0 .13em -.04em; }
+  .cb .tot { border-top: 3px solid var(--ink); padding-top: .75em; } .cb .tot b { font-size: 3.3em; }
+  .cb form { gap: .55em; } .cb label { background: #F4F0E4; border-radius: .7em; padding: .5em .95em .42em; font-size: 1em; } .cb label span { display: block; font-size: .76em; line-height: 1.2; } .cb label em { right: 1.1em; top: .62em; font-size: .76em; } .cb label input { border: 0; padding: .06em 0 0; font-size: max(1.12em, 16px); } .cb label:focus-within { box-shadow: 0 0 0 2.5px var(--ink); } .cb label input:focus { border: 0; } .cb label:has(input:user-invalid) { box-shadow: 0 0 0 2.5px #C43D1C; }
+
+  /* D · kitchen ticket */
+  .kt { --paper: #FFC6DB; --soft: #7d3f58; --rule: #d98aab; --sl: 78%; --st: 61%; } .kt hr { margin: .82em 0; } .kt form { gap: .62em; }
+  .kt .hd { display: flex; justify-content: space-between; align-items: center; font-weight: 700; } .kt .hd .g-logo { font-size: 1.95em; }
+  .kt .one { font-size: 5.1em; font-weight: 700; letter-spacing: -.065em; line-height: .86; margin: .06em 0 .24em -.03em; }
+  .kt .mod { font-size: 1.34em; font-weight: 500; letter-spacing: -.02em; line-height: 1.36; } .kt .mod b { color: #A92A12; }
+  .kt .btn { border-radius: 999px; }
+
+  /* all four at once */
+  .lineup { background: var(--orange); padding: 64px 0 80px; } .lineup .in { display: flex; justify-content: center; align-items: flex-start; gap: clamp(18px, 2.4vw, 40px); width: min(1340px, 94vw); margin: 0 auto; }
+  .lineup a { --e: min(11.6px, .84vw); display: block; width: calc(var(--e) * 24); text-decoration: none; color: var(--black); transition: transform .45s var(--ease-spring); } .lineup a:nth-child(odd) { rotate: -1.4deg; } .lineup a:nth-child(even) { rotate: 1.1deg; } .lineup a:hover { transform: translateY(-10px); }
+  .lineup .cap { display: block; font-size: 17px; margin: 0 0 16px 2px; } .lineup .slip { position: relative; left: 0; right: 0; top: 0; transform: none; pointer-events: none; padding-bottom: 2.6em; } .lineup input { font-size: 1.12em; }
+  .lineup .bg { -webkit-mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%, conic-gradient(from -45deg at 50% 100%, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%; mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%, conic-gradient(from -45deg at 50% 100%, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%; -webkit-mask-composite: source-in; mask-composite: intersect; }
+  @media (max-width: 760px) { .lineup { padding: 40px 0 50px; } .lineup .in { justify-content: flex-start; overflow-x: auto; width: 100%; padding: 6px 5vw 24px; box-sizing: border-box; scroll-snap-type: x mandatory; scrollbar-width: none; } .lineup a { --e: 11.4px; flex: none; scroll-snap-align: center; } }
+</style>
+</head>
+<body>
+
+<header class="rv">
+  <div class="wrap">
+    <a href="../concept-a-story/" aria-label="Concept A"><span class="g-logo"></span></a>
+    <span class="ttl">Round 6</span>
+    <nav><a href="#he3h">HE-3H</a><a href="#he3i">HE-3I</a><a href="#he3j">HE-3J</a><a href="#he3k">HE-3K</a><a href="#he3l">HE-3L</a><a href="#he3m">HE-3M</a><span></span><a href="#ck1a">CK-1A</a><a href="#ck1b">CK-1B</a><a href="#ck1c">CK-1C</a><a href="#ck1d">CK-1D</a></nav>
+    <a class="back" href="../concept-a-options-5/">← Round 5</a>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <h1>Same hero.<br>Six new tables.</h1>
+    <p>HE-3 exactly as it was, with only the photo and the notes on it changed. The original is <a href="../concept-a-options/#he3">here</a> to compare. The checks are <a href="#checks">further down</a>.</p>
+  </div>
+</section>
+
+<div class="ib" id="he3h"><div class="wrap"><span class="ib-id">HE-3H</span><b>Steakhouse</b><span class="what">Closest in mood to the one you liked: old wood, low light, big plates.</span></div></div>
+<section class="hx he3 flip" data-pins="H" style="--fx:71%; --fy:-1%;">
+  <div class="tbl"><img src="https://images.unsplash.com/photo-1615937722923-67f6deaf2cc9?w=2400&q=80&auto=format&fit=max" alt="A rustic wooden table with a tomahawk steak, sliced T-bone, radicchio salad and grilled flatbread, seen from above"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<div class="ib" id="he3i"><div class="wrap"><span class="ib-id">HE-3I</span><b>Pass the plate</b><span class="what">Two hands and a bowl going across the table, so “one table” is happening in the picture.</span></div></div>
+<section class="hx he3 fade" data-pins="I" style="--sx:10.5cqw; --fx:60%; --mw:112cqh;">
+  <div class="tbl"><img src="https://images.unsplash.com/photo-1564759224907-65b945ff0e84?w=2400&q=80&auto=format&fit=max" alt="Two people passing a bowl of meatballs across a wooden table with a burger and fries"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<div class="ib" id="he3j"><div class="wrap"><span class="ib-id">HE-3J</span><b>Everyone’s here</b><span class="what">The whole table with the people at it. The notes sit on real guests’ dishes.</span></div></div>
+<section class="hx he3 " data-pins="J" style="--fx:64%; --mw:122cqh;">
+  <div class="tbl"><img src="https://images.unsplash.com/photo-1592417817038-d13fd7342605?w=2400&q=80&auto=format&fit=max" alt="A family around a big round table sharing salmon, a roast, salads and sides, seen from above"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<div class="ib" id="he3k"><div class="wrap"><span class="ib-id">HE-3K</span><b>Family style</b><span class="what">A warmer red wood table with shared plates and lots of color.</span></div></div>
+<section class="hx he3 flip" data-pins="K" style="--ar:1600 / 976; --w:max(103cqw, 170cqh); --fx:59%; --mw:122cqh;">
+  <div class="tbl"><img src="https://images.unsplash.com/photo-1585144570594-103ef55590b1?w=2400&q=80&auto=format&fit=max" alt="Steamed fish, fried chicken, greens and tea on a red wood table, seen from above"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<div class="ib" id="he3l"><div class="wrap"><span class="ib-id">HE-3L</span><b>Hotel brunch</b><span class="what">Cool blue stone instead of wood. Reads as a hotel morning.</span></div></div>
+<section class="hx he3 " data-pins="L" style="--fx:66%; --mw:118cqh;">
+  <div class="tbl"><img src="https://images.unsplash.com/photo-1611601184963-9d1de9b79ff3?w=2400&q=80&auto=format&fit=max" alt="French toast, poached eggs, waffles and coffee on a blue stone table, seen from above"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<div class="ib" id="he3m"><div class="wrap"><span class="ib-id">HE-3M</span><b>Pink table</b><span class="what">The brightest one. The tablecloth is nearly Goldi pink.</span></div></div>
+<section class="hx he3 " data-pins="M" style="--fx:69%; --mw:112cqh;">
+  <div class="tbl"><img src="https://images.unsplash.com/photo-1621523133136-cea844f32bdf?w=2400&q=80&auto=format&fit=max" alt="A pink round table with avocado salad, fig cake, pancakes and coffee, seen from above"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<section class="grp" id="checks"><div class="wrap"><h2>Four ways to write the check.</h2></div></section>
+<div class="lineup"><div class="in"><a href="#ck1a" data-of="ga"><span class="cap"><b>CK-1A</b> Guest check</span></a><a href="#ck1b" data-of="rr"><span class="cap"><b>CK-1B</b> Register receipt</span></a><a href="#ck1c" data-of="cb"><span class="cap"><b>CK-1C</b> Color block</span></a><a href="#ck1d" data-of="kt"><span class="cap"><b>CK-1D</b> Kitchen ticket</span></a></div></div>
+
+<div class="ib" id="ck1a"><div class="wrap"><span class="ib-id">CK-1A</span><b>Guest check</b><span class="what">The green ledger every diner server carries, with its boxes filled in: table, yours. Server, Goldi.</span></div></div>
+<section class="cp" data-look="ga">
+  <div class="cp-pin">
+    <h2><span>Check,</span> <span>please.</span></h2>
+    <p class="sub">See Goldi on your own menu.</p>
+    <div class="slot">
+      <div class="slip main ga"><div class="bg"></div>
+        <div class="hd"><b>Guest check</b><span class="g-logo"></span></div>
+        <div class="boxes"><div><i>Date</i><span data-d="short"></span></div><div><i>Table</i><span>Yours</span></div><div><i>Guests</i><span>Everyone</span></div><div><i>Server</i><span>Goldi</span></div><u></u><u></u><u></u></div>
+        <div class="led"><u></u><p><span>1</span>Demo, with your own dishes</p><p><span>0</span>Apps to download</p><p><span>0</span>Integrations required</p></div>
+        <div class="tot"><span>Total</span><b>Just right.</b></div>
+        <form novalidate>
+          <label><span>Name</span><em>Who should we ask for?</em><input name="name" autocomplete="name" placeholder=" " required></label>
+          <label><span>Email</span><em>We need a valid email</em><input name="email" type="email" autocomplete="email" placeholder=" " required></label>
+          <label><span>Restaurant or hotel</span><em>Where are you?</em><input name="venue" autocomplete="organization" placeholder=" " required></label>
+          <button class="btn dark" type="submit">Book a demo</button>
+          <p class="fine">We’ll only use this to set up your demo.</p>
+        </form>
+        <div class="stampy" aria-hidden="true">Got it</div>
+      </div>
+      <div class="slip ty ga" role="status"><div class="bg"></div><span class="g-logo"></span><b></b><p>We’ll be in touch soon<br>to set up your demo.</p></div>
+    </div>
+    <div class="prn" aria-hidden="true"><div class="cut"></div><span class="g-logo"></span><div class="feed"></div><div class="led"></div></div>
+  </div>
+</section>
+
+<div class="ib" id="ck1b"><div class="wrap"><span class="ib-id">CK-1B</span><b>Register receipt</b><span class="what">The classic. Big logo, dotted leaders, a barcode at the foot. The blanks you fill in are the leaders.</span></div></div>
+<section class="cp" data-look="rr">
+  <div class="cp-pin">
+    <h2><span>Check,</span> <span>please.</span></h2>
+    <p class="sub">See Goldi on your own menu.</p>
+    <div class="slot">
+      <div class="slip main rr"><div class="bg"></div>
+        <div class="hd"><span class="g-logo"></span><p>Your menu, your way<br><span data-d="long"></span></p></div>
+        <hr>
+        <ul><li><span>Demo, with your own dishes</span><i></i><b>1</b></li><li><span>Apps to download</span><i></i><b>0</b></li><li><span>Integrations required</span><i></i><b>0</b></li></ul>
+        <hr>
+        <div class="tot"><span>Total</span><b>Just right.</b></div>
+        <hr>
+        <form novalidate>
+          <label><span>Name</span><em>Who should we ask for?</em><input name="name" autocomplete="name" placeholder=" " required></label>
+          <label><span>Email</span><em>We need a valid email</em><input name="email" type="email" autocomplete="email" placeholder=" " required></label>
+          <label><span>Restaurant or hotel</span><em>Where are you?</em><input name="venue" autocomplete="organization" placeholder=" " required></label>
+          <button class="btn dark" type="submit">Book a demo</button>
+          <p class="fine">We’ll only use this to set up your demo.</p>
+        </form><div class="foot"><svg class="bar" viewBox="0 0 193 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v24h-2zM3 0h2v24h-2zM6 0h1v24h-1zM8 0h2v24h-2zM11 0h3v24h-3zM15 0h1v24h-1zM17 0h2v24h-2zM22 0h1v24h-1zM24 0h1v24h-1zM28 0h1v24h-1zM30 0h1v24h-1zM32 0h3v24h-3zM38 0h1v24h-1zM40 0h1v24h-1zM42 0h2v24h-2zM47 0h1v24h-1zM49 0h3v24h-3zM54 0h3v24h-3zM58 0h1v24h-1zM60 0h2v24h-2zM63 0h3v24h-3zM67 0h3v24h-3zM71 0h3v24h-3zM75 0h2v24h-2zM80 0h2v24h-2zM85 0h3v24h-3zM91 0h2v24h-2zM95 0h1v24h-1zM97 0h4v24h-4zM102 0h1v24h-1zM105 0h3v24h-3zM111 0h2v24h-2zM116 0h2v24h-2zM119 0h1v24h-1zM123 0h1v24h-1zM126 0h1v24h-1zM130 0h2v24h-2zM133 0h4v24h-4zM138 0h3v24h-3zM143 0h2v24h-2zM147 0h3v24h-3zM153 0h3v24h-3zM159 0h1v24h-1zM161 0h2v24h-2zM166 0h4v24h-4zM171 0h1v24h-1zM174 0h4v24h-4zM181 0h2v24h-2zM186 0h4v24h-4zM192 0h1v24h-1z"/></svg></div>
+        <div class="stampy" aria-hidden="true">Got it</div>
+      </div>
+      <div class="slip ty rr" role="status"><div class="bg"></div><span class="g-logo"></span><b></b><p>We’ll be in touch soon<br>to set up your demo.</p></div>
+    </div>
+    <div class="prn" aria-hidden="true"><div class="cut"></div><span class="g-logo"></span><div class="feed"></div><div class="led"></div></div>
+  </div>
+</section>
+
+<div class="ib" id="ck1c"><div class="wrap"><span class="ib-id">CK-1C</span><b>Color block</b><span class="what">The loud one. Yellow top, giant numbers, real form boxes. More poster than receipt.</span></div></div>
+<section class="cp" data-look="cb">
+  <div class="cp-pin">
+    <h2><span>Check,</span> <span>please.</span></h2>
+    <p class="sub">See Goldi on your own menu.</p>
+    <div class="slot">
+      <div class="slip main cb"><div class="bg"></div>
+        <div class="blk" data-fill><div class="hd"><span class="g-logo"></span><span data-d="long"></span></div>
+        <div class="nums"><div><b>1</b>Demo, with your own dishes</div><div><b>0</b>Apps<br>to download</div><div><b>0</b>Integrations required</div><u></u><u></u></div>
+        <div class="tot"><span>Total</span><b>Just right.</b></div></div>
+        <form novalidate>
+          <label><span>Name</span><em>Who should we ask for?</em><input name="name" autocomplete="name" placeholder=" " required></label>
+          <label><span>Email</span><em>We need a valid email</em><input name="email" type="email" autocomplete="email" placeholder=" " required></label>
+          <label><span>Restaurant or hotel</span><em>Where are you?</em><input name="venue" autocomplete="organization" placeholder=" " required></label>
+          <button class="btn dark" type="submit">Book a demo</button>
+          <p class="fine">We’ll only use this to set up your demo.</p>
+        </form>
+        <div class="stampy" aria-hidden="true">Got it</div>
+      </div>
+      <div class="slip ty cb" role="status"><div class="bg"></div><span class="g-logo"></span><b></b><p>We’ll be in touch soon<br>to set up your demo.</p></div>
+    </div>
+    <div class="prn" aria-hidden="true"><div class="cut"></div><span class="g-logo"></span><div class="feed"></div><div class="led"></div></div>
+  </div>
+</section>
+
+<div class="ib" id="ck1d"><div class="wrap"><span class="ib-id">CK-1D</span><b>Kitchen ticket</b><span class="what">Written the way Goldi writes to your kitchen: substitute this for that, omit the rest. Matches the Order up tickets.</span></div></div>
+<section class="cp" data-look="kt">
+  <div class="cp-pin">
+    <h2><span>Check,</span> <span>please.</span></h2>
+    <p class="sub">See Goldi on your own menu.</p>
+    <div class="slot">
+      <div class="slip main kt"><div class="bg"></div>
+        <div class="hd"><span class="g-logo"></span><span>Table: yours</span></div>
+        <hr>
+        <div class="one">1 Demo</div>
+        <p class="mod"><b>Substitute:</b> your dishes for ours</p><p class="mod"><b>Omit:</b> apps, integrations</p>
+        <hr>
+        <div class="tot"><span>Total</span><b>Just right.</b></div>
+        <hr>
+        <form novalidate>
+          <label><span>Name</span><em>Who should we ask for?</em><input name="name" autocomplete="name" placeholder=" " required></label>
+          <label><span>Email</span><em>We need a valid email</em><input name="email" type="email" autocomplete="email" placeholder=" " required></label>
+          <label><span>Restaurant or hotel</span><em>Where are you?</em><input name="venue" autocomplete="organization" placeholder=" " required></label>
+          <button class="btn dark" type="submit">Book a demo</button>
+          <p class="fine">We’ll only use this to set up your demo.</p>
+        </form>
+        <div class="stampy" aria-hidden="true">Got it</div>
+      </div>
+      <div class="slip ty kt" role="status"><div class="bg"></div><span class="g-logo"></span><b></b><p>We’ll be in touch soon<br>to set up your demo.</p></div>
+    </div>
+    <div class="prn" aria-hidden="true"><div class="cut"></div><span class="g-logo"></span><div class="feed"></div><div class="led"></div></div>
+  </div>
+</section>
+
+<section class="outro">
+  <div class="wrap">
+    <h2>One table, one check.</h2>
+    <p>Tell me which photo and which check, and I’ll put both in concept A. <a href="../concept-a-story/">Back to concept A</a>.</p>
+  </div>
+</section>
+
+<script src="../shared/goldi.js" data-assets="../assets"></script>
+<script src="../shared/paper.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 760px)');
+  const I = (n) => `../assets/brand/icons/${/^(dairy|onion)$/.test(n) ? n + '_slashed.svg' : n + '_filled.png'}`;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seen = (el, th = .25) => { const s = { on: false }; new IntersectionObserver(([e]) => { s.on = e.isIntersecting; }, { threshold: th }).observe(el); return s; };
+  document.querySelectorAll('.navx').forEach((n) => { n.innerHTML = '<div class="wrap"><span class="g-logo"></span><ul><li>How it works</li><li>Try it</li><li>Tell your server</li><li>For restaurants &amp; hotels</li><li>Partners</li></ul><a class="btn small light" href="../concept-a-story/#contact">Book a demo</a></div>'; });
+
+  /* ---------- HE-3H…M: HE-3's pins, one set per photo ---------- */
+  // position on the photo (%), icon, who, verb, note. Dishes, diets and notes are illustrative.
+  const PINS = {
+    H: [[60, 72, 'dairy_free', 'Dairy free', 'Omit', 'herb butter'], [70.5, 29, 'keto', 'Keto', 'Substitute', 'side salad for potatoes'], [86, 74, 'tree_nuts', 'No tree nuts', 'Omit', 'candied walnuts'], [87, 20, 'gluten_free', 'Gluten free', 'Omit', 'soy marinade']],
+    I: [[50, 38, 'dairy_free', 'Dairy free', 'Substitute', 'herb oil for yogurt sauce'], [75, 14, 'gluten_free', 'Gluten free', 'Substitute', 'lettuce wrap for bun'], [79.5, 43, 'refined_sugar_free', 'No added sugar', 'Omit', 'ketchup'], [43, 77, 'garlic', 'No garlic', 'Substitute', 'lemon oil for garlic oil']],
+    J: [[54.5, 26, 'garlic', 'No garlic', 'Omit', 'garlic aioli'], [59.5, 49, 'refined_sugar_free', 'No added sugar', 'Omit', 'honey glaze'], [53.5, 77, 'dairy_free', 'Dairy free', 'Omit', 'mozzarella'], [81, 46, 'gluten_free', 'Gluten free', 'Omit', 'sourdough'], [75, 77, 'tree_nuts', 'No tree nuts', 'Omit', 'pecans']],
+    K: [[64, 49, 'gluten_free', 'Gluten free', 'Substitute', 'tamari for soy sauce'], [92, 12, 'vegan', 'Vegan', 'Omit', 'oyster sauce'], [43.5, 48, 'soy', 'No soy', 'Omit', 'edamame'], [78, 82, 'onion', 'No onion', 'Omit', 'scallions'], [95.5, 50, 'refined_sugar_free', 'No added sugar', 'Omit', 'hoisin glaze']],
+    L: [[54, 27, 'dairy_free', 'Dairy free', 'Substitute', 'coconut whip for cream'], [58, 74, 'gluten_free', 'Gluten free', 'Omit', 'croutons'], [80, 55, 'tree_nuts', 'No tree nuts', 'Omit', 'hazelnut sauce'], [81, 26, 'refined_sugar_free', 'No added sugar', 'Omit', 'vanilla syrup']],
+    M: [[79.5, 53, 'vegan', 'Vegan', 'Substitute', 'maple for honey'], [72, 20, 'gluten_free', 'Gluten free', 'Omit', 'rye bread'], [56, 48, 'dairy_free', 'Dairy free', 'Substitute', 'oat milk for whole milk'], [62.5, 80.5, 'refined_sugar_free', 'No added sugar', 'Omit', 'powdered sugar']],
+  };
+  document.querySelectorAll('.he3').forEach((sec) => {
+    const tbl = sec.querySelector('.tbl'), txt = sec.querySelector('.txt'), vis = seen(sec);
+    tbl.insertAdjacentHTML('beforeend', PINS[sec.dataset.pins].map(([x, y, ic, who, verb, what], i) => `<button type="button" class="pin" style="--x:${x}%;--y:${y}%;--dl:${-i * .4}s"><span class="card"><span class="who"><img src="${I(ic)}" alt="">${who}</span><span class="note"><div><p><b>${verb}:</b> ${what}</p></div></span></span></button>`).join(''));
+    const pins = [...tbl.querySelectorAll('.pin')]; let i = -1, held = 0, shown = [];
+    const words = () => [...txt.querySelectorAll('h1, h2, p, .btn')].flatMap((e) => { if (e.matches('.btn')) return [e.getBoundingClientRect()]; const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()]; });
+    const reach = (p, on) => (Math.max(p.querySelector('.who').offsetWidth, on ? p.querySelector('.note p').scrollWidth + 4 : 0) + 26) * (on ? 1.12 : 1) / 2;
+    const edge = (x, y, b) => small.matches ? 0 : Math.max(0, ...words().filter((q) => q.width && q.left - b.left < x && q.bottom - b.top > y - 120 && q.top - b.top < y + 22).map((q) => q.right - b.left)); // where the headline and paragraph end beside this pin
+    const fit = (p) => { // keep the whole card on screen and off the words: slide it sideways, or hang it below the pin
+      const b = sec.getBoundingClientRect(), r = p.getBoundingClientRect(), x = r.left + r.width / 2 - b.left, y = r.top + r.height / 2 - b.top, on = p.classList.contains('on'), k = on ? 1.12 : 1, w = reach(p, on), m = 16, lo = Math.max(m, edge(x, y, b));
+      p.style.setProperty('--dx', (clamp(x, lo + w, b.width - m - w) - x) / k + 'px'); p.classList.toggle('dn', y < 82 + 40 * 1.12 + 92);
+    };
+    const open = (n) => { i = n; pins.forEach((p, j) => p.classList.toggle('on', j === n)); pins.forEach(fit); };
+    const lay = () => { const b = sec.getBoundingClientRect(), t = txt.getBoundingClientRect().top; shown = pins.filter((p) => { p.style.display = ''; const r = p.getBoundingClientRect(), x = r.left + 13, y = r.top + 13, ok = x > b.left + 24 && x < b.right - 24 && y > b.top + 84 && y < (small.matches ? t - 24 : b.bottom - 26) && x - b.left > edge(x - b.left, y - b.top, b) + 24; if (!ok) p.style.display = 'none'; return ok; }).map((p) => pins.indexOf(p)); open(shown.includes(i) ? i : shown[0] ?? -1); };
+    pins.forEach((p, n) => ['pointerenter', 'focus', 'click'].forEach((ev) => p.addEventListener(ev, () => { held = Date.now(); if (i !== n) open(n); })));
+    document.fonts.ready.then(lay); addEventListener('resize', lay);
+    if (reduce) return;
+    setInterval(() => { if (!vis.on || document.hidden || Date.now() - held < 5000 || shown.length < 2) return; open(shown[(shown.indexOf(i) + 1) % shown.length]); }, 2600);
+    if (matchMedia('(hover: hover) and (min-width: 761px)').matches) sec.addEventListener('pointermove', (e) => { const r = sec.getBoundingClientRect(); tbl.style.setProperty('--mx', ((.5 - (e.clientX - r.left) / r.width) * 20).toFixed(1) + 'px'); tbl.style.setProperty('--my', ((.5 - (e.clientY - r.top) / r.height) * 14).toFixed(1) + 'px'); });
+  });
+
+  /* ---------- CK-1A…D: one check, four looks ---------- */
+  const now = new Date(); document.querySelectorAll('[data-d]').forEach((e) => { e.textContent = now.toLocaleDateString('en-US', e.dataset.d === 'short' ? { month: 'short', day: 'numeric' } : { weekday: 'long', month: 'long', day: 'numeric' }); });
+  document.querySelectorAll('.lineup a').forEach((a) => { const c = document.querySelector(`.slip.main.${a.dataset.of}`).cloneNode(true); c.inert = true; c.setAttribute('aria-hidden', 'true'); c.querySelector('.stampy').remove(); a.append(c); });
+  document.querySelectorAll('.cp').forEach((sec) => {
+    const pin = sec.querySelector('.cp-pin'), slip = sec.querySelector('.slip.main'), ty = sec.querySelector('.slip.ty'), form = sec.querySelector('form'), led = sec.querySelector('.prn .led'), [w1, w2] = sec.querySelectorAll('h2 span'), sub = sec.querySelector('.sub'), h2 = sec.querySelector('h2');
+    let H = 0, x1 = 0, x2 = 0, lit = 0; const ease = (t) => t * t * (3 - 2 * t);
+    const place = () => {
+      const p = reduce ? 1 : clamp(-sec.getBoundingClientRect().top / (sec.offsetHeight - pin.offsetHeight)), a = 1 - ease(clamp((p - .03) / .34)), peek = small.matches ? 70 : 86;
+      slip.style.setProperty('--v', (peek + (H - peek) * clamp(p / .92)).toFixed(1));
+      if (small.matches) { const up = `translateY(${(a * 30).toFixed(2)}svh) scale(${(1 + a * .12).toFixed(3)})`; h2.style.transform = up; sub.style.transform = `translateY(${(a * 30 + 9).toFixed(2)}svh)`; }
+      else { h2.style.transform = ''; w1.style.transform = `translateX(${(x1 * a).toFixed(1)}px)`; w2.style.transform = `translateX(${(x2 * a).toFixed(1)}px)`; sub.style.transform = ''; }
+      sub.style.opacity = clamp(1 - (1 - a) * 2.4).toFixed(2);
+    };
+    const measure = () => { w1.style.transform = w2.style.transform = ''; H = slip.offsetHeight - 14; const a = w1.getBoundingClientRect(), b = w2.getBoundingClientRect(), gap = a.height * .2, W = a.width + b.width + gap, l = (pin.clientWidth - W) / 2; x1 = l - a.left; x2 = l + a.width + gap - b.left; place(); };
+    measure(); document.fonts.ready.then(measure); addEventListener('load', measure); addEventListener('resize', measure);
+    addEventListener('scroll', () => { place(); led.classList.add('on'); clearTimeout(lit); lit = setTimeout(() => led.classList.remove('on'), 160); }, { passive: true });
+
+    form.addEventListener('submit', async (e) => { // nothing is sent anywhere
+      e.preventDefault(); if (sec.classList.contains('got')) return;
+      const bad = form.querySelector(':invalid'); if (bad) { bad.focus(); return; }
+      const who = form.elements.name.value.trim().split(/\s+/)[0]; ty.querySelector('b').textContent = `Thank you, ${who}.`; document.activeElement.blur(); sec.classList.add('got');
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms)); await wait(reduce ? 0 : 950);
+      await rip().catch((err) => console.warn('paper:', err.message)); slip.style.visibility = 'hidden'; led.classList.add('on'); sec.classList.add('done'); await wait(1500); led.classList.remove('on');
+    });
+
+    // the filled-in check becomes a real sheet, gripped along the printer's teeth. A pull to the right starts the tear at
+    // the left corner, it runs along the teeth, and the freed check swings away
+    const rip = async () => {
+      const st = await GoldiPaper.stage(pin); if (!st) return;
+      st.size(pin.clientWidth, pin.clientHeight); const b = slip.getBoundingClientRect(), o = pin.getBoundingClientRect(), em = parseFloat(getComputedStyle(slip).fontSize), tooth = em * .56, prn = sec.querySelector('.prn'), mouth = prn.getBoundingClientRect().top - b.top;
+      const look = getComputedStyle(slip), paper = look.getPropertyValue('--paper').trim(), ink = look.getPropertyValue('--ink').trim(), mark = slip.querySelector('.g-logo'), m0 = mark.getBoundingClientRect(), logo = new Image(); logo.src = '../assets/brand/goldi-logo.svg'; await logo.decode();
+      const over = (c, w, h) => {
+        { const k = 4, l = document.createElement('canvas'); l.width = m0.width * k; l.height = m0.height * k; const x = l.getContext('2d'); x.drawImage(logo, 0, 0, l.width, l.height); x.globalCompositeOperation = 'source-in'; x.fillStyle = ink; x.fillRect(0, 0, l.width, l.height); c.drawImage(l, m0.left - b.left, m0.top - b.top, m0.width, m0.height); }
+        c.save(); c.translate(...spot); c.rotate(-11 * Math.PI / 180); c.globalCompositeOperation = 'multiply'; c.globalAlpha = .92; c.strokeStyle = c.fillStyle = tint; const f = stampSize; c.font = `700 ${f}px 'Visuelt Pro', sans-serif`; c.letterSpacing = -.03 * f + 'px'; const m = c.measureText('Got it').width; c.lineWidth = f * .1; c.beginPath(); c.roundRect(-m / 2 - f * .35, -f * .675, m + f * .7, f * 1.35, f * .2); c.stroke(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Got it', 0, 0); c.restore();
+        c.globalCompositeOperation = 'destination-out'; c.beginPath(); for (let x = w / 2 % (tooth * 2) - tooth * 2; x < w + tooth * 2; x += tooth * 2) { c.moveTo(x, 0); c.lineTo(x + tooth, tooth); c.lineTo(x + tooth * 2, 0); c.moveTo(x - tooth, h + 1); c.lineTo(x, h - tooth); c.lineTo(x + tooth, h + 1); } c.fill(); c.globalCompositeOperation = 'source-over'; // torn teeth, top and bottom
+      };
+      const blocks = [...slip.querySelectorAll('[data-fill]')].map((e) => { const r = e.getBoundingClientRect(); return [getComputedStyle(e).backgroundColor, r.left - b.left, r.top - b.top, r.width, r.height]; });
+      const bg = (c, w, h) => { c.fillStyle = paper; c.fillRect(0, 0, w, h); blocks.forEach(([f, ...r]) => { c.fillStyle = f; c.fillRect(...r); }); }, stamp = slip.querySelector('.stampy'), spot = [stamp.offsetLeft, stamp.offsetTop], stampSize = parseFloat(getComputedStyle(stamp).fontSize), tint = getComputedStyle(stamp).color, layer = slip.querySelector('.bg'); stamp.remove(); layer.remove();
+      const t = st.texture(slip, { zig: false, fills: true, bg, over, h: mouth }); slip.prepend(layer);
+      const s = st.add(t, () => [b.left - o.left, b.top - o.top], { nx: 20, seed: 1, g: 620, curl: 0, rest: 0, wall: -400, bend: .03, cross: .3, its: 9 }), foot = s.ny * s.C, W = t.w, H = t.h;
+      s.pin = new Uint8Array(s.n); for (let i = 0; i < s.C; i++) s.pin[foot + i] = 1; for (let k = 2; k < s.n * 3; k += 3) s.P[k] = s.O[k] = 0;
+      const TUG = .2, TEAR = .66, sm = (x) => x * x * (3 - 2 * x); let q = 0, front = -1;
+      s.top = (u) => { // where the hand takes the top edge
+        const a = sm(clamp(q / TUG)), r = clamp((q - TUG) / TEAR), e = Math.max(0, q - TUG - TEAR + .05), ang = a * .024 + r * (.35 + .65 * r) * .25 + Math.min(.34, e * .85), px = W * (.42 + .58 * r), x = u * W - px, cs = Math.cos(ang), sn = Math.sin(ang);
+        return [px + x * cs + H * sn + e * e * 2500, H + x * sn - H * cs - a * 3 - e * 150, a * 10 + r * 60 + Math.min(1, e * 4) * 40 + Math.sin(u * Math.PI) * r * 26];
+      };
+      pin.append(st.cv); st.seen = true; st.draw(); slip.style.visibility = 'hidden'; sec.classList.add('rip');
+      await new Promise((done) => {
+        const end = () => { if (!st.busy) return; st.busy = null; st.seen = false; st.cv.remove(); done(); }; setTimeout(end, 4000);
+        st.busy = (dt) => {
+          q += dt; const r = clamp((q - TUG) / TEAR), f = Math.floor((r + Math.sin(r * Math.PI * 7) * .028) * (s.nx + 1)) - (r > 0 ? 0 : 1); // it catches on the teeth as it goes
+          if (r > 0 && front < 0) prn.animate([0, 2.5, -2, 2, -1.5, 1.5, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: TEAR * 1000 });
+          while (front < Math.min(s.nx, f)) { front++; s.pin[foot + front] = 0; }
+          if (r >= 1 && s.pin) s.pin = null;
+          if (q > 1.62) end(); else st.wake();
+        }; st.wake();
+      });
+    };
+  });
+})();
+</script>
+</body>
+</html>

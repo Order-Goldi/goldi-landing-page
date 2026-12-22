@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldi · Concept A · Candlelight heroes, and the check that rips</title>
+<link rel="icon" href="../assets/brand/goldi-logo.svg">
+<link rel="stylesheet" href="../shared/goldi.css">
+<style>
+  /* Review page, round 5: four heroes built on HE-3E's candlelight (CL-1…4) and CK-1 with a sideways rip. Local only. */
+  body { background: var(--cream); color: var(--black); overflow-x: clip; }
+  .wrap { width: min(1240px, 92vw); margin: 0 auto; }
+  h1, h2, h3, h4, p { margin: 0; }
+  .label { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a857a; }
+  [id] { scroll-margin-top: 76px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; cursor: pointer; text-decoration: none; font: 700 16px/1 'Visuelt Pro', sans-serif; padding: 17px 26px; border-radius: 999px; white-space: nowrap; transition: transform .25s var(--ease-spring), box-shadow .25s; }
+  .btn:hover { transform: translateY(-2px) scale(1.03); }
+  .btn.primary { background: var(--orange); color: #fff; box-shadow: 0 10px 24px -10px rgba(254,129,84,.9); }
+  .btn.dark { background: var(--black); color: #fff; }
+  .btn.light { background: var(--cream); color: var(--black); }
+  .btn.ghost { box-shadow: inset 0 0 0 2px currentColor; }
+  .btn.small { padding: 12px 20px; font-size: 14px; }
+  .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+  /* ---------- review chrome ---------- */
+  .rv { position: sticky; top: 0; z-index: 90; background: rgba(248,245,235,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(19,19,19,.08); }
+  .rv .wrap { height: 76px; display: flex; align-items: center; gap: 22px; }
+  .rv .g-logo { font-size: 28px; }
+  .rv .ttl { font-weight: 700; font-size: 14px; background: var(--black); color: var(--yellow); padding: 7px 12px; border-radius: 9px; white-space: nowrap; }
+  .rv nav { display: flex; gap: 4px; margin-left: auto; }
+  .rv nav a { text-decoration: none; font-weight: 700; font-size: 14px; padding: 9px 11px; border-radius: 999px; white-space: nowrap; }
+  .rv nav a:hover { background: rgba(19,19,19,.07); }
+  .rv nav span { width: 1px; background: rgba(19,19,19,.16); margin: 4px 8px; }
+  .rv .back { font-size: 14px; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--black); white-space: nowrap; }
+  .intro { padding: 70px 0 60px; }
+  .intro h1 { font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: .95; letter-spacing: -.045em; margin: 0 0 18px; }
+  .intro p { font-size: 19px; line-height: 1.5; color: #555; max-width: 40em; }
+  .grp { padding: 100px 0 40px; }
+  .grp h2 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -.04em; }
+  .ib { background: var(--black); color: #fff; position: relative; z-index: 5; }
+  .ib .wrap { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 12px 0; flex-wrap: wrap; }
+  .ib-id { font-weight: 700; font-size: 14px; color: var(--black); background: var(--yellow); padding: 6px 11px; border-radius: 8px; }
+  .ib b { font-size: 17px; }
+  .ib .what { color: #c9c4b6; font-size: 15px; line-height: 1.4; flex: 1 1 380px; }
+  .outro { padding: 110px 0 140px; text-align: center; }
+  .outro h2 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); letter-spacing: -.04em; line-height: 1; margin: 0 0 16px; }
+  .outro p { font-size: 19px; color: #555; max-width: 36em; margin: 0 auto; line-height: 1.5; }
+  @media (max-width: 1000px) { .rv .ttl { display: none; } }
+  @media (max-width: 760px) { .rv nav { overflow-x: auto; margin-left: 0; scrollbar-width: none; } .rv .back { display: none; } .rv .wrap { gap: 12px; } .intro { padding: 44px 0 40px; } .grp { padding: 70px 0 30px; } }
+
+  .navx { position: relative; z-index: 20; width: 100%; }
+  .navx .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .navx .g-logo { font-size: 30px; }
+  .navx ul { display: flex; gap: 34px; list-style: none; margin: 0; padding: 0; font-weight: 500; font-size: 15px; }
+  @media (max-width: 900px) { .navx ul { display: none; } }
+
+  /* ====================================================================
+     CL family: candlelight. A table in the dark, lit by shared/candle.js
+     ==================================================================== */
+  .cl { position: relative; overflow: hidden; height: max(640px, calc(100vh - 76px)); display: flex; flex-direction: column; isolation: isolate; container-type: size; color: var(--cream); background: #0c0603; }
+  .cl > .candle { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .cl::before { content: ''; position: absolute; inset: 0 0 auto; height: 130px; z-index: 0; pointer-events: none; background: linear-gradient(rgba(12,6,3,.72), transparent); }
+  .cl h1 { font-weight: 700; letter-spacing: -.045em; line-height: .95; font-size: min(7cqw, 15cqh); } .cl h1 .y { color: var(--yellow); }
+  .cl .txt { position: relative; z-index: 4; margin-top: auto; padding-bottom: 8cqh; pointer-events: none; } .cl .txt a, .cl .txt button { pointer-events: auto; }
+  .cl .lede { font-size: 19px; line-height: 1.5; color: #e9e1d2; max-width: 23.5em; margin: 2.8cqh 0 3.2cqh; }
+  .cl .g-table { position: absolute; z-index: -2; left: 50%; top: 0; width: max(103cqw, 160cqh); aspect-ratio: var(--ar, 3 / 2); transform: translate(var(--ox, -50%), var(--oy, -1%)); }
+  .cl .g-table > img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scaleX(var(--flip, 1)); } .cl.plain .g-table > img { opacity: 1; filter: brightness(.46); }
+  .cl .notes { z-index: 2; pointer-events: none; translate: var(--mx, 0px) var(--my, 0px); } .cl .notes > * { pointer-events: auto; }
+
+  .spot { all: unset; cursor: pointer; position: absolute; z-index: 2; left: var(--x); top: var(--y); width: 24px; height: 24px; margin: -12px; border-radius: 50%; background: rgba(255,255,255,.72); box-shadow: 0 0 0 6px rgba(255,255,255,.16), 0 8px 20px rgba(0,0,0,.5); transition: background .4s, scale .4s var(--ease-spring), opacity .5s, box-shadow .4s; }
+  .spot::after { content: ''; position: absolute; inset: -34px; border-radius: 50%; }
+  .spot .card { position: absolute; left: 50%; bottom: 38px; translate: calc(-50% + var(--dx, 0px)) 0; width: max-content; background: rgba(255,255,255,.13); color: rgba(255,255,255,.86); border-radius: 18px; padding: 9px 16px 9px 10px; font-size: 16px; line-height: 1.35; white-space: nowrap; transition: background .4s, color .4s, opacity .4s; }
+  .spot.dn .card { bottom: auto; top: 38px; }
+  .spot .who { display: flex; align-items: center; gap: 9px; font-weight: 700; } .spot .who img { width: 28px; height: 28px; object-fit: contain; filter: brightness(0) invert(1); opacity: .86; } .spot .who img:is([src*=keto], [src*=high_protein]) { filter: grayscale(1) brightness(1.5); }
+  .spot .note { display: grid; width: 0; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease-out); } .spot .note > div { overflow: hidden; min-height: 0; padding-left: 4px; }
+  .spot .note p { border-top: 1px solid #ECE6D4; margin-top: 8px; padding-top: 7px; font-size: 15px; } .spot .note b { color: #C9501F; } .spot .note i { font-style: normal; font-weight: 700; color: #2f6b5c; }
+  .spot.on { background: var(--yellow); box-shadow: 0 0 0 6px rgba(255,191,48,.32), 0 0 34px 8px rgba(255,191,48,.35); scale: 1.12; z-index: 4; } .spot.on .card { background: #fff; color: var(--black); box-shadow: 0 18px 34px -14px rgba(0,0,0,.75); } .spot.on .note { width: auto; grid-template-rows: 1fr; } .spot.on .who img:is(img, [src]) { filter: none; opacity: 1; }
+  .spot:focus-visible { outline: 3px solid var(--orange); outline-offset: 8px; }
+
+  @media (max-width: 760px) {
+    .cl { height: max(700px, calc(100svh - 76px)); }
+    .cl .g-table { width: var(--mw, 150cqh); transform: translate(var(--mox, -70%), 0); }
+    .cl::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(transparent 36%, rgba(12,6,3,.9) 60%, #0c0603 74%); }
+    .cl h1 { font-size: 3.3rem; } .cl .lede { font-size: 17px; margin: 14px 0 20px; } .cl .txt { padding-bottom: 30px; } .cl .btn { padding: 15px 20px; } .spot .card { font-size: 15px; } .spot .note p { font-size: 14px; }
+  }
+
+  /* CL-1: the headline names whoever the light is on */
+  .cl1::before { height: 60%; background: radial-gradient(ellipse 46% 44% at 10% 0, #0c0603 42%, transparent), linear-gradient(rgba(12,6,3,.72), transparent 30%); }
+  .names { display: grid; } .names > span { grid-area: 1 / 1; opacity: 0; visibility: hidden; color: #7a4a12; transition: opacity .35s, color .35s, visibility 0s .35s; } .names > .on { opacity: 1; visibility: visible; color: var(--yellow); transition: opacity .6s .22s, color 1s .22s, visibility 0s .22s; }
+  @container (min-aspect-ratio: 178/100) { .cl1 .g-table { --oy: -9.5%; } .cl1 h1 { font-size: min(7cqw, 12cqh); } .cl1 .txt { padding-bottom: 6cqh; } } /* wide, short windows: lift the photo so the candle clears the headline */
+  @media (max-width: 760px) { .cl1 { --mw: 98cqh; --mox: -72.5%; } .cl1 .spot:not(.on) .card { display: none; } .cl1::before { height: 110px; background: linear-gradient(rgba(12,6,3,.85), transparent); } .cl1::after { background: linear-gradient(transparent 42%, rgba(12,6,3,.88) 58%, #0c0603 70%); } }
+
+  /* CL-2: scroll lights the table, one guest at a time */
+  .lights { position: relative; height: calc(max(640px, 100vh - 76px) + 1150px); } .cl2 { position: sticky; top: 76px; }
+  .cl2 { --oy: -4%; } .cl2::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(transparent 46%, rgba(12,6,3,.7) 66%, rgba(12,6,3,.95) 84%); }
+  .cl2 h1 { font-size: min(7.05cqw, 14cqh); white-space: nowrap; letter-spacing: -.05em; } .cl2 .txt { padding-bottom: 5.5cqh; } .cl2 .wrap.wide { width: min(1340px, 93vw); }
+  .cl2 .row { display: flex; justify-content: space-between; align-items: center; gap: 40px; margin-top: 2.8cqh; } .cl2 .lede { margin: 0; max-width: 32em; } .cl2 .ctas { flex: none; flex-wrap: nowrap; }
+  .cl2 .y i { font-style: normal; color: #5d4212; transition: color .9s, text-shadow .9s; } .cl2 .y i.on { color: var(--yellow); text-shadow: 0 0 60px rgba(255,170,60,.35); }
+  :is(.cl1, .cl2) .spot:not(.on) .card { background: rgba(24,12,5,.72); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .cl2 .spot { opacity: 0; pointer-events: none; scale: .5; } .cl2 .spot.lit { opacity: 1; pointer-events: auto; scale: 1; } .cl2 .spot.lit.on { scale: 1.12; }
+  @media (max-width: 760px) { .lights { height: calc(max(700px, 100svh - 76px) + 900px); } .cl2 { --mw: 128cqh; --mox: -74%; } .cl2 h1 { font-size: 3.3rem; white-space: normal; text-wrap: balance; } .cl2 .y { display: block; } .cl2 .row { display: block; margin-top: 14px; } .cl2 .lede { margin-bottom: 20px; } .cl2 .spot:not(.on) .card { display: none; } .cl2::after { background: linear-gradient(transparent 36%, rgba(12,6,3,.9) 58%, #0c0603 74%); } }
+
+  /* CL-3: one dish, up close, and you hold the candle */
+  .cl3 { --ar: 3000 / 1927; --flip: -1; } .cl3 .g-table { width: max(125cqw, 200cqh); left: 69%; top: auto; bottom: 0; transform: translateX(-69%); }
+  .cl3 .spot { width: 12px; height: 12px; margin: -6px; background: rgba(255,196,110,.75); box-shadow: 0 0 14px 3px rgba(255,170,70,.35); } .cl3 .spot .card { opacity: 0; pointer-events: none; bottom: 30px; } .cl3 .spot.dn .card { top: 30px; bottom: auto; }
+  .cl3 .spot.on { width: 24px; height: 24px; margin: -12px; background: var(--yellow); } .cl3 .spot.on .card { opacity: 1; bottom: 38px; } .cl3 .spot.on.dn .card { top: 38px; bottom: auto; }
+  @media (max-width: 760px) { .cl3 .g-table { width: 122cqh; left: 50%; bottom: auto; top: -20cqh; transform: translateX(-68%); } }
+
+  /* CL-4: pick an eater, the light falls only on what they can have */
+  .cl4 { --f: 0; } .cl4 .g-table { width: max(95cqw, 151cqh); left: 12cqw; transform: translate(0, -1%); } .cl4 h1 { font-size: min(6.6cqw, 13.6cqh); } .cl4 .lede { margin: 2.4cqh 0 2.2cqh; }
+  .eat { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 3cqh; max-width: 370px; }
+  .eat button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; padding: 8px 17px 8px 9px; border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.34); transition: background .25s, color .25s; white-space: nowrap; }
+  .eat img { width: 30px; height: 30px; object-fit: contain; background: #fff; border-radius: 50%; padding: 3px; box-sizing: border-box; }
+  .eat button:hover { background: rgba(255,255,255,.22); } .eat button[aria-pressed="true"] { background: var(--yellow); color: var(--black); box-shadow: 0 0 40px rgba(255,191,48,.35); } .eat button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .dish { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
+  .dish .tag { position: absolute; left: 0; top: 0; translate: calc(-50% + var(--dx, 0px)) -50%; width: max-content; background: #fff; color: var(--black); border-radius: 18px; padding: 11px 18px 12px; box-shadow: 0 18px 34px -14px rgba(0,0,0,.8); font-size: 16px; line-height: 1.3; white-space: nowrap; }
+  .dish .tag b { display: block; font-size: 18px; letter-spacing: -.02em; } .dish .tag u { text-decoration: none; font-weight: 700; color: #C9501F; } .dish.good .tag i { font-style: normal; font-weight: 700; color: #2f6b5c; }
+  .dish.out .tag { background: transparent; box-shadow: none; color: rgba(255,255,255,.5); text-align: center; } .dish.out .tag b { text-decoration: line-through; text-decoration-thickness: 2px; }
+  .dish .tag.pop { animation: tagpop .55s calc(.18s + var(--n) * 90ms) var(--ease-spring) backwards; } @keyframes tagpop { from { scale: .6; opacity: 0; } }
+  @media (max-width: 760px) { .cl4 .g-table { width: 100cqh; left: 50%; transform: translate(-60%, 0); } .cl4 h1 { font-size: 2.9rem; } .eat { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -4vw 18px; padding: 0 4vw; max-width: none; } .eat button { flex: none; font-size: 15px; } .dish { left: var(--x2); top: var(--y2); } .dish .tag { font-size: 14px; padding: 8px 13px 9px; } .dish .tag b { font-size: 16px; } }
+
+  /* ====================================================================
+     CK-1 · Check, please (rips sideways off the printer)
+     ==================================================================== */
+  .cp { position: relative; background: var(--orange); color: var(--black); height: calc(100vh + 900px); }
+  .cp-pin { --e: min(20px, calc((100vh - 176px) / 36)); position: sticky; top: 0; height: 100vh; min-height: 600px; overflow: hidden; isolation: isolate; }
+  .cp h2 { position: absolute; z-index: 1; left: 2.6vw; right: 2.6vw; top: 47%; translate: 0 -50%; display: flex; justify-content: space-between; font-size: min(9.4vw, calc((100vw - var(--e) * 24 - 9vw) / 5.9)); letter-spacing: -.06em; line-height: .9; }
+  .cp h2 span { will-change: transform; }
+  .cp .sub { position: absolute; z-index: 0; left: 0; right: 0; top: calc(47% + 7.6vw); text-align: center; font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
+  .slot { position: absolute; z-index: 2; left: 50%; bottom: 62px; box-sizing: border-box; width: calc(var(--e) * 24 + 120px); height: calc(100% - 62px); translate: -50% 0; overflow: hidden; pointer-events: none; padding: 0 60px; } /* the paper only exists above the printer's mouth */
+  .slip { --tooth: calc(var(--e) * .56); position: absolute; left: 60px; right: 60px; top: 100%; font-size: var(--e); padding: 2em 1.9em 2.2em; pointer-events: auto; transform: translateY(calc(var(--v, 0) * -1px)); filter: drop-shadow(0 18px 22px rgba(120,45,15,.34)); }
+  .slip .bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(255,255,255,.9), transparent 9%), linear-gradient(90deg, rgba(110,80,30,.07), transparent 7%, transparent 93%, rgba(110,80,30,.09)), linear-gradient(transparent 82%, rgba(90,60,20,.14)), #FFFDF8; -webkit-mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%; mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%; }
+  .slip .top { display: flex; justify-content: space-between; align-items: center; } .slip .top .g-logo { font-size: 1.95em; } .slip .top span:last-child { font-size: .84em; color: #77715f; }
+  .slip hr { border: 0; border-top: 2px dashed #cfc8b6; margin: 1em 0; }
+  .slip ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5em; } .slip li { display: grid; grid-template-columns: 1.25em 1fr; font-weight: 700; font-size: 1.08em; letter-spacing: -.02em; line-height: 1.2; }
+  .slip .ttl2 { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; } .slip .ttl2 b { font-size: 2.7em; letter-spacing: -.055em; line-height: .95; }
+  .slip form { display: grid; grid-template-columns: minmax(0, 1fr); gap: .72em; }
+  .slip label { display: block; position: relative; font-size: .84em; font-weight: 700; color: #5d5747; } .slip label em { font-style: normal; font-weight: 500; color: #C43D1C; position: absolute; right: 0; top: 0; visibility: hidden; } .slip label:has(input:user-invalid) em { visibility: visible; }
+  .slip input { all: unset; display: block; width: 100%; box-sizing: border-box; color: var(--black); border-bottom: 3px dotted #b3aa92; padding: .16em 0 .2em; font: 700 max(1.36em, 16px)/1.25 'Visuelt Pro', sans-serif; letter-spacing: -.02em; transition: border-color .2s; cursor: text; }
+  .slip input:hover { border-bottom-color: #8d8570; } .slip input:focus { border-bottom: 3px solid var(--orange); } .slip input:user-invalid { border-bottom-color: #C43D1C; }
+  .slip .btn { width: 100%; box-sizing: border-box; border-radius: .7em; font-size: 1.1em; padding: 1.08em; margin-top: .35em; } .slip .btn:hover { transform: none; background: #2b2b2b; }
+  .slip .fine { font-size: .78em; color: #77715f; text-align: center; margin-top: .1em; }
+  .stampy { position: absolute; z-index: 2; left: 79%; top: 25%; translate: -50% -50%; rotate: -11deg; font-weight: 700; font-size: 2.9em; letter-spacing: -.03em; line-height: 1; color: #1f7a5c; border: .1em solid; border-radius: .22em; padding: .1em .3em .15em; mix-blend-mode: multiply; opacity: 0; pointer-events: none; white-space: nowrap; } .cp.got .stampy { animation: slam .4s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+  @keyframes slam { from { opacity: 0; transform: scale(2.4); } to { opacity: .92; transform: scale(1); } }
+  .slip.ty { text-align: center; padding: 2.6em 1.9em 3em; } .slip.ty .g-logo { font-size: 2.3em; } .slip.ty b { display: block; font-size: 3.6em; letter-spacing: -.055em; line-height: .95; margin: .42em 0 .36em; overflow-wrap: anywhere; } .slip.ty p { font-size: 1.12em; line-height: 1.42; color: #4b4639; } .slip.ty { visibility: hidden; transition: transform 1.5s steps(24); } .cp.done .slip.ty { visibility: visible; transform: translateY(calc(var(--e) * -21)); }
+  .cp.rip .slip.ty { visibility: visible; transition: none; transform: translateY(calc(-12px - var(--tooth))); } /* the next bit of paper, already waiting behind the teeth */
+  .cp.done .slip.ty { transition: transform 1.5s steps(24); transform: translateY(calc(var(--e) * -21)); }
+  .bit { position: absolute; z-index: 5; width: 5px; height: 4px; background: #FFFDF8; pointer-events: none; }
+  .cp .paper-cv { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; }
+  .prn { position: absolute; z-index: 4; left: 50%; bottom: 0; translate: -50% 0; width: calc(var(--e) * 24 + 78px); height: 74px; border-radius: 22px 22px 0 0; background: linear-gradient(#3b3a38, #232220 24%, #161514 70%, #100f0e); box-shadow: 0 -10px 40px -12px rgba(90,30,8,.55), inset 0 1.5px 0 rgba(255,255,255,.22); }
+  .prn::before { content: ''; position: absolute; left: 24px; right: 24px; top: 8px; height: 9px; border-radius: 5px; background: #050404; box-shadow: inset 0 2px 3px #000, 0 1px 0 rgba(255,255,255,.14); }
+  .prn .cut { position: absolute; left: 30px; right: 30px; top: 1px; height: 7px; background: linear-gradient(#f3f1ec, #a9a6a0); -webkit-mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 0 0 / 7px 100%; mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 0 0 / 7px 100%; }
+  .prn .g-logo { position: absolute; left: 32px; bottom: 17px; font-size: 19px; color: #8b8781; } .prn .led { position: absolute; right: 34px; bottom: 21px; width: 9px; height: 9px; border-radius: 50%; background: #2f5c3e; transition: background .15s, box-shadow .15s; } .prn .led.on { background: #7BE495; box-shadow: 0 0 12px #7BE495; }
+  .prn .feed { position: absolute; right: 56px; bottom: 19px; width: 34px; height: 13px; border-radius: 7px; background: #35332f; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 1px 2px #000; }
+  @media (max-width: 760px) {
+    .cp { height: calc(100svh + 760px); } .cp-pin { --e: min(16px, calc((100svh - 222px) / 36.5)); height: 100svh; } .slot { width: 88vw; padding: 0; } .slip { left: 0; right: 0; } .prn { width: 96vw; }
+    .cp h2 { left: 0; right: 0; top: 118px; justify-content: center; gap: .2em; font-size: 12.6vw; } .cp .sub { top: 118px; padding: 0 12vw; font-size: 19px; line-height: 1.35; }
+  }
+</style>
+</head>
+<body>
+
+<header class="rv">
+  <div class="wrap">
+    <a href="../concept-a-story/" aria-label="Concept A"><span class="g-logo"></span></a>
+    <span class="ttl">Round 5: candlelight + the rip</span>
+    <nav>
+      <a href="#cl1">CL-1</a><a href="#cl2">CL-2</a><a href="#cl3">CL-3</a><a href="#cl4">CL-4</a><span></span>
+      <a href="#ck1">CK-1</a>
+    </nav>
+    <a class="back" href="../concept-a-options-4/">← Round 4</a>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <h1>Lights down.<br>Four ways to carry the candle.</h1>
+    <p>All four grow out of HE-3E. The light is better this time: it’s warm, it flickers a little, and the food catches it as it moves. The original is <a href="../concept-a-options-4/#he3e">here</a> to compare.</p>
+  </div>
+</section>
+
+<div class="ib" id="cl1"><div class="wrap"><span class="ib-id">CL-1</span><b>Meet the table</b><span class="what">The closest one. New, dressier table with a real candle on it. As the light lands on a plate, the headline introduces whoever ordered it. Your cursor carries the light.</span></div></div>
+<section class="cl cl1" id="cl1s">
+  <div class="navx"></div>
+  <div class="wrap txt"><h1 aria-label="One table. Every kind of eater.">One table.<br><span class="y names" id="names" aria-hidden="true"></span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+  <div class="g-table"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1619810816513-2484647eef43?w=2800&q=82&auto=format&fit=max" alt="A dark wooden table seen from above with short rib, pumpkin soup, endive salad, sliders and a lit candle"></div><div class="g-table notes"></div>
+</section>
+
+<div class="ib" id="cl2"><div class="wrap"><span class="ib-id">CL-2</span><b>Lights up</b><span class="what">Starts with one plate lit. Each bit of scroll lights another guest and another word, until the whole table and the whole headline are glowing. Uses the photo from the HE-3 you liked.</span></div></div>
+<div class="lights" id="lights">
+<section class="cl cl2" id="cl2s">
+  <div class="navx"></div>
+  <div class="wrap wide txt"><h1 aria-label="One table. Every kind of eater.">One table. <span class="y" aria-hidden="true"><i>Every</i> <i>kind</i> <i>of</i> <i>eater.</i></span></h1><div class="row"><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div></div>
+  <div class="g-table"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1547573854-74d2a71d0826?w=2800&q=82&auto=format&fit=max" alt="Friends sharing a table full of plates, seen from above"></div><div class="g-table notes"></div>
+</section>
+</div>
+
+<div class="ib" id="cl3"><div class="wrap"><span class="ib-id">CL-3</span><b>One dish, up close</b><span class="what">The camera leans right in on a single plate, and you hold the candle. Move over the food to find what each guest needs changed. The headline becomes “One dish.”</span></div></div>
+<section class="cl cl3" id="cl3s">
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One dish.<br><span class="y">Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+  <div class="g-table"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1533143708019-ea5cfa80213e?w=3000&q=82&auto=format&fit=max" alt="A plate of seared halibut with mushrooms, olives and cream on a dark table, seen from above"></div><div class="g-table notes"></div>
+</section>
+
+<div class="ib" id="cl4"><div class="wrap"><span class="ib-id">CL-4</span><b>Only what’s right for you</b><span class="what">The same table as HE-3E. Pick a guest and the light falls only on the dishes they can have. Everything else stays in the dark, which is what Goldi does to a menu.</span></div></div>
+<section class="cl cl4" id="cl4s">
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span class="y">Every kind<br>of eater.</span></h1><p class="lede">Goldi lights up what’s just right for each guest. Pick one and see.</p><div class="eat" id="eat" role="group" aria-label="Pick an eater"></div><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+  <div class="g-table"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1633195000232-ca6e3cbcfd41?w=2800&q=82&auto=format&fit=max" alt="A polished wooden table seen from above with oysters, salmon, risotto, baked dip with bread and pasta"></div><div class="g-table notes"></div>
+</section>
+
+<section class="grp"><div class="wrap"><h2>The check, now with a proper rip</h2></div></section>
+
+<div class="ib" id="ck1"><div class="wrap"><span class="ib-id">CK-1</span><b>Check, please.</b><span class="what">Same form, same thank-you. Fill it in and book: the check gets stamped, then tears sideways along the printer’s teeth, left to right. The form still sends nothing.</span></div></div>
+<section class="cp" id="cp">
+  <div class="cp-pin">
+    <h2><span>Check,</span> <span>please.</span></h2>
+    <p class="sub">See Goldi on your own menu.</p>
+    <div class="slot">
+      <div class="slip" id="slip"><div class="bg"></div>
+        <div class="top"><span class="g-logo"></span><span id="today"></span></div>
+        <hr>
+        <ul><li>1 <span>Demo, with your own dishes</span></li><li>0 <span>Apps to download</span></li><li>0 <span>Integrations required</span></li></ul>
+        <hr>
+        <div class="ttl2"><span>Total</span><b>Just right.</b></div>
+        <hr>
+        <form id="cpf" novalidate>
+          <label>Name <em>Who should we ask for?</em><input name="name" autocomplete="name" required></label>
+          <label>Email <em>We need a valid email</em><input name="email" type="email" autocomplete="email" required></label>
+          <label>Restaurant or hotel <em>Where are you?</em><input name="venue" autocomplete="organization" required></label>
+          <button class="btn dark" type="submit">Book a demo</button>
+          <p class="fine">We’ll only use this to set up your demo.</p>
+        </form>
+        <div class="stampy" aria-hidden="true">Got it</div>
+      </div>
+      <div class="slip ty" id="ty" role="status"><div class="bg"></div><span class="g-logo"></span><b></b><p>We’ll be in touch soon<br>to set up your demo.</p></div>
+    </div>
+    <div class="prn" aria-hidden="true"><div class="cut"></div><span class="g-logo"></span><div class="feed"></div><div class="led" id="led"></div></div>
+  </div>
+</section>
+
+
+<section class="outro">
+  <div class="wrap">
+    <h2>That’s the bill.</h2>
+    <p>Tell me which light you like and I’ll put it at the top of concept A. <a href="../concept-a-story/">Back to concept A</a>.</p>
+  </div>
+</section>
+
+<script src="../shared/goldi.js" data-assets="../assets"></script>
+<script src="../shared/paper.js"></script>
+<script src="../shared/candle.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 760px)');
+  const I = (n) => `../assets/brand/icons/${/^(dairy|onion)$/.test(n) ? n + '_slashed.svg' : n + '_filled.png'}`;
+  const $ = (id) => document.getElementById(id), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seen = (el) => { const s = { on: false }; new IntersectionObserver(([e]) => { s.on = e.isIntersecting; }, { threshold: .35 }).observe(el); return s; };
+  document.querySelectorAll('.navx').forEach((n) => { n.innerHTML = '<div class="wrap"><span class="g-logo"></span><ul><li>How it works</li><li>Try it</li><li>Tell your server</li><li>For restaurants &amp; hotels</li><li>Partners</li></ul><a class="btn small light" href="../concept-a-story/#contact">Book a demo</a></div>'; });
+
+  const fit = (box, el, card) => { // keep a card inside the hero, using its laid-out size
+    const b = box.getBoundingClientRect(), r = el.getBoundingClientRect(), on = el.classList.contains('on'), k = on ? 1.12 : 1, p = on && card.querySelector('.note p'), w = card.offsetWidth * k, h = (p ? card.querySelector('.who').offsetHeight + p.offsetHeight + 26 : card.offsetHeight) * k, // full height, even while the note is still unfolding
+      cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    if (el.classList.contains('spot')) el.classList.toggle('dn', cy - 27 * k - h < b.top + 84);
+    const over = cx + w / 2 - (b.right - 12), under = b.left + 12 - (cx - w / 2); el.style.setProperty('--dx', ((over > 0 ? -over : under > 0 ? under : 0) / k).toFixed(1) + 'px');
+  };
+  const spots = (sec, P) => { // P: { at: [x, y], ic, who, verb, what }
+    const notes = sec.querySelector('.notes'); notes.innerHTML = P.map((p) => `<button type="button" class="spot" style="--x:${p.at[0]}%;--y:${p.at[1]}%"><span class="card"><span class="who"><img src="${I(p.ic)}" alt="">${p.who}</span><span class="note"><div><p>${p.verb ? `<b>${p.verb}:</b> ` : ''}${p.what}</p></div></span></span></button>`).join('');
+    const els = [...notes.children], inside = (p) => { const b = sec.getBoundingClientRect(), r = p.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return x > b.left + 18 && x < b.right - 18 && y > b.top + 72 && y < b.bottom - 18 && (!small.matches || y < sec.querySelector('.txt').getBoundingClientRect().top - 14); };
+    const s = { els, shown: [], on: -1, lay() { els.forEach((p) => { p.style.display = ''; }); s.shown = els.map((p, i) => (inside(p) ? i : -1)).filter((i) => i >= 0); els.forEach((p, i) => { if (!s.shown.includes(i)) p.style.display = 'none'; else fit(sec, p, p.querySelector('.card')); }); },
+      open(i) { if (i === s.on) return false; s.on = i; els.forEach((p, j) => p.classList.toggle('on', j === i)); if (els[i]) fit(sec, els[i], els[i].querySelector('.card')); return true; },
+      near(x, y, max) { let b = -1, d = max; s.shown.forEach((i) => { const q = Math.hypot(P[i].at[0] - x, (P[i].at[1] - y) / 1.5); if (q < d) { d = q; b = i; } }); return b; } };
+    return s;
+  };
+  // the cursor carries the light; touch drags it
+  const carry = (sec, cb) => { sec.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') cb(e.clientX, e.clientY); }); sec.addEventListener('touchmove', (e) => { const t = e.touches[0]; cb(t.clientX, t.clientY); }, { passive: true }); };
+  const drift = (sec, c) => { if (!reduce && matchMedia('(hover: hover) and (min-width: 761px)').matches) sec.addEventListener('pointermove', (e) => { const r = sec.getBoundingClientRect(); c.pan((.5 - (e.clientX - r.left) / r.width) * 20, (.5 - (e.clientY - r.top) / r.height) * 14); }); };
+
+  /* ---------- CL-1: the light lands, the headline introduces ---------- */
+  {
+    // dishes, diets and notes are illustrative. l: where the light sits (x, y, radius)
+    const P = [
+      { at: [58, 18], l: [53.5, 25, .2], ic: 'keto', who: 'Keto', verb: 'Substitute', what: 'grilled fennel for polenta', name: 'The keto<br>one.' },
+      { at: [88, 21], l: [90, 23, .19], ic: 'gluten_free', who: 'Gluten free', verb: 'Omit', what: 'soft pretzel', name: 'The gluten<br>free one.' },
+      { at: [91.5, 75], l: [91, 82, .18], ic: 'dairy_free', who: 'Dairy free', verb: 'Substitute', what: 'olive oil buns for brioche', name: 'The dairy<br>free one.' },
+      { at: [61, 71], l: [57, 78, .2], ic: 'tree_nuts', who: 'No tree nuts', verb: 'Omit', what: 'candied walnuts', name: 'The nut<br>allergy.' },
+    ];
+    const sec = $('cl1s'), c = GoldiCandle(sec, { ambient: .004 }), S = spots(sec, P), vis = seen(sec), names = $('names'); let beat = 0, held = 0;
+    names.innerHTML = ['Every kind<br>of eater.', ...P.map((p) => p.name)].map((n) => `<span>${n}</span>`).join('');
+    const say = (i) => [...names.children].forEach((n, j) => n.classList.toggle('on', j === i));
+    const main = c.light({ x: 70, y: 46, r: .3, k: 0 }); c.light({ x: 25.4, y: 23.5, r: .085, k: 1.25, f: 2.6 }); // the second one is the candle in the photo
+    const all = () => { S.open(-1); say(0); main.to({ x: 72, y: 47, r: .42, k: .62, w: 3 }); c.ambient(.016); };
+    const show = (i, still) => { const l = P[i].l; if (S.open(i)) say(i + 1); c.ambient(.004); main.to(still ? { r: .19, k: 1 } : { x: l[0], y: l[1], r: l[2], k: 1, w: 4.2 }); };
+    const next = () => { const seq = [-1, ...S.shown]; beat = (beat + 1) % seq.length; seq[beat] < 0 ? all() : show(seq[beat]); };
+    S.els.forEach((p, i) => ['focus', 'click'].forEach((ev) => p.addEventListener(ev, () => { held = Date.now(); show(i); })));
+    document.fonts.ready.then(() => { S.lay(); all(); }); addEventListener('resize', S.lay); drift(sec, c);
+    carry(sec, (x, y) => { const [u, v] = c.at(x, y); if (u < 40 && !small.matches) return; held = Date.now(); main.to({ x: u, y: v, w: 9 }); const i = S.near(u, v, 16); if (i >= 0) show(i, true); });
+    if (!reduce) setInterval(() => { if (vis.on && !document.hidden && Date.now() - held > 4500) next(); }, 3000);
+  }
+
+  /* ---------- CL-2: every bit of scroll lights another guest ---------- */
+  {
+    const P = [
+      { at: [19, 37], l: [19, 39, .125], ic: 'dairy_free', who: 'Dairy free', verb: 'Omit', what: 'grated cheese' },
+      { at: [35, 17], l: [32, 15, .14], ic: 'high_protein', who: 'High protein', verb: 'Substitute', what: 'extra beef for potatoes' },
+      { at: [54, 18], l: [54, 17, .115], ic: 'olives', who: 'No olives', verb: 'Omit', what: 'olives' },
+      { at: [72, 20], l: [72, 19, .135], ic: 'gluten_free', who: 'Gluten free', verb: 'Omit', what: 'bread basket' },
+      { at: [90, 37], l: [90, 38, .13], ic: 'garlic', who: 'No garlic', verb: 'Omit', what: 'garlic butter' },
+      { at: [70.5, 51], l: [70.5, 51, .135], ic: 'keto', who: 'Keto', verb: 'Substitute', what: 'side salad for potatoes' },
+    ];
+    const sec = $('cl2s'), box = $('lights'), c = GoldiCandle(sec, { ambient: .009 }), S = spots(sec, P), vis = seen(sec), words = [...sec.querySelectorAll('.y i')], L = P.map((p) => c.light({ x: p.l[0], y: p.l[1], r: p.l[2] * .7, k: 0 })); let n = -1, full = false, held = 0, seq = []; // seq: the order guests light up in, only those on screen
+    const glow = () => { L.forEach((l, i) => { const at = seq.indexOf(i), lit = at < 0 ? full : at < n, on = i === S.on; l.to({ k: lit ? (full ? (on ? 1.15 : .7) : on ? 1.1 : .5) : 0, r: P[i].l[2] * (lit ? (full && on ? 1.15 : 1) : .7) }); }); c.ambient(full ? .28 : .009); };
+    const set = (m, f) => { if (m === n && f === full) return; const up = m !== n; n = m; full = f; S.els.forEach((p, i) => p.classList.toggle('lit', seq.indexOf(i) >= 0 && seq.indexOf(i) < n)); const w = Math.round((n - 1) / Math.max(1, seq.length - 1) * 4); words.forEach((e, i) => e.classList.toggle('on', i < w)); if (up) S.open(seq[n - 1] ?? -1); glow(); };
+    const place = () => { const p = reduce ? 1 : clamp((76 - box.getBoundingClientRect().top) / (box.offsetHeight - sec.offsetHeight)); set(Math.min(seq.length, 1 + Math.floor(p / .84 * seq.length)), p > .84); };
+    const lay = () => { S.lay(); seq = [...S.shown]; n = -1; place(); };
+    document.fonts.ready.then(lay); addEventListener('resize', lay); addEventListener('scroll', place, { passive: true }); drift(sec, c);
+    S.els.forEach((p, i) => ['pointerenter', 'focus', 'click'].forEach((ev) => p.addEventListener(ev, () => { held = Date.now(); if (p.classList.contains('lit')) { S.open(i); glow(); } })));
+    if (!reduce) setInterval(() => { if (!full || !vis.on || document.hidden || Date.now() - held < 5000) return; const k = S.shown; S.open(k[(k.indexOf(S.on) + 1) % k.length]); glow(); }, 2800);
+  }
+
+  /* ---------- CL-3: one dish, you hold the candle ---------- */
+  {
+    const P = [
+      { at: [72.6, 55], ic: 'dairy_free', who: 'Dairy free', verb: 'Omit', what: 'crème fraîche' },
+      { at: [64.5, 62], ic: 'olives', who: 'No olives', verb: 'Omit', what: 'olives' },
+      { at: [68, 80], ic: 'vegetarian', who: 'Vegetarian', verb: 'Substitute', what: 'roasted cauliflower for halibut' },
+      { at: [79.5, 71], ic: 'high_protein', who: 'High protein', verb: 'Substitute', what: 'extra halibut for beans' },
+    ];
+    const sec = $('cl3s'), c = GoldiCandle(sec, { mirror: true, ambient: .007, flicker: .07 }), S = spots(sec, P), vis = seen(sec), L = c.light({ x: 70, y: 66, r: .16, k: 1.2 }); let i = -1, held = 0;
+    const go = (n) => { i = n; const [x, y] = P[n].at; L.to({ x, y: y - 1, r: .15, k: 1.2, w: 2.6 }); };
+    c.onframe = () => { const n = S.near(L.x, L.y, 5.5); if (n !== S.on) S.open(n); }; // a note shows only while the light is on it
+    const start = () => { S.lay(); if (S.shown.length && !S.shown.includes(i)) go(S.shown[0]); if (reduce) S.open(i); };
+    document.fonts.ready.then(start); addEventListener('resize', start); drift(sec, c);
+    S.els.forEach((p, n) => ['focus', 'click'].forEach((ev) => p.addEventListener(ev, () => { held = Date.now(); go(n); })));
+    carry(sec, (x, y) => { const [u, v] = c.at(x, y); if (u < 38 && !small.matches) return; held = Date.now(); L.to({ x: u, y: v, w: 10 }); });
+    if (!reduce) setInterval(() => { if (vis.on && !document.hidden && Date.now() - held > 4500) { const k = S.shown; if (k.length) go(k[(k.indexOf(i) + 1) % k.length]); } }, 3200);
+  }
+
+  /* ---------- CL-4: pick an eater, only their dishes light up ---------- */
+  {
+    // where the note goes, the light (x, y, radius), name, where the note goes on phones. Then each eater's answers: '' = fine as it is, null = not on their menu
+    const D = [[45, 46, [39.5, 47, .19], 'Oysters', 45, 39], [70, 15, [69.5, 7, .19], 'Salmon', 74, 24], [83, 47, [83, 50, .2], 'Gratin', 80, 54], [69.5, 79, [69.7, 87, .2], 'Risotto', 68, 68]];
+    const E = [
+      ['vegetarian', 'Vegetarian', [null, null, '', '']],
+      ['gluten_free', 'Gluten free', [['Omit', 'breadcrumbs'], '', ['Substitute', 'crudités for bread'], '']],
+      ['dairy_free', 'Dairy free', ['', '', null, ['Omit', 'parmesan']]],
+      ['shellfish', 'Shellfish allergy', [null, '', '', '']],
+    ];
+    const sec = $('cl4s'), c = GoldiCandle(sec, { ambient: .008, edge: [.16, .02] }), notes = sec.querySelector('.notes'), eat = $('eat'), vis = seen(sec); let cur = -1, held = 0;
+    notes.innerHTML = D.map(([x, y, , , x2, y2], i) => `<div class="dish" style="--x:${x}%;--y:${y}%;--x2:${x2}%;--y2:${y2}%;--n:${i}"><div class="tag"></div></div>`).join(''); eat.innerHTML = E.map(([ic, n]) => `<button type="button"><img src="${I(ic)}" alt="">${n}</button>`).join('');
+    const L = D.map((d) => c.light({ x: d[2][0], y: d[2][1], r: d[2][2] * .6, k: 0 })), dishes = [...notes.children], btns = [...eat.children], lay = () => dishes.forEach((d) => fit(sec, d, d.firstElementChild));
+    const pick = (k) => { if (k === cur) return; cur = k; btns.forEach((b, j) => b.setAttribute('aria-pressed', j === k));
+      dishes.forEach((el, j) => { const v = E[k][2][j], t = el.firstElementChild; el.classList.toggle('out', v === null); el.classList.toggle('good', v === ''); t.classList.remove('pop'); t.innerHTML = `<b>${D[j][3]}</b>` + (v === null ? 'Not on their menu' : v === '' ? '<i>Good as it is</i>' : `<u>${v[0]}:</u> ${v[1]}`); L[j].to(v === null ? { k: 0, r: D[j][2][2] * .6 } : { k: 1.05, r: D[j][2][2] }); });
+      lay(); if (!reduce) dishes.forEach((d) => { void d.offsetWidth; d.firstElementChild.classList.add('pop'); }); };
+    pick(0); document.fonts.ready.then(lay); addEventListener('resize', lay); drift(sec, c);
+    btns.forEach((b, k) => { const go = () => { held = Date.now(); pick(k); }; b.addEventListener('click', go); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') go(); }); });
+    if (!reduce) setInterval(() => { if (vis.on && !document.hidden && Date.now() - held > 8000) pick((cur + 1) % E.length); }, 4200);
+  }
+
+  /* ---------- CK-1: the check prints, parts the headline, and is ripped off sideways ---------- */
+  {
+    const sec = $('cp'), pin = sec.querySelector('.cp-pin'), slip = $('slip'), ty = $('ty'), form = $('cpf'), led = $('led'), [w1, w2] = sec.querySelectorAll('h2 span'), sub = sec.querySelector('.sub'), h2 = sec.querySelector('h2');
+    $('today').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    let H = 0, x1 = 0, x2 = 0, lit = 0; const ease = (t) => t * t * (3 - 2 * t);
+    const place = () => {
+      const p = reduce ? 1 : clamp(-sec.getBoundingClientRect().top / (sec.offsetHeight - pin.offsetHeight)), a = 1 - ease(clamp((p - .03) / .34)), peek = small.matches ? 70 : 86;
+      slip.style.setProperty('--v', (peek + (H - peek) * clamp(p / .92)).toFixed(1));
+      if (small.matches) { const up = `translateY(${(a * 30).toFixed(2)}svh) scale(${(1 + a * .12).toFixed(3)})`; h2.style.transform = up; sub.style.transform = `translateY(${(a * 30 + 9).toFixed(2)}svh)`; }
+      else { h2.style.transform = ''; w1.style.transform = `translateX(${(x1 * a).toFixed(1)}px)`; w2.style.transform = `translateX(${(x2 * a).toFixed(1)}px)`; sub.style.transform = ''; }
+      sub.style.opacity = clamp(1 - (1 - a) * 2.4).toFixed(2);
+    };
+    const measure = () => { w1.style.transform = w2.style.transform = ''; H = slip.offsetHeight - 14; const a = w1.getBoundingClientRect(), b = w2.getBoundingClientRect(), gap = a.height * .2, W = a.width + b.width + gap, l = (pin.clientWidth - W) / 2; x1 = l - a.left; x2 = l + a.width + gap - b.left; place(); };
+    measure(); document.fonts.ready.then(measure); addEventListener('load', measure); addEventListener('resize', measure);
+    addEventListener('scroll', () => { place(); led.classList.add('on'); clearTimeout(lit); lit = setTimeout(() => led.classList.remove('on'), 160); }, { passive: true });
+
+    form.addEventListener('submit', async (e) => { // nothing is sent anywhere
+      e.preventDefault(); if (sec.classList.contains('got')) return;
+      const bad = form.querySelector(':invalid'); if (bad) { bad.focus(); return; }
+      const who = form.elements.name.value.trim().split(/\s+/)[0]; ty.querySelector('b').textContent = `Thank you, ${who}.`; document.activeElement.blur(); sec.classList.add('got');
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms)); await wait(reduce ? 0 : 950);
+      await rip().catch((err) => console.warn('paper:', err.message)); slip.style.visibility = 'hidden'; led.classList.add('on'); sec.classList.add('done'); await wait(1500); led.classList.remove('on');
+    });
+
+    // the filled-in check becomes a real sheet, gripped along the printer's teeth. A pull to the right starts the tear at
+    // the left corner, it runs along the teeth, and the freed check swings away
+    const rip = async () => {
+      const st = await GoldiPaper.stage(pin); if (!st) return;
+      st.size(pin.clientWidth, pin.clientHeight); const b = slip.getBoundingClientRect(), o = pin.getBoundingClientRect(), em = parseFloat(getComputedStyle(slip).fontSize), tooth = em * .56, prn = sec.querySelector('.prn'), mouth = prn.getBoundingClientRect().top - b.top;
+      const mark = slip.querySelector('.g-logo'), m0 = mark.getBoundingClientRect(), logo = new Image(); logo.src = '../assets/brand/goldi-logo.svg'; await logo.decode();
+      const over = (c, w, h) => {
+        { const k = 4, l = document.createElement('canvas'); l.width = m0.width * k; l.height = m0.height * k; const x = l.getContext('2d'); x.drawImage(logo, 0, 0, l.width, l.height); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#131313'; x.fillRect(0, 0, l.width, l.height); c.drawImage(l, m0.left - b.left, m0.top - b.top, m0.width, m0.height); }
+        c.save(); c.translate(w * .79, b.height * .25); c.rotate(-11 * Math.PI / 180); c.globalCompositeOperation = 'multiply'; c.globalAlpha = .92; c.strokeStyle = c.fillStyle = '#1f7a5c'; const f = em * 2.9; c.font = `700 ${f}px 'Visuelt Pro', sans-serif`; c.letterSpacing = -.03 * f + 'px'; const m = c.measureText('Got it').width; c.lineWidth = f * .1; c.beginPath(); c.roundRect(-m / 2 - f * .35, -f * .675, m + f * .7, f * 1.35, f * .2); c.stroke(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Got it', 0, 0); c.restore();
+        c.globalCompositeOperation = 'destination-out'; c.beginPath(); for (let x = w / 2 % (tooth * 2) - tooth * 2; x < w + tooth * 2; x += tooth * 2) { c.moveTo(x, 0); c.lineTo(x + tooth, tooth); c.lineTo(x + tooth * 2, 0); c.moveTo(x - tooth, h + 1); c.lineTo(x, h - tooth); c.lineTo(x + tooth, h + 1); } c.fill(); c.globalCompositeOperation = 'source-over'; // torn teeth, top and bottom
+      };
+      const bg = (c, w, h) => { c.fillStyle = '#FFFDF8'; c.fillRect(0, 0, w, h); }, stamp = slip.querySelector('.stampy'), layer = slip.querySelector('.bg'); stamp.remove(); layer.remove();
+      const t = st.texture(slip, { zig: false, fills: true, bg, over, h: mouth }); slip.prepend(layer);
+      const s = st.add(t, () => [b.left - o.left, b.top - o.top], { nx: 20, seed: 1, g: 620, curl: 0, rest: 0, wall: -400, bend: .03, cross: .3, its: 9 }), foot = s.ny * s.C, W = t.w, H = t.h;
+      s.pin = new Uint8Array(s.n); for (let i = 0; i < s.C; i++) s.pin[foot + i] = 1; for (let k = 2; k < s.n * 3; k += 3) s.P[k] = s.O[k] = 0;
+      const TUG = .2, TEAR = .66, sm = (x) => x * x * (3 - 2 * x); let q = 0, front = -1;
+      s.top = (u) => { // where the hand takes the top edge
+        const a = sm(clamp(q / TUG)), r = clamp((q - TUG) / TEAR), e = Math.max(0, q - TUG - TEAR + .05), ang = a * .024 + r * (.35 + .65 * r) * .25 + Math.min(.34, e * .85), px = W * (.42 + .58 * r), x = u * W - px, cs = Math.cos(ang), sn = Math.sin(ang);
+        return [px + x * cs + H * sn + e * e * 2500, H + x * sn - H * cs - a * 3 - e * 150, a * 10 + r * 60 + Math.min(1, e * 4) * 40 + Math.sin(u * Math.PI) * r * 26];
+      };
+      const crumb = (x) => { const c = document.createElement('i'), z = .6 + Math.random(), dx = (Math.random() - .35) * 90, up = 26 + Math.random() * 60; c.className = 'bit'; c.style.cssText = `left:${b.left - o.left + x}px;top:${b.top - o.top + mouth - 8}px;clip-path:polygon(0 30%,60% 0,100% 70%,30% 100%)`; pin.append(c);
+        c.animate([{ transform: `scale(${z})`, easing: 'cubic-bezier(.1,.7,.4,1)' }, { transform: `translate(${dx * .6}px,${-up}px) rotate(200deg) scale(${z})`, easing: 'cubic-bezier(.6,0,.9,.6)' }, { transform: `translate(${dx}px,46px) rotate(520deg) scale(${z})` }], { duration: 620 + Math.random() * 260 }).onfinish = () => c.remove(); };
+      pin.append(st.cv); st.seen = true; st.draw(); slip.style.visibility = 'hidden'; sec.classList.add('rip');
+      await new Promise((done) => {
+        const end = () => { if (!st.busy) return; st.busy = null; st.seen = false; st.cv.remove(); done(); }; setTimeout(end, 4000);
+        st.busy = (dt) => {
+          q += dt; const r = clamp((q - TUG) / TEAR), f = Math.floor((r + Math.sin(r * Math.PI * 7) * .028) * (s.nx + 1)) - (r > 0 ? 0 : 1); // it catches on the teeth as it goes
+          if (r > 0 && front < 0) prn.animate([0, 2.5, -2, 2, -1.5, 1.5, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: TEAR * 1000 });
+          while (front < Math.min(s.nx, f)) { front++; s.pin[foot + front] = 0; crumb(front / s.nx * W); if (front % 2) crumb(front / s.nx * W); }
+          if (r >= 1 && s.pin) s.pin = null;
+          if (q > 1.62) end(); else st.wake();
+        }; st.wake();
+      });
+    };
+  }
+})();
+</script>
+</body>
+</html>

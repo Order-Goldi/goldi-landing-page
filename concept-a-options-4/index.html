@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldi · Concept A · More of HE-3, and Check, please</title>
+<link rel="icon" href="../assets/brand/goldi-logo.svg">
+<link rel="stylesheet" href="../shared/goldi.css">
+<style>
+  /* Review page, round 4: four heroes very close to HE-3 (HE-3D…G) and a refined CK-1. Local only. */
+  body { background: var(--cream); color: var(--black); overflow-x: clip; }
+  .wrap { width: min(1240px, 92vw); margin: 0 auto; }
+  h1, h2, h3, h4, p { margin: 0; }
+  .label { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a857a; }
+  [id] { scroll-margin-top: 76px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; cursor: pointer; text-decoration: none; font: 700 16px/1 'Visuelt Pro', sans-serif; padding: 17px 26px; border-radius: 999px; white-space: nowrap; transition: transform .25s var(--ease-spring), box-shadow .25s; }
+  .btn:hover { transform: translateY(-2px) scale(1.03); }
+  .btn.primary { background: var(--orange); color: #fff; box-shadow: 0 10px 24px -10px rgba(254,129,84,.9); }
+  .btn.dark { background: var(--black); color: #fff; }
+  .btn.light { background: var(--cream); color: var(--black); }
+  .btn.ghost { box-shadow: inset 0 0 0 2px currentColor; }
+  .btn.small { padding: 12px 20px; font-size: 14px; }
+  .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+  /* ---------- review chrome ---------- */
+  .rv { position: sticky; top: 0; z-index: 90; background: rgba(248,245,235,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(19,19,19,.08); }
+  .rv .wrap { height: 76px; display: flex; align-items: center; gap: 22px; }
+  .rv .g-logo { font-size: 28px; }
+  .rv .ttl { font-weight: 700; font-size: 14px; background: var(--black); color: var(--yellow); padding: 7px 12px; border-radius: 9px; white-space: nowrap; }
+  .rv nav { display: flex; gap: 4px; margin-left: auto; }
+  .rv nav a { text-decoration: none; font-weight: 700; font-size: 14px; padding: 9px 11px; border-radius: 999px; white-space: nowrap; }
+  .rv nav a:hover { background: rgba(19,19,19,.07); }
+  .rv nav span { width: 1px; background: rgba(19,19,19,.16); margin: 4px 8px; }
+  .rv .back { font-size: 14px; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--black); white-space: nowrap; }
+  .intro { padding: 70px 0 60px; }
+  .intro h1 { font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: .95; letter-spacing: -.045em; margin: 0 0 18px; }
+  .intro p { font-size: 19px; line-height: 1.5; color: #555; max-width: 40em; }
+  .grp { padding: 100px 0 40px; }
+  .grp h2 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -.04em; }
+  .ib { background: var(--black); color: #fff; position: relative; z-index: 5; }
+  .ib .wrap { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 12px 0; flex-wrap: wrap; }
+  .ib-id { font-weight: 700; font-size: 14px; color: var(--black); background: var(--yellow); padding: 6px 11px; border-radius: 8px; }
+  .ib b { font-size: 17px; }
+  .ib .what { color: #c9c4b6; font-size: 15px; line-height: 1.4; flex: 1 1 380px; }
+  .outro { padding: 110px 0 140px; text-align: center; }
+  .outro h2 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); letter-spacing: -.04em; line-height: 1; margin: 0 0 16px; }
+  .outro p { font-size: 19px; color: #555; max-width: 36em; margin: 0 auto; line-height: 1.5; }
+  @media (max-width: 1000px) { .rv .ttl { display: none; } }
+  @media (max-width: 760px) { .rv nav { overflow-x: auto; margin-left: 0; scrollbar-width: none; } .rv .back { display: none; } .rv .wrap { gap: 12px; } .intro { padding: 44px 0 40px; } .grp { padding: 70px 0 30px; } }
+
+  .navx { position: relative; z-index: 20; width: 100%; }
+  .navx .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .navx .g-logo { font-size: 30px; }
+  .navx ul { display: flex; gap: 34px; list-style: none; margin: 0; padding: 0; font-weight: 500; font-size: 15px; }
+  @media (max-width: 900px) { .navx ul { display: none; } }
+  .hx { position: relative; overflow: hidden; height: max(640px, calc(100vh - 76px)); display: flex; flex-direction: column; isolation: isolate; container-type: size; }
+  .hx h1 { font-weight: 700; letter-spacing: -.045em; line-height: .95; }
+
+
+  /* ====================================================================
+     HE-3 family: a real table from above, headline on the dark side, a note on every plate
+     ==================================================================== */
+  @property --lx { syntax: '<percentage>'; inherits: true; initial-value: 72%; }
+  @property --ly { syntax: '<percentage>'; inherits: true; initial-value: 40%; }
+  .t3 { position: relative; overflow: hidden; height: max(640px, calc(100vh - 76px)); display: flex; flex-direction: column; isolation: isolate; container-type: size; color: var(--cream); background: #140a04; }
+  .t3 h1 { font-weight: 700; letter-spacing: -.045em; line-height: .95; font-size: min(7cqw, 15cqh); } .t3 h1 span { color: var(--yellow); }
+  .t3 .txt { position: relative; z-index: 4; margin-top: auto; padding-bottom: 8cqh; pointer-events: none; } .t3 .txt a, .t3 .txt button { pointer-events: auto; }
+  .t3 .lede { font-size: 19px; line-height: 1.5; color: #e9e1d2; max-width: 23.5em; margin: 2.8cqh 0 3.2cqh; }
+  .t3 .g-table { position: absolute; z-index: -1; left: 50%; top: var(--top, 50%); width: max(103cqw, 160cqh); aspect-ratio: 3 / 2; transform: translate(calc(var(--ox, -50%) + var(--mx, 0px)), calc(var(--oy, -50%) + var(--my, 0px))); transition: transform .5s ease-out; }
+  .t3 .g-table.notes { z-index: 2; pointer-events: none; } .notes > * { pointer-events: auto; }
+  .g-table > img { width: 100%; height: 100%; object-fit: cover; filter: var(--f, none); transform: scaleX(var(--flip, 1)); }
+  .t3::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(20,10,4,.93) 0%, rgba(20,10,4,.8) 27%, rgba(20,10,4,.14) 52%, transparent 64%), linear-gradient(rgba(20,10,4,.78), transparent 20%); }
+  .spot { all: unset; cursor: pointer; position: absolute; z-index: 2; left: var(--x); top: var(--y); width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(255,255,255,.35), 0 8px 20px rgba(0,0,0,.5); transition: background .3s, scale .4s var(--ease-spring); }
+  .spot::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #fff; animation: ping 2.6s ease-out infinite; animation-delay: var(--dl, 0s); }
+  .spot::after { content: ''; position: absolute; inset: -34px; border-radius: 50%; } /* generous target: most of the plate */
+  @keyframes ping { to { transform: scale(3.1); opacity: 0; } }
+  .spot .card { position: absolute; left: 50%; bottom: 40px; translate: calc(-50% + var(--dx, 0px)) 0; width: max-content; background: #fff; color: var(--black); border-radius: 18px; padding: 9px 16px 9px 10px; font-size: 16px; line-height: 1.35; white-space: nowrap; box-shadow: 0 18px 34px -14px rgba(0,0,0,.75); }
+  .spot.dn .card { bottom: auto; top: 40px; }
+  .spot .who { display: flex; align-items: center; gap: 9px; font-weight: 700; } .spot .who img { width: 28px; height: 28px; object-fit: contain; }
+  .spot .note { display: grid; width: 0; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease-out); }
+  .spot .note > div { overflow: hidden; min-height: 0; padding-left: 4px; }
+  .spot .note p { border-top: 1px solid #ECE6D4; margin-top: 8px; padding-top: 7px; font-size: 15px; } .spot .note b { color: #C9501F; } .spot .note i { font-style: normal; font-weight: 700; color: #2f6b5c; }
+  .spot.on { background: var(--yellow); scale: 1.12; z-index: 4; } .spot.on .note { width: auto; grid-template-rows: 1fr; } .spot.on .card { animation: cardpop .45s var(--ease-spring); }
+  @keyframes cardpop { from { scale: .82; } }
+  .spot:focus-visible { outline: 3px solid var(--orange); outline-offset: 8px; }
+  @media (max-width: 760px) {
+    .t3 { height: max(700px, calc(100svh - 76px)); }
+    .t3::before { background: linear-gradient(rgba(20,10,4,.72), transparent 20%, transparent 34%, rgba(20,10,4,.92) 58%, #140a04 74%); }
+    .t3 .g-table { top: 0; width: var(--mw, 150cqh); transform: translate(var(--mox, -70%), var(--moy, 0)); }
+    .t3 h1 { font-size: 3.3rem; } .t3 .lede { font-size: 17px; margin: 14px 0 20px; } .t3 .txt { padding-bottom: 30px; }
+    .t3 .btn { padding: 15px 20px; } .spot .card { font-size: 15px; } .spot .note p { font-size: 14px; }
+  }
+
+  /* HE-3D: a table where every plate is different */
+  .h3d { --top: 0%; --oy: -2%; --f: brightness(.86) saturate(1.02); }
+  @media (max-width: 760px) { .h3d { --mw: 118cqh; --mox: -56%; } }
+
+  /* HE-3E: candlelight follows the guest */
+  .h3e { --top: 0%; --oy: -1%; --f: brightness(1.06) saturate(1.05); }
+  .h3e .g-table { transition: transform .5s ease-out; } .h3e { transition: --lx .8s var(--ease-out), --ly .8s var(--ease-out); }
+  .h3e .dim, .h3e .glow { position: absolute; inset: 0; pointer-events: none; }
+  .h3e .dim { background: rgba(13,6,2,.8); -webkit-mask: radial-gradient(circle 25cqw at var(--lx) var(--ly), transparent 34%, rgba(0,0,0,.55) 66%, #000); mask: radial-gradient(circle 25cqw at var(--lx) var(--ly), transparent 34%, rgba(0,0,0,.55) 66%, #000); }
+  .h3e .glow { background: radial-gradient(circle 24cqw at var(--lx) var(--ly), rgba(255,178,84,.5), rgba(255,150,60,.16) 50%, transparent 78%); mix-blend-mode: soft-light; }
+  .h3e .spot:not(.on) .card { background: rgba(255,255,255,.16); color: #fff; box-shadow: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); } .h3e .spot:not(.on) .who img { filter: brightness(0) invert(1); }
+  .h3e .spot:not(.on) { background: rgba(255,255,255,.75); }
+  @media (max-width: 760px) { .h3e { --mw: 124cqh; --mox: -73%; } .h3e .dim, .h3e .glow { --r: 60cqw; } .h3e .dim { -webkit-mask-image: radial-gradient(circle 58cqw at var(--lx) var(--ly), transparent 30%, rgba(0,0,0,.55) 64%, #000); mask-image: radial-gradient(circle 58cqw at var(--lx) var(--ly), transparent 30%, rgba(0,0,0,.55) 64%, #000); } }
+
+  /* HE-3F: the whole table, headline along the bottom */
+  .h3f { --top: 0%; --oy: -4%; --f: brightness(1.08); }
+  .h3f::before { background: linear-gradient(rgba(20,10,4,.8), transparent 18%), linear-gradient(transparent 44%, rgba(20,10,4,.72) 64%, rgba(20,10,4,.95) 82%); }
+  .h3f h1 { font-size: min(7.05cqw, 14cqh); white-space: nowrap; letter-spacing: -.05em; }
+  .h3f .txt { padding-bottom: 5.5cqh; } .h3f .row { display: flex; justify-content: space-between; align-items: center; gap: 40px; margin-top: 2.8cqh; } .h3f .lede { margin: 0; max-width: 32em; } .h3f .ctas { flex: none; flex-wrap: nowrap; } .h3f .wrap.wide { width: min(1340px, 93vw); }
+  @media (max-width: 760px) { .h3f { --mw: 128cqh; --mox: -74%; } .h3f h1 { font-size: 3.3rem; white-space: normal; text-wrap: balance; } .h3f h1 span { display: block; } .h3f .spot:not(.on) .card { display: none; } .h3f .row { display: block; margin-top: 14px; } .h3f .lede { margin-bottom: 20px; } }
+
+  /* HE-3G: pick an eater, the whole table answers */
+  .h3g { --top: 0%; --oy: -1%; --f: brightness(.74) saturate(1.08) contrast(1.05); --flip: -1; }
+  .h3g h1 { font-size: min(6.6cqw, 13.6cqh); } .h3g .lede { margin: 2.4cqh 0 2.2cqh; }
+  .eat { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 3cqh; max-width: 340px; }
+  .eat button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; padding: 8px 17px 8px 9px; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4); transition: background .25s, color .25s; }
+  .eat img { width: 30px; height: 30px; object-fit: contain; background: #fff; border-radius: 50%; padding: 3px; box-sizing: border-box; }
+  .eat button:hover { background: rgba(255,255,255,.24); } .eat button[aria-pressed="true"] { background: var(--yellow); color: var(--black); box-shadow: none; } .eat button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .dish { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
+  .shade { position: absolute; left: var(--cx); top: var(--cy); width: var(--d); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: rgba(13,6,2,.8); box-shadow: 0 0 12px 6px rgba(13,6,2,.8); opacity: 0; transition: opacity .45s; } .t3 .shade { pointer-events: none; }
+  .shade.out { opacity: 1; }
+  .dish .tag { position: absolute; left: 0; top: 0; translate: calc(-50% + var(--dx, 0px)) -50%; width: max-content; background: #fff; color: var(--black); border-radius: 18px; padding: 11px 18px 12px; box-shadow: 0 18px 34px -14px rgba(0,0,0,.8); font-size: 16px; line-height: 1.3; white-space: nowrap; }
+  .dish .tag b { display: block; font-size: 18px; letter-spacing: -.02em; } .dish .tag u { text-decoration: none; font-weight: 700; color: #C9501F; } .dish.good .tag i { font-style: normal; font-weight: 700; color: #2f6b5c; }
+  .dish.out .tag { background: transparent; box-shadow: none; color: rgba(255,255,255,.86); text-align: center; } .dish.out .tag b { text-decoration: line-through; text-decoration-thickness: 2px; }
+  .dish .tag.pop { animation: tagpop .5s calc(var(--n) * 70ms) var(--ease-spring) backwards; } @keyframes tagpop { from { scale: .6; opacity: 0; } }
+  @media (min-width: 761px) and (max-width: 1240px) { .dish:nth-last-child(2) { left: 61%; } }
+  @media (max-width: 760px) { .h3g { --mw: 97cqh; --mox: -64%; } .dish { left: var(--x2); top: var(--y2); } .h3g h1 { font-size: 2.9rem; } .eat { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -4vw 18px; padding: 0 4vw; max-width: none; } .eat button { flex: none; font-size: 15px; } .dish .tag { font-size: 14px; padding: 8px 13px 9px; } .dish .tag b { font-size: 16px; } }
+
+  /* ====================================================================
+     CK-1 v2 · Check, please
+     ==================================================================== */
+  .cp { position: relative; background: var(--orange); color: var(--black); height: calc(100vh + 900px); }
+  .cp-pin { --e: min(20px, calc((100vh - 176px) / 36)); position: sticky; top: 0; height: 100vh; min-height: 600px; overflow: hidden; isolation: isolate; }
+  .cp h2 { position: absolute; z-index: 1; left: 2.6vw; right: 2.6vw; top: 47%; translate: 0 -50%; display: flex; justify-content: space-between; font-size: min(9.4vw, calc((100vw - var(--e) * 24 - 9vw) / 5.9)); letter-spacing: -.06em; line-height: .9; }
+  .cp h2 span { will-change: transform; }
+  .cp .sub { position: absolute; z-index: 0; left: 0; right: 0; top: calc(47% + 7.6vw); text-align: center; font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
+  .slot { position: absolute; z-index: 2; left: 50%; bottom: 62px; box-sizing: border-box; width: calc(var(--e) * 24 + 120px); height: calc(100% - 62px); translate: -50% 0; overflow: hidden; pointer-events: none; padding: 0 60px; } /* the paper only exists above the printer's mouth */
+  .slip { --tooth: calc(var(--e) * .56); position: absolute; left: 60px; right: 60px; top: 100%; font-size: var(--e); padding: 2em 1.9em 2.2em; pointer-events: auto; transform: translateY(calc(var(--v, 0) * -1px)); filter: drop-shadow(0 18px 22px rgba(120,45,15,.34)); }
+  .slip .bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(255,255,255,.9), transparent 9%), linear-gradient(90deg, rgba(110,80,30,.07), transparent 7%, transparent 93%, rgba(110,80,30,.09)), linear-gradient(transparent 82%, rgba(90,60,20,.14)), #FFFDF8; -webkit-mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%; mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--tooth) * 2) 100%; }
+  .slip .top { display: flex; justify-content: space-between; align-items: center; } .slip .top .g-logo { font-size: 1.95em; } .slip .top span:last-child { font-size: .84em; color: #77715f; }
+  .slip hr { border: 0; border-top: 2px dashed #cfc8b6; margin: 1em 0; }
+  .slip ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5em; } .slip li { display: grid; grid-template-columns: 1.25em 1fr; font-weight: 700; font-size: 1.08em; letter-spacing: -.02em; line-height: 1.2; }
+  .slip .ttl2 { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; } .slip .ttl2 b { font-size: 2.7em; letter-spacing: -.055em; line-height: .95; }
+  .slip form { display: grid; grid-template-columns: minmax(0, 1fr); gap: .72em; }
+  .slip label { display: block; position: relative; font-size: .84em; font-weight: 700; color: #5d5747; } .slip label em { font-style: normal; font-weight: 500; color: #C43D1C; position: absolute; right: 0; top: 0; visibility: hidden; } .slip label:has(input:user-invalid) em { visibility: visible; }
+  .slip input { all: unset; display: block; width: 100%; box-sizing: border-box; color: var(--black); border-bottom: 3px dotted #b3aa92; padding: .16em 0 .2em; font: 700 max(1.36em, 16px)/1.25 'Visuelt Pro', sans-serif; letter-spacing: -.02em; transition: border-color .2s; cursor: text; }
+  .slip input:hover { border-bottom-color: #8d8570; } .slip input:focus { border-bottom: 3px solid var(--orange); } .slip input:user-invalid { border-bottom-color: #C43D1C; }
+  .slip .btn { width: 100%; box-sizing: border-box; border-radius: .7em; font-size: 1.1em; padding: 1.08em; margin-top: .35em; } .slip .btn:hover { transform: none; background: #2b2b2b; }
+  .slip .fine { font-size: .78em; color: #77715f; text-align: center; margin-top: .1em; }
+  .stampy { position: absolute; z-index: 2; left: 79%; top: 25%; translate: -50% -50%; rotate: -11deg; font-weight: 700; font-size: 2.9em; letter-spacing: -.03em; line-height: 1; color: #1f7a5c; border: .1em solid; border-radius: .22em; padding: .1em .3em .15em; mix-blend-mode: multiply; opacity: 0; pointer-events: none; white-space: nowrap; } .cp.got .stampy { animation: slam .4s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+  @keyframes slam { from { opacity: 0; transform: scale(2.4); } to { opacity: .92; transform: scale(1); } }
+  .slip.ty { text-align: center; padding: 2.6em 1.9em 3em; } .slip.ty .g-logo { font-size: 2.3em; } .slip.ty b { display: block; font-size: 3.6em; letter-spacing: -.055em; line-height: .95; margin: .42em 0 .36em; overflow-wrap: anywhere; } .slip.ty p { font-size: 1.12em; line-height: 1.42; color: #4b4639; } .slip.ty { visibility: hidden; transition: transform 1.5s steps(24); } .cp.done .slip.ty { visibility: visible; transform: translateY(calc(var(--e) * -21)); }
+  .cp .paper-cv { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; }
+  .prn { position: absolute; z-index: 4; left: 50%; bottom: 0; translate: -50% 0; width: calc(var(--e) * 24 + 78px); height: 74px; border-radius: 22px 22px 0 0; background: linear-gradient(#3b3a38, #232220 24%, #161514 70%, #100f0e); box-shadow: 0 -10px 40px -12px rgba(90,30,8,.55), inset 0 1.5px 0 rgba(255,255,255,.22); }
+  .prn::before { content: ''; position: absolute; left: 24px; right: 24px; top: 8px; height: 9px; border-radius: 5px; background: #050404; box-shadow: inset 0 2px 3px #000, 0 1px 0 rgba(255,255,255,.14); }
+  .prn .cut { position: absolute; left: 30px; right: 30px; top: 1px; height: 7px; background: linear-gradient(#f3f1ec, #a9a6a0); -webkit-mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 0 0 / 7px 100%; mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 0 0 / 7px 100%; }
+  .prn .g-logo { position: absolute; left: 32px; bottom: 17px; font-size: 19px; color: #8b8781; } .prn .led { position: absolute; right: 34px; bottom: 21px; width: 9px; height: 9px; border-radius: 50%; background: #2f5c3e; transition: background .15s, box-shadow .15s; } .prn .led.on { background: #7BE495; box-shadow: 0 0 12px #7BE495; }
+  .prn .feed { position: absolute; right: 56px; bottom: 19px; width: 34px; height: 13px; border-radius: 7px; background: #35332f; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 1px 2px #000; }
+  @media (max-width: 760px) {
+    .cp { height: calc(100svh + 760px); } .cp-pin { --e: min(16px, calc((100svh - 222px) / 36.5)); height: 100svh; } .slot { width: 88vw; padding: 0; } .slip { left: 0; right: 0; } .prn { width: 96vw; }
+    .cp h2 { left: 0; right: 0; top: 118px; justify-content: center; gap: .2em; font-size: 12.6vw; } .cp .sub { top: 118px; padding: 0 12vw; font-size: 19px; line-height: 1.35; }
+  }
+</style>
+</head>
+<body>
+
+<header class="rv">
+  <div class="wrap">
+    <a href="../concept-a-story/" aria-label="Concept A"><span class="g-logo"></span></a>
+    <span class="ttl">Round 4: more of HE-3 + the check</span>
+    <nav>
+      <a href="#he3d">HE-3D</a><a href="#he3e">HE-3E</a><a href="#he3f">HE-3F</a><a href="#he3g">HE-3G</a><span></span>
+      <a href="#ck1b">CK-1</a>
+    </nav>
+    <a class="back" href="../concept-a-options-3/">← Round 3</a>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <h1>HE-3, four ways.<br>One better check.</h1>
+    <p>Same headline, same dark table, same notes on the plates. Each version changes one thing. The original is <a href="../concept-a-options/#he3">here</a> to compare.</p>
+  </div>
+</section>
+
+<div class="ib" id="he3d"><div class="wrap"><span class="ib-id">HE-3D</span><b>Every plate different</b><span class="what">The closest one. Only the photo changes: the original table is mostly the same beef dish, so here everyone has ordered something else.</span></div></div>
+<section class="t3 h3d" data-table="d">
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+  <div class="g-table"><img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=2400&q=80&auto=format&fit=crop" alt="A dark wooden table seen from above with a salad, wings, a burger, chips and dip and a quesadilla"></div>
+</section>
+
+<div class="ib" id="he3e"><div class="wrap"><span class="ib-id">HE-3E</span><b>Candlelight</b><span class="what">A dressier table with the lights down. The light falls on whoever’s note is open, and follows your cursor across the plates.</span></div></div>
+<section class="t3 h3e" data-table="e">
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+  <div class="g-table"><img src="https://images.unsplash.com/photo-1633195000232-ca6e3cbcfd41?w=2400&q=80&auto=format&fit=crop" alt="A polished wooden table seen from above with oysters, salmon, risotto, baked dip with bread and pasta"><div class="glow"></div><div class="dim"></div></div>
+</section>
+
+<div class="ib" id="he3f"><div class="wrap"><span class="ib-id">HE-3F</span><b>The whole table</b><span class="what">Your original photo, wide open. The headline moves to one line along the bottom, so the food isn’t covered and every seat gets a note.</span></div></div>
+<section class="t3 h3f" data-table="f">
+  <div class="navx"></div>
+  <div class="wrap wide txt"><h1>One table. <span>Every kind of eater.</span></h1><div class="row"><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div></div>
+  <div class="g-table"><img src="https://images.unsplash.com/photo-1547573854-74d2a71d0826?w=2400&q=80&auto=format&fit=crop" alt="Friends sharing a table full of plates, seen from above"></div>
+</section>
+
+<div class="ib" id="he3g"><div class="wrap"><span class="ib-id">HE-3G</span><b>Pick an eater</b><span class="what">The same scene, but you choose who’s eating and every plate answers at once. It’s the only one where the hero shows what Goldi actually does to a menu.</span></div></div>
+<section class="t3 h3g" id="h3g">
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right. Pick one and watch the table change.</p><div class="eat" id="eat" role="group" aria-label="Pick an eater"></div><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+  <div class="g-table" id="tblg" aria-live="polite"><img src="https://images.unsplash.com/photo-1542986151-13ecf8e0453e?w=2400&q=80&auto=format&fit=crop" alt="A wooden table seen from above with croquettes, steamed buns, sticky ribs and a beet salad"></div>
+</section>
+
+<section class="grp"><div class="wrap"><h2>Check, please, refined</h2></div></section>
+
+<div class="ib" id="ck1b"><div class="wrap"><span class="ib-id">CK-1</span><b>Check, please.</b><span class="what">The headline starts whole and the check pushes it apart as it prints. The full check now fits on screen, reads like the two checks earlier on the page, and gets stamped and pulled off like real paper when you book. The form still sends nothing.</span></div></div>
+<section class="cp" id="cp">
+  <div class="cp-pin">
+    <h2><span>Check,</span> <span>please.</span></h2>
+    <p class="sub">See Goldi on your own menu.</p>
+    <div class="slot">
+      <div class="slip" id="slip"><div class="bg"></div>
+        <div class="top"><span class="g-logo"></span><span id="today"></span></div>
+        <hr>
+        <ul><li>1 <span>Demo, with your own dishes</span></li><li>0 <span>Apps to download</span></li><li>0 <span>Integrations required</span></li></ul>
+        <hr>
+        <div class="ttl2"><span>Total</span><b>Just right.</b></div>
+        <hr>
+        <form id="cpf" novalidate>
+          <label>Name <em>Who should we ask for?</em><input name="name" autocomplete="name" required></label>
+          <label>Email <em>We need a valid email</em><input name="email" type="email" autocomplete="email" required></label>
+          <label>Restaurant or hotel <em>Where are you?</em><input name="venue" autocomplete="organization" required></label>
+          <button class="btn dark" type="submit">Book a demo</button>
+          <p class="fine">We’ll only use this to set up your demo.</p>
+        </form>
+        <div class="stampy" aria-hidden="true">Got it</div>
+      </div>
+      <div class="slip ty" id="ty" role="status"><div class="bg"></div><span class="g-logo"></span><b></b><p>We’ll be in touch soon<br>to set up your demo.</p></div>
+    </div>
+    <div class="prn" aria-hidden="true"><div class="cut"></div><span class="g-logo"></span><div class="feed"></div><div class="led" id="led"></div></div>
+  </div>
+</section>
+
+<section class="outro">
+  <div class="wrap">
+    <h2>CK-2 is in concept A.</h2>
+    <p>“Same table. Same night.” now sits right after the hero, before How it works. <a href="../concept-a-story/#why">See it in place</a>.</p>
+  </div>
+</section>
+
+<script src="../shared/goldi.js" data-assets="../assets"></script>
+<script src="../shared/paper.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 760px)');
+  const I = (n) => `../assets/brand/icons/${/^(dairy|onion)$/.test(n) ? n + '_slashed.svg' : n + '_filled.png'}`;
+  const $ = (id) => document.getElementById(id), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seen = (el) => { const s = { on: false }; new IntersectionObserver(([e]) => { s.on = e.isIntersecting; }, { threshold: .35 }).observe(el); return s; };
+  document.querySelectorAll('.navx').forEach((n) => { n.innerHTML = '<div class="wrap"><span class="g-logo"></span><ul><li>How it works</li><li>Try it</li><li>Tell your server</li><li>For restaurants &amp; hotels</li><li>Partners</li></ul><a class="btn small light" href="../concept-a-story/#contact">Book a demo</a></div>'; });
+
+  // keep a card inside the hero, whatever the screen size
+  const fit = (box, el, card) => { // laid-out size, so a card that is mid-animation still measures right
+    const b = box.getBoundingClientRect(), r = el.getBoundingClientRect(), k = el.classList.contains('on') ? 1.12 : 1, w = card.offsetWidth * k, h = card.offsetHeight * k, cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    if (el.classList.contains('spot')) el.classList.toggle('dn', cy - 27 * k - h < b.top + 84);
+    const over = cx + w / 2 - (b.right - 12), under = b.left + 12 - (cx - w / 2); el.style.setProperty('--dx', ((over > 0 ? -over : under > 0 ? under : 0) / k).toFixed(1) + 'px');
+  };
+  const drift = (sec) => { if (!reduce && matchMedia('(hover: hover) and (min-width: 761px)').matches) sec.addEventListener('pointermove', (e) => { const r = sec.getBoundingClientRect(); sec.style.setProperty('--mx', ((.5 - (e.clientX - r.left) / r.width) * 20).toFixed(1) + 'px'); sec.style.setProperty('--my', ((.5 - (e.clientY - r.top) / r.height) * 14).toFixed(1) + 'px'); }); };
+
+  /* ---------- HE-3D, E, F: a note on every plate ---------- */
+  // position on the photo (%), icon, who, verb, note. Dishes, diets and notes are illustrative.
+  const T = {
+    d: { first: 3, pins: [
+      [47, 21, 'vegetarian', 'Vegetarian', 'Omit', 'grilled chicken'],
+      [70.5, 34, 'dairy_free', 'Dairy free', 'Omit', 'ranch dip'],
+      [91.5, 14.5, 'gluten_free', 'Gluten free', 'Substitute', 'lettuce wrap for bun'],
+      [54, 71, 'keto', 'Keto', 'Substitute', 'celery for tortilla chips'],
+      [82, 79, 'onion', 'No onions', 'Omit', 'pickled onions'],
+    ] },
+    e: { first: 2, pins: [
+      [47, 43, 'shellfish', 'Shellfish allergy', '', 'Oysters aren’t on their menu'],
+      [68, 11, 'pescatarian', 'Pescatarian', 'Omit', 'bacon jam'],
+      [87, 52, 'gluten_free', 'Gluten free', 'Substitute', 'crudités for bread'],
+      [69.5, 81, 'dairy_free', 'Dairy free', 'Omit', 'parmesan'],
+    ] },
+    f: { first: 4, pins: [
+      [19, 37, 'dairy_free', 'Dairy free', 'Omit', 'grated cheese'],
+      [35, 17, 'high_protein', 'High protein', 'Substitute', 'extra beef for potatoes'],
+      [54, 18, 'olives', 'No olives', 'Omit', 'olives'],
+      [72, 20, 'gluten_free', 'Gluten free', 'Omit', 'bread basket'],
+      [70.5, 51, 'keto', 'Keto', 'Substitute', 'side salad for potatoes'],
+      [90, 37, 'garlic', 'No garlic', 'Omit', 'garlic butter'],
+    ] },
+  };
+  document.querySelectorAll('[data-table]').forEach((sec) => {
+    const { pins: P, first } = T[sec.dataset.table], tbl = sec.querySelector('.g-table'), notes = tbl.cloneNode(false), vis = seen(sec), candle = sec.classList.contains('h3e');
+    notes.classList.add('notes'); tbl.after(notes); notes.insertAdjacentHTML('beforeend', P.map(([x, y, ic, who, verb, what], i) => `<button type="button" class="spot" style="--x:${x}%;--y:${y}%;--dl:${-i * .4}s"><span class="card"><span class="who"><img src="${I(ic)}" alt="">${who}</span><span class="note"><div><p>${verb ? `<b>${verb}:</b> ` : ''}${what}</p></div></span></span></button>`).join(''));
+    const pins = [...notes.children]; let i = -1, held = 0;
+    const lay = () => pins.forEach((p) => fit(sec, p, p.querySelector('.card')));
+    const light = (x, y) => { sec.style.setProperty('--lx', x + '%'); sec.style.setProperty('--ly', y + '%'); };
+    const open = (n, still) => { if (n === i) return; i = n; pins.forEach((p, j) => p.classList.toggle('on', j === n)); fit(sec, pins[n], pins[n].querySelector('.card')); if (candle && !still) light(P[n][0], P[n][1]); };
+    // on small screens some plates are outside the frame: leave those out
+    const shown = (p) => { const b = sec.getBoundingClientRect(), r = p.getBoundingClientRect(); return r.left > b.left + 6 && r.right < b.right - 6 && r.top > b.top + 60 && r.bottom < b.bottom - 6 && (!small.matches || r.bottom < sec.querySelector('.txt').getBoundingClientRect().top - 4); };
+    const trim = () => { pins.forEach((p) => { p.style.display = ''; }); pins.forEach((p) => { if (!shown(p)) p.style.display = 'none'; }); lay(); };
+    pins.forEach((p, n) => ['pointerenter', 'focus', 'click'].forEach((ev) => p.addEventListener(ev, () => { held = Date.now(); open(n); })));
+    const start = () => { trim(); const ok = pins.map((p, n) => n).filter((n) => pins[n].style.display !== 'none'); if (!ok.includes(i)) open(ok.includes(first) ? first : ok[0]); lay(); };
+    document.fonts.ready.then(start); addEventListener('resize', start);
+    if (!reduce) setInterval(() => { if (!vis.on || document.hidden || Date.now() - held < 5000) return; let n = i, t = 0; do { n = (n + 1) % pins.length; } while (pins[n].style.display === 'none' && ++t < pins.length); open(n); }, 2800);
+    drift(sec);
+    if (candle && !reduce) sec.addEventListener('pointermove', (e) => { // the light goes where you point, and the nearest plate answers
+      if (e.pointerType !== 'mouse') return; const r = tbl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100; if (x < 40) return; held = Date.now(); light(x.toFixed(1), y.toFixed(1));
+      let b = -1, d = 15; P.forEach(([px, py], n) => { const q = Math.hypot(px - x, (py - y) / 1.5); if (q < d && pins[n].style.display !== 'none') { d = q; b = n; } }); if (b >= 0) open(b, true);
+    });
+  });
+
+  /* ---------- HE-3G: one eater, every plate answers ---------- */
+  {
+    // where the note goes (x, y), the plate itself (centre x, y, width), name. Then what each eater's menu says: '' = fine as it is, null = not shown
+    const D = [[56, 19, 55.7, 9, '34.5%', 'Croquettes', 57, 25], [90, 36, 100, 34, '46.5%', 'Sticky ribs', 84, 41], [50, 57, 40.5, 65, '36%', 'Steamed buns', 50, 57], [74, 78, 73.5, 93, '35%', 'Beet salad', 76, 72]];
+    const E = [
+      ['vegetarian', 'Vegetarian', ['', null, ['Substitute', 'mushrooms for pork'], '']],
+      ['dairy_free', 'Dairy free', [['Omit', 'parmesan'], '', '', ['Omit', 'goat cheese']]],
+      ['gluten_free', 'Gluten free', [null, ['Substitute', 'tamari for soy sauce'], ['Substitute', 'lettuce cups for buns'], '']],
+      ['tree_nuts', 'No tree nuts', ['', '', '', ['Omit', 'hazelnuts']]],
+    ];
+    const sec = $('h3g'), tbl = $('tblg'), notes = tbl.cloneNode(false), eat = $('eat'); let cur = -1; tbl.removeAttribute('aria-live'); notes.removeAttribute('id'); notes.classList.add('notes'); tbl.after(notes);
+    notes.innerHTML = D.map(([, , cx, cy, d]) => `<div class="shade" style="--cx:${cx}%;--cy:${cy}%;--d:${d}"></div>`).join('') + D.map(([x, y, , , , , x2, y2], i) => `<div class="dish" style="--x:${x}%;--y:${y}%;--x2:${x2}%;--y2:${y2}%;--n:${i}"><div class="tag"></div></div>`).join('');
+    eat.innerHTML = E.map(([ic, n], i) => `<button type="button" data-i="${i}"><img src="${I(ic)}" alt="">${n}</button>`).join('');
+    const dishes = [...notes.querySelectorAll('.dish')], shades = [...notes.querySelectorAll('.shade')], btns = [...eat.children];
+    const lay = () => dishes.forEach((d) => fit(sec, d, d.querySelector('.tag')));
+    const pick = (k) => { if (k === cur) return; cur = k; btns.forEach((b, j) => b.setAttribute('aria-pressed', j === k));
+      dishes.forEach((el, j) => { const v = E[k][2][j], t = el.querySelector('.tag'); el.classList.toggle('out', v === null); shades[j].classList.toggle('out', v === null); el.classList.toggle('good', v === ''); t.classList.remove('pop'); t.innerHTML = `<b>${D[j][5]}</b>` + (v === null ? 'Not on their menu' : v === '' ? '<i>Good as it is</i>' : `<u>${v[0]}:</u> ${v[1]}`); }); lay(); if (!reduce) dishes.forEach((d) => { void d.offsetWidth; d.querySelector('.tag').classList.add('pop'); }); };
+    pick(0); document.fonts.ready.then(lay); addEventListener('resize', lay);
+    btns.forEach((b, k) => { b.addEventListener('click', () => pick(k)); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(k); }); });
+    drift(sec);
+  }
+
+  /* ---------- CK-1: the check prints, parts the headline, and gets pulled off ---------- */
+  {
+    const sec = $('cp'), pin = sec.querySelector('.cp-pin'), slip = $('slip'), ty = $('ty'), form = $('cpf'), led = $('led'), [w1, w2] = sec.querySelectorAll('h2 span'), sub = sec.querySelector('.sub'), h2 = sec.querySelector('h2');
+    $('today').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    let H = 0, x1 = 0, x2 = 0, lit = 0; const ease = (t) => t * t * (3 - 2 * t);
+    const place = () => {
+      const p = reduce ? 1 : clamp(-sec.getBoundingClientRect().top / (sec.offsetHeight - pin.offsetHeight)), a = 1 - ease(clamp((p - .03) / .34)), peek = small.matches ? 70 : 86;
+      slip.style.setProperty('--v', (peek + (H - peek) * clamp(p / .92)).toFixed(1));
+      if (small.matches) { const up = `translateY(${(a * 30).toFixed(2)}svh) scale(${(1 + a * .12).toFixed(3)})`; h2.style.transform = up; sub.style.transform = `translateY(${(a * 30 + 9).toFixed(2)}svh)`; }
+      else { h2.style.transform = ''; w1.style.transform = `translateX(${(x1 * a).toFixed(1)}px)`; w2.style.transform = `translateX(${(x2 * a).toFixed(1)}px)`; sub.style.transform = ''; }
+      sub.style.opacity = clamp(1 - (1 - a) * 2.4).toFixed(2);
+    };
+    const measure = () => { w1.style.transform = w2.style.transform = ''; H = slip.offsetHeight - 14; const a = w1.getBoundingClientRect(), b = w2.getBoundingClientRect(), gap = a.height * .2, W = a.width + b.width + gap, l = (pin.clientWidth - W) / 2; x1 = l - a.left; x2 = l + a.width + gap - b.left; place(); };
+    measure(); document.fonts.ready.then(measure); addEventListener('load', measure); addEventListener('resize', measure);
+    addEventListener('scroll', () => { place(); led.classList.add('on'); clearTimeout(lit); lit = setTimeout(() => led.classList.remove('on'), 160); }, { passive: true });
+
+    form.addEventListener('submit', async (e) => { // nothing is sent anywhere
+      e.preventDefault(); if (sec.classList.contains('got')) return;
+      const bad = form.querySelector(':invalid'); if (bad) { bad.focus(); return; }
+      const who = form.elements.name.value.trim().split(/\s+/)[0]; ty.querySelector('b').textContent = `Thank you, ${who}.`; document.activeElement.blur(); sec.classList.add('got');
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms)); await wait(reduce ? 0 : 950);
+      await pull().catch((err) => console.warn('paper:', err.message)); slip.style.visibility = 'hidden'; led.classList.add('on'); sec.classList.add('done'); await wait(1500); led.classList.remove('on');
+    });
+
+    // the filled-in check becomes a real sheet: held by its top edge, tugged up and away
+    const pull = async () => {
+      const st = await GoldiPaper.stage(pin); if (!st) return;
+      st.size(pin.clientWidth, pin.clientHeight); const b = slip.getBoundingClientRect(), o = pin.getBoundingClientRect(), em = parseFloat(getComputedStyle(slip).fontSize), tooth = em * .56;
+      const mark = slip.querySelector('.g-logo'), m0 = mark.getBoundingClientRect(), logo = new Image(); logo.src = '../assets/brand/goldi-logo.svg'; await logo.decode();
+      const over = (c, w, h) => {
+        { const k = 4, l = document.createElement('canvas'); l.width = m0.width * k; l.height = m0.height * k; const x = l.getContext('2d'); x.drawImage(logo, 0, 0, l.width, l.height); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#131313'; x.fillRect(0, 0, l.width, l.height); c.drawImage(l, m0.left - b.left, m0.top - b.top, m0.width, m0.height); }
+        c.save(); c.translate(w * .79, h * .25); c.rotate(-11 * Math.PI / 180); c.globalCompositeOperation = 'multiply'; c.globalAlpha = .92; c.strokeStyle = c.fillStyle = '#1f7a5c'; const f = em * 2.9; c.font = `700 ${f}px 'Visuelt Pro', sans-serif`; c.letterSpacing = -.03 * f + 'px'; const m = c.measureText('Got it').width; c.lineWidth = f * .1; c.beginPath(); c.roundRect(-m / 2 - f * .35, -f * .675, m + f * .7, f * 1.35, f * .2); c.stroke(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Got it', 0, 0); c.restore();
+        c.globalCompositeOperation = 'destination-out'; c.beginPath(); for (let x = w / 2 % (tooth * 2) - tooth * 2; x < w + tooth; x += tooth * 2) { c.moveTo(x, 0); c.lineTo(x + tooth, tooth); c.lineTo(x + tooth * 2, 0); } c.fill(); c.globalCompositeOperation = 'source-over';
+      };
+      const bg = (c, w, h) => { c.fillStyle = '#FFFDF8'; c.fillRect(0, 0, w, h); }, stamp = slip.querySelector('.stampy'), layer = slip.querySelector('.bg'); stamp.remove(); layer.remove();
+      const t = st.texture(slip, { zig: false, fills: true, bg, over }); slip.prepend(layer);
+      const s = st.add(t, () => [b.left - o.left, b.top - o.top], { nx: 10, seed: 1, g: 700, curl: 60, rest: 40, wall: -400, bend: .02 }); let q = 0;
+      s.top = (u) => { const k = Math.max(0, q - .05 + u * .05), r = k * k; return [t.w * u + r * 620 - k * 30, -(r * 2600) - Math.sin(Math.min(1, k * 6) * Math.PI) * 10 * u, Math.sin(Math.min(1, k * 1.8) * Math.PI) * 130]; };
+      pin.append(st.cv); st.seen = true; st.draw(); slip.style.visibility = 'hidden';
+      await new Promise((done) => { st.busy = (dt) => { q += dt; if (q > .78) { st.busy = null; st.seen = false; st.cv.remove(); done(); } else st.wake(); }; st.wake(); setTimeout(done, 2500); });
+    };
+  }
+})();
+</script>
+</body>
+</html>

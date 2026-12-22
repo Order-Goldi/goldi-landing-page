@@ -1,0 +1,21 @@
+const path = require('path');
+const { chromium } = require('/Users/susannamathew/Desktop/goldi/goldi-recipe-manager/node_modules/playwright');
+const OUT = '/Users/susannamathew/Desktop/goldi/landing-concepts/assets/app';
+const BASE = 'https://goldi-dev-e1346.web.app/explore/circa55';
+(async () => {
+  const b = await chromium.launch();
+  const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+  const p = await c.newPage();
+  await p.goto(BASE, { waitUntil: 'load' });
+  await p.getByRole('button', { name: 'Whole 30' }).waitFor();
+  await p.getByRole('button', { name: 'No Diet' }).click();
+  await p.waitForTimeout(500);
+  await p.getByRole('button', { name: /Next: Avoid any foods/ }).click();
+  await p.waitForURL(/#allergies/);
+  await p.getByRole('button', { name: /See My Menu/ }).click();
+  await p.getByRole('button', { name: 'I understand' }).waitFor({ timeout: 20000 });
+  await p.getByRole('button', { name: 'I understand' }).click();
+  await p.waitForTimeout(1200);
+  await p.screenshot({ path: path.join(OUT, '05b-menu-all.png') });
+  await b.close();
+})().catch((e) => { console.error(e); process.exit(1); });

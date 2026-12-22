@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldi · Concept A · New heroes, new uses for the checks</title>
+<link rel="icon" href="../assets/brand/goldi-logo.svg">
+<link rel="stylesheet" href="../shared/goldi.css">
+<style>
+  /* Review page, round 3: three new heroes (HE-5…7) and new uses for RH-4A and RH-4B (CK-1, CK-2). Local only. */
+  body { background: var(--cream); color: var(--black); overflow-x: clip; }
+  .wrap { width: min(1240px, 92vw); margin: 0 auto; }
+  h1, h2, h3, h4, p { margin: 0; }
+  .label { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a857a; }
+  [id] { scroll-margin-top: 76px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; cursor: pointer; text-decoration: none; font: 700 16px/1 'Visuelt Pro', sans-serif; padding: 17px 26px; border-radius: 999px; white-space: nowrap; transition: transform .25s var(--ease-spring), box-shadow .25s; }
+  .btn:hover { transform: translateY(-2px) scale(1.03); }
+  .btn.primary { background: var(--orange); color: #fff; box-shadow: 0 10px 24px -10px rgba(254,129,84,.9); }
+  .btn.dark { background: var(--black); color: #fff; }
+  .btn.light { background: var(--cream); color: var(--black); }
+  .btn.ghost { box-shadow: inset 0 0 0 2px currentColor; }
+  .btn.small { padding: 12px 20px; font-size: 14px; }
+  .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+  /* ---------- review chrome ---------- */
+  .rv { position: sticky; top: 0; z-index: 90; background: rgba(248,245,235,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(19,19,19,.08); }
+  .rv .wrap { height: 76px; display: flex; align-items: center; gap: 22px; }
+  .rv .g-logo { font-size: 28px; }
+  .rv .ttl { font-weight: 700; font-size: 14px; background: var(--black); color: var(--yellow); padding: 7px 12px; border-radius: 9px; white-space: nowrap; }
+  .rv nav { display: flex; gap: 4px; margin-left: auto; }
+  .rv nav a { text-decoration: none; font-weight: 700; font-size: 14px; padding: 9px 11px; border-radius: 999px; white-space: nowrap; }
+  .rv nav a:hover { background: rgba(19,19,19,.07); }
+  .rv nav span { width: 1px; background: rgba(19,19,19,.16); margin: 4px 8px; }
+  .rv .back { font-size: 14px; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--black); white-space: nowrap; }
+  .intro { padding: 70px 0 60px; }
+  .intro h1 { font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: .95; letter-spacing: -.045em; margin: 0 0 18px; }
+  .intro p { font-size: 19px; line-height: 1.5; color: #555; max-width: 40em; }
+  .grp { padding: 100px 0 40px; }
+  .grp h2 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -.04em; }
+  .ib { background: var(--black); color: #fff; position: relative; z-index: 5; }
+  .ib .wrap { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 12px 0; flex-wrap: wrap; }
+  .ib-id { font-weight: 700; font-size: 14px; color: var(--black); background: var(--yellow); padding: 6px 11px; border-radius: 8px; }
+  .ib b { font-size: 17px; }
+  .ib .what { color: #c9c4b6; font-size: 15px; line-height: 1.4; flex: 1 1 380px; }
+  .outro { padding: 110px 0 140px; text-align: center; }
+  .outro h2 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); letter-spacing: -.04em; line-height: 1; margin: 0 0 16px; }
+  .outro p { font-size: 19px; color: #555; max-width: 36em; margin: 0 auto; line-height: 1.5; }
+  @media (max-width: 1000px) { .rv .ttl { display: none; } }
+  @media (max-width: 760px) { .rv nav { overflow-x: auto; margin-left: 0; scrollbar-width: none; } .rv .back { display: none; } .rv .wrap { gap: 12px; } .intro { padding: 44px 0 40px; } .grp { padding: 70px 0 30px; } }
+
+  .navx { position: relative; z-index: 20; width: 100%; }
+  .navx .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .navx .g-logo { font-size: 30px; }
+  .navx ul { display: flex; gap: 34px; list-style: none; margin: 0; padding: 0; font-weight: 500; font-size: 15px; }
+  @media (max-width: 900px) { .navx ul { display: none; } }
+  .hx { position: relative; overflow: hidden; height: max(640px, calc(100vh - 76px)); display: flex; flex-direction: column; isolation: isolate; container-type: size; }
+  .hx h1 { font-weight: 700; letter-spacing: -.045em; line-height: .95; }
+
+  .pinned { position: relative; } .pinned > .pin { position: sticky; top: 76px; height: calc(100vh - 76px); min-height: 600px; overflow: hidden; isolation: isolate; container-type: size; }
+  .paper-cv { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .side { position: absolute; z-index: 3; bottom: 5cqh; } .side.l { left: max(4vw, calc(50vw - 620px)); width: min(330px, 24vw); font-size: 19px; line-height: 1.42; font-weight: 500; } .side.r { right: max(4vw, calc(50vw - 620px)); }
+  .ruled { letter-spacing: -.065em; line-height: .8; font-weight: 700; display: flex; justify-content: space-between; position: absolute; left: 3vw; right: 3vw; translate: 0 -50%; }
+
+  /* ====================================================================
+     HE-5 · Menu for one
+     ==================================================================== */
+  .m1 { height: calc(100vh + 1000px); } .m1 .pin { background: var(--yellow); }
+  .m1 .ruled { top: 47cqh; font-size: 9.5cqw; }
+  .pad { --sw: min(430px, 30cqw, 57cqh); position: absolute; z-index: 4; left: 50%; top: 92px; width: var(--sw); height: calc(var(--sw) * 1.4); margin-left: calc(var(--sw) / -2); font-size: calc(var(--sw) / 25); cursor: grab; touch-action: pan-y; }
+  .pad:active { cursor: grabbing; }
+  .menu1 { position: absolute; inset: 0; background: var(--c, #FFFDF8); color: var(--black); padding: 4.4em 1.9em 1.6em; display: flex; flex-direction: column; font-variant-ligatures: none; }
+  .menu1:not(.on) { visibility: hidden; } .live .menu1 { visibility: visible; opacity: 0; }
+  .menu1 .m { display: flex; justify-content: space-between; font-size: .92em; opacity: .62; }
+  .menu1 h3 { font-size: 3.05em; line-height: .94; letter-spacing: -.05em; margin: .36em 0 .42em; display: flex; justify-content: space-between; gap: .3em; align-items: flex-start; min-height: 1.88em; } .menu1 h3 img { width: 1.5em; height: 1.5em; object-fit: contain; flex: none; }
+  .menu1 .it { border-top: 2px solid var(--black); padding: .72em 0 .78em; } .menu1 .it > div { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.22em; letter-spacing: -.02em; }
+  .menu1 .it p { font-size: 1em; margin-top: .2em; line-height: 1.3; } .menu1 .it p b { color: #C9501F; }
+  .bull { position: absolute; z-index: 6; left: 50%; top: 58px; width: 150px; translate: -50% 0; pointer-events: none; filter: drop-shadow(0 10px 8px rgba(90,50,0,.35)); }
+  .m1 .paper-cv { z-index: 5; }
+  .tearme { position: absolute; z-index: 7; left: 50%; bottom: 2.4cqh; translate: -50% 0; }
+  .m1 .btn.tearme { padding: 13px 22px; font-size: 15px; box-shadow: 0 14px 24px -12px rgba(90,50,0,.8); }
+  @media (max-width: 760px) {
+    .m1 { height: calc(100svh + 700px); } .pinned > .pin { height: calc(100svh - 76px); min-height: 650px; }
+    .m1 .ruled { top: 118px; font-size: 14.2vw; justify-content: center; gap: .2em; letter-spacing: -.055em; }
+    .pad { --sw: min(74vw, 50cqh, 300px); top: 178px; } .bull { width: 108px; top: 152px; }
+    .side.l { left: 6vw; right: 6vw; width: auto; bottom: 88px; text-align: center; font-size: 16px; } .side.r { left: 0; right: 0; bottom: 22px; } .side.r .ctas { justify-content: center; gap: 10px; } .side.r .btn { padding: 14px 18px; font-size: 15px; }
+    .m1 .btn.tearme { bottom: auto; top: calc(178px + min(74vw, 50cqh, 300px) * 1.4 - 24px); }
+    .m1 .side.l { display: none; }
+  }
+
+  /* ====================================================================
+     HE-6 · The tablecloth
+     ==================================================================== */
+  .m2 { height: calc(100vh + 1000px); } .m2 .pin { background: #e9e4d8; }
+  .under { position: absolute; left: 50%; top: 50%; width: max(101cqw, 152cqh); aspect-ratio: 3 / 2; translate: -50% -50%; } .under > img { width: 100%; height: 100%; object-fit: cover; }
+  .pc { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; rotate: var(--r); background: #fff; border-radius: 12px; padding: 11px 18px 12px 12px; display: flex; gap: 11px; align-items: center; box-shadow: 0 18px 26px -12px rgba(40,25,0,.65); scale: var(--s, 0); transition: scale .5s var(--ease-spring); }
+  .pc img { width: 38px; height: 38px; object-fit: contain; } .pc b { display: block; font-size: 18px; letter-spacing: -.02em; } .pc span { font-size: 15px; color: #55503f; white-space: nowrap; } .pc span i { font-style: normal; font-weight: 700; color: #C9501F; }
+  .cloth { position: absolute; z-index: 3; left: -40px; right: -40px; top: -10px; bottom: -40px; background-color: var(--yellow); background-image: linear-gradient(rgba(255,255,255,.3) 50%, transparent 50%), linear-gradient(90deg, rgba(255,255,255,.3) 50%, transparent 50%); background-size: 104px 104px; display: grid; place-items: center; text-align: center; will-change: transform; }
+  .cloth h1 { font-size: min(11.4cqw, 21cqh); letter-spacing: -.06em; line-height: .88; padding-bottom: 3cqh; font-variant-ligatures: none; }
+  .live .cloth { opacity: 0; } .m2 .paper-cv { z-index: 4; } .m2 .navx { position: absolute; top: 0; left: 0; z-index: 8; background: rgba(248,245,235,.95); }
+  .m2 .barx { position: absolute; z-index: 9; left: 50%; bottom: 3.4cqh; translate: -50% 0; background: var(--cream); border-radius: 26px; padding: 18px 20px 18px 30px; display: flex; gap: 34px; align-items: center; box-shadow: 0 26px 50px -22px rgba(60,35,0,.75); width: max-content; max-width: 94vw; } .barx p { font-size: 18px; line-height: 1.35; max-width: 23em; font-weight: 500; } .barx .ctas { flex-wrap: nowrap; }
+  @media (min-width: 761px) and (max-height: 800px) { .pc { top: calc(50% + (var(--y) - 50%) * .6); } }
+  @media (max-width: 760px) { .m2 { height: calc(100svh + 700px); } .cloth { background-size: 62px 62px; } .cloth h1 { font-size: 21.5vw; padding-bottom: 15cqh; } .m2 .barx { flex-direction: column; gap: 14px; padding: 18px; width: 90vw; text-align: center; } .barx p { font-size: 16px; } .barx .btn { padding: 14px 18px; font-size: 15px; } .pc { left: var(--mx); padding: 8px 13px 9px 9px; } .pc img { width: 30px; height: 30px; } .pc b { font-size: 16px; } .pc span { font-size: 13px; } .pc.wide { display: none; } }
+
+  /* ====================================================================
+     HE-7 · Hold the eggs. Keep the guest.
+     ==================================================================== */
+  .m3 { height: calc(100vh + 1100px); } .m3 .pin { background: var(--bg, #F2C4C9); }
+  .shot { position: absolute; inset: 0; z-index: 0; background: var(--b); clip-path: inset(100% 0 0 0); } .shot.was { clip-path: inset(0); z-index: 1; } .shot.on { z-index: 2; clip-path: inset(0); transition: clip-path .75s cubic-bezier(.7, 0, .15, 1); } .shot.set { transition: none; }
+  .shot img { position: absolute; right: 0; top: 0; height: 100%; width: var(--iw, 100%); object-fit: cover; object-position: var(--op, 50% 50%); transform: scaleX(var(--fx, 1)) scale(var(--zo, 1)); translate: var(--tx, 0) 0; -webkit-mask: var(--mk, none); mask: var(--mk, none); }
+  .m3 .navx, .m3 .front { position: relative; z-index: 5; } .m3 .pin { color: var(--black); transition: color .4s; } .m3 .pin.inv { color: #fff; }
+  .m3 h1 { position: absolute; z-index: 5; left: max(4vw, calc(50vw - 620px)); top: 16cqh; font-size: min(9cqw, 18.6cqh); letter-spacing: -.062em; line-height: .9; }
+  .m3 h1 .w { display: inline-block; position: relative; } .m3 h1 .w span { display: inline-block; animation: wup .6s .12s var(--ease-out) backwards; } @keyframes wup { from { transform: translateY(.5em); opacity: 0; } }
+  .m3 .low { position: absolute; z-index: 5; left: max(4vw, calc(50vw - 620px)); right: max(4vw, calc(50vw - 620px)); bottom: 4.5cqh; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; } .m3 .low p { font-size: 20px; line-height: 1.4; font-weight: 500; max-width: 23em; margin-bottom: 18px; }
+  .m3 .pick { display: flex; gap: 4px; background: #fff; color: var(--black); border-radius: 999px; padding: 6px; box-shadow: 0 18px 36px -18px rgba(0,0,0,.5); } .pick button { all: unset; cursor: pointer; font-weight: 700; font-size: 15px; padding: 11px 16px; border-radius: 999px; white-space: nowrap; transition: background .2s, color .2s; } .pick button[aria-pressed="true"] { background: var(--black); color: #fff; } .pick button:focus-visible { outline: 3px solid var(--orange); }
+  @media (max-width: 1100px) { .m3 .low { flex-direction: column; align-items: flex-start; gap: 20px; } }
+  @media (max-width: 760px) { .m3 { height: calc(100svh + 800px); } .m3 h1 { font-size: 17.6vw; top: 104px; left: 5vw; } .m3 .low { left: 5vw; right: 5vw; top: 0; bottom: 20px; gap: 14px; justify-content: flex-end; } .m3 .low p { position: absolute; top: calc(104px + 17.6vw * 3.6 + 12px); font-size: 17px; margin: 0; } .m3 .pick { max-width: 90vw; overflow-x: auto; scrollbar-width: none; box-sizing: border-box; } .pick button { flex: none; } .m3 .low .btn { padding: 14px 18px; font-size: 15px; } .shot img { width: 100%; top: 49%; height: 39%; translate: none; object-position: var(--opm, var(--op, 50% 50%)); transform: scaleX(var(--fx, 1)); -webkit-mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); } }
+
+  /* ====================================================================
+     CK-1 · Check, please (RH-4A as the end of the page, with the form on it)
+     ==================================================================== */
+  .thermal { filter: grayscale(1) contrast(1.45) brightness(1.12); mix-blend-mode: multiply; }
+  .zig { --z: 18px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / var(--z) 51% repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--z) / 2) no-repeat; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / var(--z) 51% repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--z) / 2) no-repeat; }
+  .r4a { position: relative; background: var(--orange); height: calc(100vh + var(--travel, 1100px)); }
+  .r4a-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; box-sizing: border-box; padding-top: 76px; }
+  .r4a h2 { position: absolute; left: 3vw; right: 3vw; top: calc(38px + 44vh); translate: 0 -50%; display: flex; justify-content: space-between; font-size: 9.5vw; letter-spacing: -.065em; line-height: .8; }
+  .r4a .side { position: absolute; z-index: 1; bottom: 6vh; width: min(300px, 24vw); font-size: 19px; line-height: 1.42; }
+  .r4a .side.l { left: 3.6vw; } .r4a .side.r { right: 3.6vw; text-align: right; }
+  .ppr { position: absolute; z-index: 2; left: 50%; top: 0; width: min(500px, 39vw); translate: -50% 0; transform: translateY(var(--y, 0px)) rotate(var(--rot, 0deg)); transform-origin: 50% 100%; will-change: transform; background: #FFFDF8; padding: 44px 38px 54px; filter: none; }
+  .ppr-sh { filter: drop-shadow(0 26px 26px rgba(110,30,0,.35)); position: absolute; inset: 0; z-index: 2; }
+  .ppr .g-logo { font-size: 52px; display: block; margin: 0 auto 12px; }
+  .ppr .c { text-align: center; font-size: 17px; color: #66604f; line-height: 1.4; }
+  .ppr hr { border: 0; border-top: 3px dashed #cfc8b6; margin: 26px 0; }
+  .ppr .li + .li { margin-top: 30px; }
+  .ppr .li b { display: flex; gap: 12px; font-size: clamp(26px, 2.55vw, 36px); letter-spacing: -.04em; line-height: 1; }
+  .ppr .li p { font-size: 17px; line-height: 1.42; color: #4b4639; margin: 9px 0 0; }
+  .ppr .li img.thermal { width: 100%; height: 150px; object-fit: cover; margin-top: 14px; }
+  .ppr .z0 { display: flex; align-items: baseline; gap: 8px; font-size: 20px; }
+  .ppr .z0 + .z0 { margin-top: 10px; }
+  .ppr .z0::after { content: ''; order: 1; flex: 1; border-bottom: 3px dotted #cfc8b6; }
+  .ppr .z0 b { order: 2; }
+  .ppr .tot { text-align: center; font-weight: 700; }
+  .ppr .tot span { font-size: 18px; } .ppr .tot b { display: block; font-size: clamp(56px, 6.4vw, 92px); letter-spacing: -.065em; line-height: .92; }
+  .bar { height: 58px; margin-top: 26px; background: repeating-linear-gradient(90deg, #131313 0 3px, transparent 3px 5px, #131313 5px 6px, transparent 6px 10px, #131313 10px 14px, transparent 14px 16px, #131313 16px 18px, transparent 18px 23px); }
+  .ptr { position: absolute; z-index: 5; left: 50%; bottom: 0; translate: -50% 0; width: min(600px, 47vw); height: 74px; background: linear-gradient(#2c2c2c, #131313 40%); border-radius: 26px 26px 0 0; box-shadow: 0 -10px 30px -10px rgba(90,20,0,.55); }
+  .ptr::before { content: ''; position: absolute; left: 26px; right: 26px; top: 12px; height: 9px; border-radius: 9px; background: #000; box-shadow: 0 1px 0 #444; }
+  .ptr::after { content: ''; position: absolute; right: 36px; bottom: 20px; width: 10px; height: 10px; border-radius: 50%; background: #7CE08A; box-shadow: 0 0 12px #7CE08A; animation: led 1.1s steps(2) infinite; }
+  @keyframes led { 50% { opacity: .35; } }
+  @media (max-width: 900px) {
+    .r4a h2 { left: 5vw; right: 5vw; top: 104px; translate: none; justify-content: center; gap: .22em; font-size: 13.4vw; line-height: 1; }
+    .r4a .side { display: none; }
+    .ppr { width: 82vw; max-width: 420px; padding: 34px 26px 46px; }
+    .ppr-sh { top: 176px; overflow: hidden; }
+    .ptr { width: 94vw; max-width: 480px; height: 58px; }
+    .ppr .li img.thermal { height: 120px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .r4a { height: auto; } .r4a-pin { position: relative; height: auto; } .ppr-sh { position: relative; inset: auto; } .ppr { position: relative; } .ptr { display: none; } }
+  .r4a h2 { font-size: 9.5vw; }
+  .ppr form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 15px; } .ppr label { display: flex; align-items: baseline; gap: 10px; font-size: 18px; font-weight: 700; white-space: nowrap; }
+  .ppr input { all: unset; flex: 1; min-width: 0; box-sizing: border-box; border-bottom: 3px dotted #b9b19c; padding: 7px 4px 6px; font: 500 18px/1.2 'Visuelt Pro', sans-serif; transition: border-color .2s; } .ppr input:focus { border-bottom: 3px solid var(--orange); } .ppr input:user-invalid { border-bottom-color: #d9534f; }
+  .ppr .btn { width: 100%; box-sizing: border-box; border-radius: 12px; font-size: 19px; padding: 20px; margin-top: 6px; } .ppr .fine { font-size: 14px; color: #77715f; text-align: center; }
+  .ppr .z0 { font-size: 19px; }
+  .ppr.gone { transition: transform .8s cubic-bezier(.6, 0, .8, .4); transform: translateY(calc(var(--y) - 110vh)) rotate(-9deg) !important; }
+  .thx { position: absolute; z-index: 2; left: 50%; top: 100%; translate: -50% 0; width: min(500px, 39vw); box-sizing: border-box; background: #FFFDF8; padding: 44px 38px 56px; text-align: center; transition: transform 1.7s steps(26) .5s; } .r4a.sent .thx { transform: translateY(calc(-100% - 60px)); }
+  .thx b { display: block; font-size: clamp(44px, 4.6vw, 66px); letter-spacing: -.055em; line-height: .95; margin: 14px 0 14px; overflow-wrap: anywhere; } .thx p { font-size: 18px; line-height: 1.42; color: #4b4639; } .thx .g-logo { font-size: 44px; }
+  @media (max-width: 900px) { .thx { width: 82vw; max-width: 420px; padding: 34px 26px 46px; } }
+
+  /* ====================================================================
+     CK-2 · Same table. Same night. (RH-4B as the reason to care)
+     ==================================================================== */
+  .r4b { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+  .hf { position: relative; padding: 76px 4vw 90px; display: grid; justify-items: center; align-content: start; }
+  .hf.no { background: #191614; color: var(--cream); } .hf.yes { background: var(--pink); }
+  .hf .t { justify-self: stretch; text-align: center; margin-bottom: 44px; }
+  .hf .t small { display: block; font-size: 16px; opacity: .7; margin-bottom: 10px; }
+  .hf .t h2 { font-size: clamp(2.8rem, 6.3vw, 6.2rem); letter-spacing: -.055em; line-height: .92; }
+  .ck { position: relative; width: min(400px, 100%); }
+  .ck .pg { background: #FFFDF8; color: var(--black); padding: 30px 28px 44px; }
+  .ck .hd { display: flex; justify-content: space-between; font-size: 15px; color: #77715f; border-bottom: 2px dashed #cfc8b6; padding-bottom: 14px; margin-bottom: 18px; }
+  .ck li { display: grid; grid-template-columns: 22px 1fr; gap: 4px; font-size: 20px; font-weight: 700; letter-spacing: -.02em; line-height: 1.22; }
+  .ck ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 15px; }
+  .ck li small { grid-column: 2; font-weight: 400; font-size: 15px; letter-spacing: 0; color: #66604f; line-height: 1.35; }
+  .ck li small b { color: #2f6b5c; }
+  .ck .tt { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 2px dashed #cfc8b6; margin-top: 20px; padding-top: 18px; font-weight: 700; }
+  .ck .tt b { font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
+  .no .ck { transform: rotate(-3.5deg); transition: transform .9s .9s var(--ease-out), filter .9s .9s; }
+  .no .pg { background: linear-gradient(112deg, transparent 38%, rgba(0,0,0,.13) 38.6%, transparent 47%), linear-gradient(64deg, transparent 55%, rgba(255,255,255,.75) 55.5%, transparent 63%), linear-gradient(158deg, transparent 22%, rgba(0,0,0,.1) 22.5%, transparent 33%), linear-gradient(20deg, transparent 70%, rgba(0,0,0,.12) 70.6%, transparent 80%), linear-gradient(95deg, transparent 72%, rgba(255,255,255,.6) 72.4%, transparent 79%), #DDD7C8; clip-path: polygon(1% 1%, 24% 0, 50% 1.2%, 78% 0, 99% 1.4%, 100% 24%, 98.6% 50%, 100% 77%, 98.8% 99%, 70% 100%, 44% 98.7%, 18% 100%, .6% 98.6%, 1.6% 70%, 0 42%); }
+  .no .pg .hd, .no .pg .tt { border-color: #a79f8c; } .no .ck li small { color: #575140; }
+  .void { position: absolute; left: 76%; top: 66%; translate: -50% -50%; rotate: -14deg; font-weight: 700; font-size: 66px; letter-spacing: -.02em; line-height: 1; color: #E0452B; border: 7px solid #E0452B; border-radius: 16px; padding: 8px 22px 12px; mix-blend-mode: multiply; opacity: 0; }
+  .r4b.go .void { animation: slam .45s 1s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+  @keyframes slam { from { opacity: 0; transform: scale(2.6); } to { opacity: .92; transform: scale(1); } }
+  .r4b.go .no .ck { transform: rotate(-6deg) translateY(10px); }
+  .yes .ck { transform-origin: 50% -140px; }
+  .r4b:not(.go) .yes .ck { opacity: 0; }
+  .r4b.go .yes .ck { animation: dropin 1.5s 1.5s cubic-bezier(.3, 1.3, .5, 1) backwards; }
+  @keyframes dropin { 0% { transform: translateY(-620px) rotate(9deg); } 45% { transform: translateY(0) rotate(-4deg); } 72% { transform: rotate(2.4deg); } 100% { transform: rotate(0); } }
+  .r4b .foot { grid-column: 1 / -1; background: var(--cream); padding: 54px 0 70px; }
+  .r4b .foot .wrap { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 40px; align-items: center; }
+  .r4b .foot h4 { font-size: 24px; letter-spacing: -.03em; margin-bottom: 6px; } .r4b .foot p { font-size: 16px; line-height: 1.45; color: #555; }
+  @media (max-width: 900px) { .r4b .foot .wrap { grid-template-columns: 1fr; gap: 22px; } .r4b .foot .btn { justify-self: start; } }
+  @media (max-width: 760px) { .r4b { grid-template-columns: 1fr; } .hf { padding: 54px 6vw 60px; } .hf .t { margin-bottom: 30px; } .hf .t h2 { font-size: 3.2rem; } .void { font-size: 58px; left: 71%; } }
+  @media (prefers-reduced-motion: reduce) { .r4b .void { opacity: .92; } }
+  .why { background: var(--cream); padding: 90px 0 54px; text-align: center; } .why h2 { font-size: clamp(3.2rem, 8.4vw, 8.4rem); letter-spacing: -.06em; line-height: .88; }
+  @media (max-width: 760px) { .why { padding: 64px 0 40px; } .why h2 { font-size: 15vw; } }
+  .r4b .hf .t h2 { font-size: clamp(2.2rem, 4.2vw, 4.2rem); } .r4b .hf .t small { display: none; }
+  .next { background: var(--cream); padding: 60px 0 80px; text-align: center; } .next p { font-size: 24px; letter-spacing: -.02em; font-weight: 700; margin-bottom: 20px; }
+  .why + .r4b .ck .tt { flex-wrap: nowrap; }
+</style>
+</head>
+<body>
+
+<header class="rv">
+  <div class="wrap">
+    <a href="../concept-a-story/" aria-label="Concept A"><span class="g-logo"></span></a>
+    <span class="ttl">Round 3: new heroes + the checks</span>
+    <nav>
+      <a href="#he5">HE-5</a><a href="#he6">HE-6</a><a href="#he7">HE-7</a><span></span>
+      <a href="#ck1">CK-1</a><a href="#ck2">CK-2</a>
+    </nav>
+    <a class="back" href="../concept-a-options-2/">← Round 2</a>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <h1>Three new heroes.<br>Two checks, rehomed.</h1>
+    <p>Everything here sits still until someone scrolls, hovers or taps.</p>
+  </div>
+</section>
+
+<div class="ib" id="he5"><div class="wrap"><span class="ib-id">HE-5</span><b>Menu for one.</b><span class="what">A pad of paper menus on a clip, one per guest. Scroll, tap or drag to tear one off and the next guest’s menu is underneath. Made to pair with the “Check, please.” ending below.</span></div></div>
+<section class="pinned m1" id="m1"><div class="pin">
+  <div class="navx" data-k="dark"></div>
+  <h1 class="ruled"><span>Menu</span> <span>for one.</span></h1>
+  <p class="side l">Goldi turns the menu you already have into one that’s just right for every guest.</p>
+  <div class="side r"><div class="ctas"><a class="btn dark" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+  <div class="pad" id="pad" aria-live="polite"></div>
+  <svg class="bull" viewBox="0 0 150 74" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a4a"/><stop offset=".22" stop-color="#1c1c1c"/><stop offset=".78" stop-color="#0c0c0c"/><stop offset="1" stop-color="#333"/></linearGradient></defs><path d="M52 34V16a23 14 0 0 1 46 0v18" fill="none" stroke="#c9cccc" stroke-width="7"/><path d="M52 34V16a23 14 0 0 1 46 0v18" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><path d="M14 30h122l12 34a6 6 0 0 1-6 8H8a6 6 0 0 1-6-8z" fill="url(#bg1)"/><path d="M4 62h142" stroke="#5a5a5a" stroke-width="2"/></svg>
+  <button type="button" class="btn light tearme" id="tear">Tear one off</button>
+</div></section>
+
+<div class="ib" id="he6"><div class="wrap"><span class="ib-id">HE-6</span><b>The tablecloth trick</b><span class="what">The headline is printed on a real cloth that ripples under your cursor. Scroll and it’s whisked away to show the table, with each guest’s plate and note.</span></div></div>
+<section class="pinned m2" id="m2"><div class="pin">
+  <div class="under"><img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=2400&q=80&auto=format&fit=crop" alt="A bright brunch table seen from above"><div id="pcs"></div></div>
+  <div class="cloth" id="cloth"><h1>One table.<br>Every kind<br>of eater.</h1></div>
+  <div class="navx" data-k="primary"></div>
+  <div class="barx"><p>Goldi gives every guest a menu that’s just right, and your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</div></section>
+
+<div class="ib" id="he7"><div class="wrap"><span class="ib-id">HE-7</span><b>Hold the eggs. Keep the guest.</b><span class="what">No gadgets: one line restaurants already say all day, one ingredient, one colour. Hover the words or scroll to change what’s being held.</span></div></div>
+<section class="pinned m3" id="m3"><div class="pin" id="pin3">
+  <div id="shots"></div>
+  <div class="navx" data-k="dark"></div>
+  <h1>Hold the<br><span class="w" id="w3"></span><br>Keep the guest.</h1>
+  <div class="low"><div><p>Goldi gives every guest a menu that’s just right, and your server the notes to match.</p><div class="ctas"><a class="btn dark" href="../concept-a-story/#contact">Book a demo</a><a class="btn light" href="../concept-a-story/#try">See it in action</a></div></div><div class="pick" id="pick" role="group" aria-label="Choose an ingredient"></div></div>
+</div></section>
+
+<section class="grp"><div class="wrap"><h2>New homes for the checks</h2></div></section>
+
+<div class="ib" id="ck1"><div class="wrap"><span class="ib-id">CK-1</span><b>Check, please. (was RH-4A)</b><span class="what">The end of the meal is the end of the page. It replaces the yellow closing section, and the demo form is printed right on the check. Fill it in and it tears off, then a thank-you prints. The form isn’t connected to anything.</span></div></div>
+<section class="r4a" id="r4a">
+  <div class="r4a-pin">
+    <h2><span>Check,</span> <span>please.</span></h2>
+    <p class="side l">See Goldi on your own menu, with your own dishes.</p>
+    <div class="ppr-sh"><div class="ppr zig" id="ppr">
+      <span class="g-logo"></span>
+      <div class="c">Works with the menu you already have</div>
+      <hr>
+      <div class="z0">Demo, with your own dishes <b>1</b></div>
+      <div class="z0">Apps to download <b>0</b></div>
+      <div class="z0">Integrations required <b>0</b></div>
+      <div class="z0">Menus to rewrite <b>0</b></div>
+      <hr>
+      <div class="tot"><span>Total</span><b>Just right.</b></div>
+      <hr>
+      <form id="ckf" novalidate>
+        <label>Name <input name="name" autocomplete="name" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Restaurant or hotel <input name="venue" autocomplete="organization" required></label>
+        <button class="btn dark" type="submit">Book a demo</button>
+        <p class="fine">We’ll only use this to set up your demo.</p>
+      </form>
+    </div><div class="thx zig" id="thx" role="status"></div></div>
+    <div class="ptr" aria-hidden="true"></div>
+  </div>
+</section>
+
+<div class="ib" id="ck2"><div class="wrap"><span class="ib-id">CK-2</span><b>Same table. Same night. (was RH-4B)</b><span class="what">Placed right after the hero, as the reason to care. Right now the page explains how Goldi works before it says what goes wrong without it.</span></div></div>
+<section class="why"><div class="wrap"><h2>Same table.<br>Same night.</h2></div></section>
+<section class="r4b" id="r4b">
+  <div class="hf no">
+    <div class="t"><small>Table 12, Friday, 7:42 pm</small><h2>Without Goldi.</h2></div>
+    <div class="ck"><div class="pg">
+      <div class="hd"><span>Table 12</span><span>4 guests</span></div>
+      <ul>
+        <li>1 <span>“Is there dairy in this?”</span></li>
+        <li>1 <span>Trip to ask the kitchen</span><small>And one more to be sure</small></li>
+        <li>1 <span>Burger, sent back</span><small>Guest doesn’t eat beef</small></li>
+        <li>1 <span>Burger, again</span></li>
+        <li>0 <span>Desserts</span><small>Skipped, to be safe</small></li>
+      </ul>
+      <div class="tt"><span>Total</span><b>One long night.</b></div>
+    </div><div class="void" aria-hidden="true">VOID</div></div>
+  </div>
+  <div class="hf yes">
+    <div class="t"><small>Table 12, Friday, 7:42 pm</small><h2>With Goldi.</h2></div>
+    <div class="ck"><div class="pg zig">
+      <div class="hd"><span>Table 12</span><span>4 guests</span></div>
+      <ul>
+        <li>4 <span>Menus, one per guest</span><small>Each showing only what works</small></li>
+        <li>0 <span>Trips to ask the kitchen</span></li>
+        <li>1 <span>Burger, right the first time</span><small><b>Substitute:</b> vegan patty for wagyu beef</small></li>
+        <li>2 <span>Desserts</span><small>Dairy free, straight from the menu</small></li>
+        <li>1 <span>Table that’ll be back</span></li>
+      </ul>
+      <div class="tt"><span>Total</span><b>Just right.</b></div>
+    </div></div>
+  </div>
+</section>
+<section class="next"><div class="wrap"><p>Here’s how one becomes the other.</p><a class="btn dark" href="../concept-a-story/#how">How it works ↓</a></div></section>
+
+<section class="outro">
+  <div class="wrap">
+    <h2>Menu. Order. Check.</h2>
+    <p>HE-5, the Order up tickets and CK-1 are built to work as a set: the page opens with the menu, the order goes to the kitchen, and it ends with the check.</p>
+  </div>
+</section>
+
+<script src="../shared/goldi.js" data-assets="../assets"></script>
+<script src="../shared/paper.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 760px)');
+  const I = (n) => `../assets/brand/icons/${/^(dairy|onion)$/.test(n) ? n + '_slashed.svg' : n + '_filled.png'}`;
+  const $ = (id) => document.getElementById(id), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const prog = (sec) => clamp((76 - sec.getBoundingClientRect().top) / (sec.offsetHeight - sec.querySelector('.pin').offsetHeight));
+  const onScroll = (f) => { let y = scrollY; addEventListener('scroll', () => { const d = scrollY - y; y = scrollY; f(d); }, { passive: true }); };
+  document.querySelectorAll('.navx').forEach((n) => { n.innerHTML = `<div class="wrap"><span class="g-logo"></span><ul><li>How it works</li><li>Try it</li><li>Tell your server</li><li>For restaurants &amp; hotels</li><li>Partners</li></ul><a class="btn small ${n.dataset.k}" href="../concept-a-story/#contact">Book a demo</a></div>`; });
+
+  /* ---------- HE-5: a pad of menus you tear off, one per guest ---------- */
+  (async () => {
+    // sample menu, invented; the same dishes as Sample Bistro elsewhere
+    const M = [
+      ['#FFFDF8', 'vegetarian', 'For the vegetarian.', [['Market Greens', 14], ['Burrata & Tomatoes', 16], ['Mushroom Risotto', 26, 'Substitute', 'vegetable stock for chicken stock'], ['Margherita Pizza', 20], ['Berry Sorbet', 10]]],
+      ['#FFC9DD', 'shellfish', 'For the shellfish allergy.', [['Market Greens', 14], ['Burrata & Tomatoes', 16], ['Grilled Salmon', 32, 'Omit', 'shrimp butter'], ['Steak Frites', 38], ['Berry Sorbet', 10]]],
+      ['#FFFDF8', 'gluten_free', 'For the gluten-free date.', [['Market Greens', 14], ['Burrata & Tomatoes', 16, 'Omit', 'grilled bread'], ['Grilled Salmon', 32], ['Steak Frites', 38, 'Substitute', 'baked potato for fries'], ['Berry Sorbet', 10]]],
+      ['#FFD3BF', 'dairy', 'For the friend off dairy.', [['Market Greens', 14, 'Omit', 'goat cheese'], ['Tuna Crudo', 19], ['Grilled Salmon', 32, 'Omit', 'shrimp butter'], ['Steak Frites', 38], ['Berry Sorbet', 10]]],
+      ['#FFC9DD', 'keto', 'For the keto regular.', [['Market Greens', 14], ['Tuna Crudo', 19], ['Burrata & Tomatoes', 16], ['Grilled Salmon', 32], ['Steak Frites', 38, 'Substitute', 'side salad for fries']]],
+    ];
+    const sec = $('m1'), pin = sec.querySelector('.pin'), pad = $('pad');
+    pad.innerHTML = M.map(([c, ic, t, d], i) => `<article class="menu1${i ? '' : ' on'}" style="--c:${c}"${i ? ' aria-hidden="true"' : ''}><div class="m"><span>Sample Bistro</span><span>Dinner</span></div><h3><span>${t}</span><img src="${I(ic)}" alt=""></h3>${d.map(([n, p, v, w]) => `<div class="it"><div><span>${n}</span><span>${p}</span></div>${v ? `<p><b>${v}:</b> ${w}</p>` : ''}</div>`).join('')}</article>`).join('');
+    const arts = [...pad.children], N = M.length; let n = 0, clicks = 0;
+    const face = () => arts.forEach((a, i) => { const on = i === n % N; a.classList.toggle('on', on); on ? a.removeAttribute('aria-hidden') : a.setAttribute('aria-hidden', 'true'); });
+    const st = await GoldiPaper.stage(pin); let tex = [], top = null, under = null; if (st) st.stacked = true;
+    const at = () => [pad.offsetLeft, pad.offsetTop], opt = (k) => ({ zig: false, seed: k * 1.9 + .6, curl: 34, rest: 26, wall: -14, bend: .03, cross: .3 });
+    const build = () => { [...st.S].forEach(st.remove); tex.forEach(st.drop); st.size(pin.clientWidth, pin.clientHeight); tex = arts.map((a) => st.texture(a, { zig: false })); under = st.add(tex[(n + 1) % N], at, opt(n + 1)); top = st.add(tex[n % N], at, opt(n)); };
+    if (st) { try { build(); st.on(pin); window.pad5 = st; } catch (err) { console.warn('paper:', err.message); } }
+    const live = () => st && pin.classList.contains('live');
+    const tear = (dx = 1) => {
+      n++; face(); if (!live()) return; const s = top; s.grab = null; top = under; under = st.add(tex[(n + 1) % N], at, opt(n + 1), 0); st.settle(200, [under]);
+      // let go of the clip from one corner to the other, then flutter down
+      const C = s.C; let q = 0; s.rip = (dt) => { q += dt; for (let i = 0; i < C; i++) if (q > (dx > 0 ? C - 1 - i : i) * .02) s.fix[i] = 0; if (q > .2 && !s.free) { s.free = true; s.shove(dx * 150, 40, 90); } };
+      s.shove(dx * 260, -60, 240); top.shove(dx * 14, 0, 50); s.t0 = performance.now(); st.wake();
+    };
+    const back = () => { n--; face(); if (!live()) return; st.remove(under); under = top; top = st.add(tex[((n % N) + N) % N], at, opt(n)); st.settle(60, [top]); top.shove(0, 0, 160); st.wake(); };
+    if (st) st.busy = (dt) => { st.S.forEach((s) => { if (s.rip) s.rip(dt); if (s.free) { let hi = 1e9; for (let o = 1; o < s.n * 3; o += 3) hi = Math.min(hi, s.P[o]); if (hi + pad.offsetTop > st.H + 40 || performance.now() - s.t0 > 6000) s.done = true; } }); st.S.filter((s) => s.done).forEach(st.remove); };
+    let step = 0; onScroll((d) => { if (st) st.gust(d, 120, .5); const k = Math.min(3, Math.floor(prog(sec) * 3.999)); while (step < k) { step++; tear(step % 2 ? 1 : -1); } while (step > k) { step--; back(); } });
+    $('tear').addEventListener('click', () => tear(1));
+    // drag a sheet: a good tug tears it, a small one lets it swing back. A plain tap tears too
+    let g = null; pad.addEventListener('pointerdown', (ev) => { if (!live()) return; const r = pad.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top; g = { x, y, m: 0, id: ev.pointerId }; if (ev.pointerType !== 'touch') { pad.setPointerCapture(ev.pointerId); top.grab = { o: top.nearest(x, y), x, y, z: 30 }; st.wake(); ev.preventDefault(); } });
+    pad.addEventListener('pointermove', (ev) => { if (!g) return; const r = pad.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top; g.m = Math.hypot(x - g.x, y - g.y); if (top.grab) { const k = Math.min(1, 130 / (g.m || 1)); top.grab.x = g.x + (x - g.x) * k; top.grab.y = g.y + (y - g.y) * k; top.grab.z = 30 + g.m * .4; st.wake(); } if (g.m > 120) { const d = x > g.x ? 1 : -1; g = null; tear(d); } });
+    const end = () => { if (!g) return; const tap = g.m < 6; g = null; if (top && top.grab) top.grab = null; if (tap) tear(1); }; pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', () => { g = null; if (top) top.grab = null; });
+    let rt = 0; if (st) new ResizeObserver(() => { if (Math.abs(pin.clientWidth - st.W) < 1 && Math.abs(pin.clientHeight - st.H) < 1) return; clearTimeout(rt); rt = setTimeout(() => { build(); st.settle(); st.wake(); }, 160); }).observe(pin);
+  })();
+
+  /* ---------- HE-6: the headline is printed on cloth, scrolling pulls it off the table ---------- */
+  (async () => {
+    // x, y on the photo (%), tilt, icon, who, verb, note
+    $('pcs').innerHTML = [[37, 26, -4, 'vegan', 'Vegan', 'Omit', 'fried egg', 41], [58, 36, 3, 'dairy', 'Dairy free', 'Substitute', 'oat milk for whole milk', 54.5], [43, 61, 3, 'vegetarian', 'Vegetarian', '', 'Good as it is', 43], [69, 74, -3, 'gluten_free', 'Gluten free', 'Substitute', 'gluten-free waffle for wheat waffle', 69, 'wide']]
+      .map(([x, y, r, ic, n, v, w, mx, c], i) => `<div class="pc ${c || ''}" style="--x:${x}%;--mx:${mx}%;--y:${y}%;--r:${r}deg"><img src="${I(ic)}" alt=""><div><b>${n}</b><span>${v ? `<i>${v}:</i> ` : ''}${w}</span></div></div>`).join('');
+    const sec = $('m2'), pin = sec.querySelector('.pin'), cloth = $('cloth'), pcs = [...document.querySelectorAll('.pc')], st = await GoldiPaper.stage(pin); let s = null, t = null, q = 0, want = 0, laid = true, flat = 0, home = null;
+    const cards = () => pcs.forEach((p, i) => p.style.setProperty('--s', q > .56 + i * .08 ? 1 : 0));
+    const weave = (c, w, h) => { const k = small.matches ? 31 : 52; c.fillStyle = 'rgba(255,255,255,.3)'; for (let y = 0; y < h; y += k * 2) c.fillRect(0, y, w, k); for (let x = 0; x < w; x += k * 2) c.fillRect(x, 0, k, h); c.fillStyle = 'rgba(120,70,0,.045)'; for (let y = 0; y < h; y += 4) c.fillRect(0, y, w, 1.6); c.fillStyle = 'rgba(255,255,255,.07)'; for (let x = 0; x < w; x += 4) c.fillRect(x, 0, 1.6, h); };
+    const build = () => {
+      if (s) st.remove(s); if (t) st.drop(t); st.size(pin.clientWidth, pin.clientHeight); t = st.texture(cloth, { zig: false, bg: weave, sharp: 1 }); const w = t.w, h = t.h;
+      s = st.add(t, () => [cloth.offsetLeft, cloth.offsetTop], { nx: small.matches ? 14 : 34, seed: 2.2, g: 900, curl: 0, rest: 16, shear: .35, bend: .004, cross: .008, wall: -10, lift: 1, shadow: true });
+      // the top hem is gathered a little, which is what gives cloth its folds. It rises left side first
+      s.top = (u) => { const k = clamp(q * 1.28 - u * .28), e = k * k * (3 - 2 * k), gather = .985 - .13 * Math.sin(Math.min(1, q * 1.1) * Math.PI); return [w / 2 + (u - .5) * w * gather, -(h + 170) * e, 5 * Math.sin(u * 38)]; };
+    };
+    if (st) { try { build(); st.on(pin); home = Float32Array.from(s.P); window.cloth6 = st; } catch (err) { console.warn('paper:', err.message); } }
+    const live = () => st && pin.classList.contains('live');
+    if (st) st.busy = (dt) => { q += (want - q) * (1 - Math.exp(-dt * 9)); if (Math.abs(want - q) < .0005) q = want; else st.wake(); cards();
+      // back on the table: ease every point to where it lay at the start, so no fold is left behind
+      if (want > .02) { laid = false; flat = 0; } if (laid || q > .3) return;
+      flat += dt; const k = 1 - Math.exp(-dt * (3 + flat * 8)); let off = 0; for (let o = 0; o < home.length; o++) { const d = home[o] - s.P[o]; off = Math.max(off, Math.abs(d)); s.P[o] += d * k; s.O[o] += d * k; }
+      if (off < 3 || flat > 5) laid = true; else st.wake();
+    };
+    onScroll((d) => { want = prog(sec); if (live()) st.gust(d, 60, .35); else { q = want; cloth.style.transform = `translateY(${-108 * q}%)`; cards(); } });
+    let rt = 0; if (st) new ResizeObserver(() => { if (Math.abs(pin.clientWidth - st.W) < 1 && Math.abs(pin.clientHeight - st.H) < 1) return; clearTimeout(rt); rt = setTimeout(() => { const at = q, to = want; q = want = 0; build(); st.settle(); home = Float32Array.from(s.P); q = at; want = to; st.wake(); }, 160); }).observe(pin);
+  })();
+
+  /* ---------- HE-7: hold the ___ ---------- */
+  {
+    const soft = 'linear-gradient(90deg, transparent, #000 34%)', softR = 'linear-gradient(270deg, transparent, #000 30%)'; // softR: for mirrored photos
+    // word, photo, backdrop colour, white text?, css vars
+    const F = [
+      ['eggs', '1593483112335-b341b2e748d5', '#F3C9CF', 0, '--fx:-1;--iw:86%;--op:50% 45%;--mk:' + softR + ';--opm:13% 50%'],
+      ['shellfish', '1538960792157-b2e2b62d1f3c', '#8FB6E0', 0, '--fx:-1;--zo:1.22;--tx:10.5%;--op:50% 40%;--opm:34% 50%'],
+      ['onions', '1585849834908-3481231155e8', '#E9E9EC', 0, '--iw:53%;--mk:' + soft],
+      ['gluten', '1620046732598-b5ff29bc4270', '#CB7F2C', 0, '--iw:52%;--op:50% 62%;--mk:' + soft],
+      ['peanuts', '1596503799872-5c5f052c27b9', '#5CA9BB', 0, '--iw:53%;--mk:' + soft],
+      ['tomatoes', '1588079334114-1c211e85a527', '#CE3B36', 1, '--iw:52%;--op:50% 74%;--mk:' + soft],
+    ];
+    const sec = $('m3'), pin = $('pin3'), shots = $('shots'), pick = $('pick'); let cur = -1, step = 0;
+    shots.innerHTML = F.map(([w, id, b, , v]) => `<div class="shot" style="--b:${b};${v}"><img src="https://images.unsplash.com/photo-${id}?w=2000&q=80&auto=format" alt=""></div>`).join('');
+    pick.innerHTML = F.map(([w], i) => `<button type="button" data-i="${i}">${w[0].toUpperCase() + w.slice(1)}</button>`).join('');
+    const S = [...shots.children], B = [...pick.children];
+    const hold = (i, now) => {
+      if (i === cur) return; S.forEach((s) => s.classList.remove('was', 'set')); if (cur >= 0) { S[cur].classList.remove('on'); S[cur].classList.add('was'); } if (now) S[i].classList.add('set'); void S[i].offsetWidth; S[i].classList.add('on'); cur = i;
+      $('w3').innerHTML = `<span>${F[i][0]}.</span>`; pin.classList.toggle('inv', !!F[i][3]); pin.style.setProperty('--bg', F[i][2]); B.forEach((b, j) => b.setAttribute('aria-pressed', j === i)); const b = B[i]; pick.scrollTo({ left: b.offsetLeft - pick.offsetLeft - (pick.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+    };
+    hold(0, true);
+    B.forEach((b, i) => { b.addEventListener('click', () => hold(i)); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(i); }); });
+    onScroll(() => { const k = Math.min(F.length - 1, Math.floor(prog(sec) * (F.length - .001))); if (k !== step) { step = k; hold(k); } });
+  }
+
+  /* ---------- CK-1: scroll prints the check, the form is on it ---------- */
+  {
+    const sec = $('r4a'), ppr = $('ppr'), sh = ppr.parentElement, form = $('ckf'), thx = $('thx'); let H = 0, S = 0;
+    if (!reduce) {
+      const f = () => { const p = clamp(-sec.getBoundingClientRect().top / (sec.offsetHeight - innerHeight)), feed = Math.min(1, p / .94), y0 = S - Math.min(270, S * .46), y1 = S - H - 4; ppr.style.setProperty('--y', (y0 + (y1 - y0) * feed).toFixed(1) + 'px'); };
+      const m = () => { H = ppr.offsetHeight; S = sh.offsetHeight - document.querySelector('.ptr').offsetHeight + 12; sec.style.setProperty('--travel', Math.round((H - S * .54) * 1.15 + 200) + 'px'); f(); };
+      m(); addEventListener('load', m); addEventListener('resize', m); addEventListener('scroll', f, { passive: true }); document.fonts.ready.then(m);
+    }
+    form.addEventListener('submit', (e) => { // nothing is sent anywhere
+      e.preventDefault(); if (!form.checkValidity()) { form.reportValidity(); return; }
+      const who = form.elements.name.value.trim().split(/\s+/)[0]; thx.innerHTML = '<span class="g-logo"></span><b></b><p>We’ll be in touch soon to set up your demo.</p><div class="bar" aria-hidden="true"></div>'; thx.querySelector('b').textContent = `Thank you, ${who}.`;
+      ppr.classList.add('gone'); sec.classList.add('sent'); form.reset(); document.activeElement.blur();
+    });
+  }
+
+  /* ---------- CK-2: void, then the good one swings in ---------- */
+  {
+    const sec = $('r4b');
+    if (reduce) sec.classList.add('go');
+    else new IntersectionObserver(([e]) => { if (e.intersectionRatio > .4 || e.intersectionRect.height > innerHeight * .55) sec.classList.add('go'); }, { threshold: [0, .1, .2, .3, .4, .5, .6] }).observe(sec);
+  }
+})();
+</script>
+</body>
+</html>

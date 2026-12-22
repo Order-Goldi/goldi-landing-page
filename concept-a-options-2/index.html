@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldi · Concept A · One table and The check, round 2</title>
+<link rel="icon" href="../assets/brand/goldi-logo.svg">
+<link rel="stylesheet" href="../shared/goldi.css">
+<style>
+  /* Review page, round 2: three versions of HE-3 (One table) and three of RH-4 (The check).
+     Same tokens, type and assets as concept A. Local only. */
+  body { background: var(--cream); color: var(--black); overflow-x: clip; }
+  .wrap { width: min(1240px, 92vw); margin: 0 auto; }
+  h1, h2, h3, h4, p { margin: 0; }
+  .label { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a857a; }
+  [id] { scroll-margin-top: 76px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; cursor: pointer; text-decoration: none; font: 700 16px/1 'Visuelt Pro', sans-serif; padding: 17px 26px; border-radius: 999px; white-space: nowrap; transition: transform .25s var(--ease-spring), box-shadow .25s; }
+  .btn:hover { transform: translateY(-2px) scale(1.03); }
+  .btn.primary { background: var(--orange); color: #fff; box-shadow: 0 10px 24px -10px rgba(254,129,84,.9); }
+  .btn.dark { background: var(--black); color: #fff; }
+  .btn.light { background: var(--cream); color: var(--black); }
+  .btn.ghost { box-shadow: inset 0 0 0 2px currentColor; }
+  .btn.small { padding: 12px 20px; font-size: 14px; }
+  .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+  /* ---------- review chrome ---------- */
+  .rv { position: sticky; top: 0; z-index: 90; background: rgba(248,245,235,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(19,19,19,.08); }
+  .rv .wrap { height: 76px; display: flex; align-items: center; gap: 22px; }
+  .rv .g-logo { font-size: 28px; }
+  .rv .ttl { font-weight: 700; font-size: 14px; background: var(--black); color: var(--yellow); padding: 7px 12px; border-radius: 9px; white-space: nowrap; }
+  .rv nav { display: flex; gap: 4px; margin-left: auto; }
+  .rv nav a { text-decoration: none; font-weight: 700; font-size: 14px; padding: 9px 11px; border-radius: 999px; white-space: nowrap; }
+  .rv nav a:hover { background: rgba(19,19,19,.07); }
+  .rv nav span { width: 1px; background: rgba(19,19,19,.16); margin: 4px 8px; }
+  .rv .back { font-size: 14px; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--black); white-space: nowrap; }
+  .intro { padding: 70px 0 60px; }
+  .intro h1 { font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: .95; letter-spacing: -.045em; margin: 0 0 18px; }
+  .intro p { font-size: 19px; line-height: 1.5; color: #555; max-width: 40em; }
+  .grp { padding: 100px 0 40px; }
+  .grp h2 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -.04em; }
+  .ib { background: var(--black); color: #fff; position: relative; z-index: 5; }
+  .ib .wrap { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 12px 0; flex-wrap: wrap; }
+  .ib-id { font-weight: 700; font-size: 14px; color: var(--black); background: var(--yellow); padding: 6px 11px; border-radius: 8px; }
+  .ib b { font-size: 17px; }
+  .ib .what { color: #c9c4b6; font-size: 15px; line-height: 1.4; flex: 1 1 380px; }
+  .outro { padding: 110px 0 140px; text-align: center; }
+  .outro h2 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); letter-spacing: -.04em; line-height: 1; margin: 0 0 16px; }
+  .outro p { font-size: 19px; color: #555; max-width: 36em; margin: 0 auto; line-height: 1.5; }
+  @media (max-width: 1000px) { .rv .ttl { display: none; } }
+  @media (max-width: 760px) { .rv nav { overflow-x: auto; margin-left: 0; scrollbar-width: none; } .rv .back { display: none; } .rv .wrap { gap: 12px; } .intro { padding: 44px 0 40px; } .grp { padding: 70px 0 30px; } }
+
+  .navx { position: relative; z-index: 20; width: 100%; }
+  .navx .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .navx .g-logo { font-size: 30px; }
+  .navx ul { display: flex; gap: 34px; list-style: none; margin: 0; padding: 0; font-weight: 500; font-size: 15px; }
+  @media (max-width: 900px) { .navx ul { display: none; } }
+  .hx { position: relative; overflow: hidden; height: max(640px, calc(100vh - 76px)); display: flex; flex-direction: column; isolation: isolate; container-type: size; }
+  .hx h1 { font-weight: 700; letter-spacing: -.045em; line-height: .95; }
+  .dock { width: max-content; position: absolute; z-index: 12; display: flex; align-items: center; gap: 6px; padding: 7px; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--black); box-shadow: 0 20px 44px -18px rgba(0,0,0,.6); max-width: calc(100vw - 24px); overflow-x: auto; scrollbar-width: none; }
+  .dock button { all: unset; flex: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; padding: 8px 16px 8px 10px; min-height: 28px; border-radius: 999px; white-space: nowrap; transition: background .25s, color .25s; }
+  .dock button img { width: 26px; height: 26px; object-fit: contain; }
+  .dock button:hover { background: var(--cream-2); }
+  .dock button[aria-pressed="true"] { background: var(--black); color: #fff; }
+
+  /* ====================================================================
+     HE-3A · A menu for every seat
+     ==================================================================== */
+  .h3a { color: var(--cream); background: #1d120b; text-align: center; }
+  .h3a .tbl { position: absolute; z-index: -2; left: 50%; top: -2cqh; width: max(103cqw, 160cqh); aspect-ratio: 3 / 2; transform: translateX(-50%); }
+  .h3a .tbl > img { width: 100%; height: 100%; object-fit: cover; filter: brightness(1.14) saturate(1.12); }
+  .h3a::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(rgba(20,10,4,.93) 0%, rgba(20,10,4,.82) 26%, rgba(20,10,4,.1) 52%, transparent 65%); }
+  .h3a h1 { font-size: min(5.7vw, 11cqh); margin-top: 1cqh; }
+  .h3a h1 span { color: var(--yellow); }
+  .h3a .lede { font-size: 18px; line-height: 1.45; color: #e4dccd; margin: 1.8cqh auto 2.2cqh; max-width: 42em; }
+  .h3a .ctas { justify-content: center; }
+  .h3a .ctas .btn { padding: 15px 24px; }
+  .h3a .phone { --pw: min(292px, 37cqh); position: absolute; z-index: 5; left: 50%; top: max(36.5cqh, 266px); margin-left: calc(var(--pw) / -2); transform: rotate(-2deg); }
+  .seat { all: unset; cursor: pointer; position: absolute; z-index: 6; left: var(--x); top: var(--y); translate: -50% -50%; display: inline-flex; align-items: center; gap: 9px; background: #fff; color: var(--black); border-radius: 999px; padding: 8px 18px 8px 9px; font-weight: 700; font-size: 16px; white-space: nowrap; box-shadow: 0 16px 30px -12px rgba(0,0,0,.8); transition: background .3s, scale .4s var(--ease-spring); }
+  .seat img { width: 32px; height: 32px; object-fit: contain; }
+  .seat:hover { scale: 1.05; }
+  .seat[aria-pressed="true"] { background: var(--yellow); scale: 1.12; }
+  .h3a .links { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; overflow: visible; }
+  .h3a .links path { fill: none; stroke: var(--yellow); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 3px 5px rgba(0,0,0,.6)); }
+  .h3a .links path.go { animation: drawl .6s var(--ease-out) forwards; }
+  @keyframes drawl { to { stroke-dashoffset: 0; } }
+  .h3a .dock { display: none; }
+  /* in-phone app, same look as the real guest menu */
+  .app { position: absolute; left: 0; right: 0; top: 4.87%; bottom: 1.77%; display: flex; flex-direction: column; text-align: left; color: #131313; background: var(--app-cream); font-size: calc(var(--pw) * .044); }
+  .app header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 3% 5%; border-bottom: 2px solid #F0C56A; }
+  .app header .g-logo { font-size: 1.2em; }
+  .app header b { font-weight: 500; font-size: .95em; }
+  .app .mine { text-align: center; padding: 3.6% 5% 3%; }
+  .app .mine b { display: block; font-size: 1.05em; }
+  .app .mine span { display: inline-block; font-weight: 700; background: var(--yellow); border-radius: 99px; padding: .3em .9em; margin-top: .4em; }
+  .app .list { padding: 0 5%; }
+  .app .ds { padding: .8em 0 .75em; border-top: 1px solid #E6E0CF; animation: dsin .5s var(--ease-out) backwards; animation-delay: calc(var(--n) * 55ms); }
+  @keyframes dsin { from { opacity: 0; transform: translateY(14px); } }
+  .app .ds .r { display: flex; justify-content: space-between; gap: 10px; }
+  .app .ds .g { font-size: .86em; color: #555; margin-top: .15em; }
+  .app .tell { border: 1.5px solid #CFC9B8; border-radius: 12px; padding: .5em .8em .55em; margin-top: .75em; font-size: .9em; background: #fff; line-height: 1.35; }
+  .app .tell b { color: #C9501F; }
+  @media (max-width: 760px) {
+    .h3a { height: max(720px, calc(100svh - 76px)); }
+    .h3a .tbl { left: 0; transform: translateX(-46%); }
+    .h3a h1 { font-size: 2.9rem; }
+    .h3a h1 span { display: block; }
+    .h3a .lede { font-size: 16px; padding: 0 6vw; }
+    .h3a .ctas .btn { padding: 14px 18px; font-size: 15px; }
+    .h3a .phone { --pw: 214px; top: 358px; }
+    .h3a .seat, .h3a .links { display: none; }
+    .h3a .dock { display: flex; left: 12px; bottom: 16px; }
+  }
+
+  /* ====================================================================
+     HE-3B · Seat by seat
+     ==================================================================== */
+  .h3b { background: #e9e4d8; }
+  .cam { position: absolute; z-index: -1; left: 0; top: 0; width: max(101cqw, 152cqh); aspect-ratio: 3 / 2; transform-origin: 0 0; transition: transform 1.5s cubic-bezier(.65, 0, .2, 1); will-change: transform; }
+  .cam img { width: 100%; height: 100%; object-fit: cover; }
+  .h3b .navx .wrap { position: relative; }
+  .h3b .navx { background: rgba(248,245,235,.94); }
+  .card3 { position: absolute; z-index: 6; left: max(4vw, calc(50vw - 620px)); top: calc(50% + 38px); translate: 0 -50%; width: min(560px, 42vw); background: var(--cream); border-radius: 14px; padding: 44px 44px 42px; rotate: -1.4deg; box-shadow: 0 2px 0 #fff inset, 0 50px 80px -30px rgba(50,30,0,.6), 0 8px 20px -8px rgba(50,30,0,.35); }
+  .card3::before { content: ''; position: absolute; inset: 14px; border: 2px solid var(--black); border-radius: 6px; pointer-events: none; opacity: .9; }
+  .card3 h1 { font-size: min(5.1vw, 10.8cqh, 78px); }
+  .card3 h1 .sw { display: grid; color: var(--orange); height: 1.9em; align-content: start; }
+  .card3 h1 .sw > span { grid-area: 1 / 1; animation: swin .6s .35s var(--ease-out) backwards; }
+  @keyframes swin { from { opacity: 0; transform: translateY(.45em); } }
+  .card3 p { font-size: 18px; line-height: 1.45; color: #4a4a4a; margin: 2cqh 0 2.6cqh; }
+  .halo { position: absolute; z-index: 3; left: var(--hx); top: var(--hy); width: calc(var(--hr) * 2); height: calc(var(--hr) * 2); translate: -50% -50%; pointer-events: none; overflow: visible; opacity: 0; }
+  .halo circle { fill: none; stroke: var(--yellow); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .h3b.near .halo { opacity: 1; }
+  .h3b.near .halo.go circle { animation: drawl .8s 1.15s var(--ease-out) forwards; }
+  .say3 { position: absolute; z-index: 7; left: var(--hx); top: min(calc(var(--hy) + var(--hr) - 40px), calc(100% - 190px)); translate: -50% 0; width: max-content; max-width: 540px; background: #fff; border-radius: 22px; padding: 14px 22px 15px 16px; display: flex; gap: 14px; align-items: center; box-shadow: 0 26px 44px -18px rgba(50,30,0,.65); opacity: 0; pointer-events: none; }
+  .h3b.near .say3.go { animation: sayin .55s 1.45s var(--ease-spring) forwards; }
+  @keyframes sayin { from { opacity: 0; transform: translateY(22px) scale(.9); } to { opacity: 1; transform: none; } }
+  .say3 img { width: 46px; height: 46px; object-fit: contain; flex: none; }
+  .say3 small { display: block; font-size: 14px; color: #77715f; }
+  .say3 b { font-size: 19px; line-height: 1.25; letter-spacing: -.01em; }
+  .say3 b i { font-style: normal; color: #C9501F; }
+  .h3b .dock { right: max(4vw, calc(50vw - 620px)); bottom: 24px; }
+  .h3b .dock button:first-child { padding-left: 16px; }
+  @media (max-width: 1100px) and (min-width: 761px) { .h3b .dock { left: auto; right: 3vw; } .h3b .dock button { padding: 8px 12px 8px 8px; font-size: 14px; } .card3 { padding: 36px 34px; } }
+  @media (max-width: 760px) {
+    .h3b { height: max(740px, calc(100svh - 76px)); }
+    .h3b { background: var(--cream); }
+    .card3 { left: 0; right: 0; width: auto; top: auto; bottom: 0; translate: none; padding: 32px 26px 32px; rotate: none; border-radius: 26px 26px 0 0; box-shadow: 0 -18px 34px -16px rgba(50,30,0,.4); }
+    .card3::before { display: none; }
+    .card3 h1 { font-size: 2.65rem; }
+    .card3 h1 .sw { height: 1.9em; }
+    .card3 p { font-size: 16px; margin: 8px 0 16px; }
+    .card3 .btn { padding: 14px 16px; font-size: 15px; } .card3 .ctas { gap: 10px; flex-wrap: nowrap; }
+    .say3 { top: calc(var(--hy) + var(--hr) - 34px); padding: 9px 16px 10px 10px; gap: 10px; max-width: 88vw; } .say3 img { width: 34px; height: 34px; } .say3 b { font-size: 16px; } .say3 small { font-size: 12px; }
+    .h3b .dock { display: none; }
+  }
+
+  /* ====================================================================
+     HE-3C · Set the table
+     ==================================================================== */
+  .h3c { text-align: center; background-color: var(--yellow); background-image: linear-gradient(rgba(255,255,255,.3) 50%, transparent 50%), linear-gradient(90deg, rgba(255,255,255,.3) 50%, transparent 50%); background-size: 92px 92px; background-position: 50% 0; }
+  .h3c .navx { background: var(--cream); }
+  .h3c .mid { position: relative; z-index: 5; margin: 3.4cqh auto 0; }
+  .h3c h1 { font-size: min(6.3vw, 12.4cqh); }
+  .h3c .lede { font-size: 19px; line-height: 1.45; max-width: 25em; margin: 2.4cqh auto 2.6cqh; font-weight: 500; }
+  .h3c .ctas { justify-content: center; }
+  .h3c .phone { --pw: min(250px, 31cqh); position: absolute; z-index: 4; left: 50%; top: max(calc(100% - 37cqh), 474px); margin-left: calc(var(--pw) / -2); transform: rotate(-4deg); }
+  .set { all: unset; cursor: pointer; position: absolute; z-index: 3; left: var(--x); top: var(--y); width: var(--s, min(19.5vw, 36cqh)); aspect-ratio: 1; translate: -50% -50%; perspective: 1100px; transform: translate(var(--px, 0px), var(--py, 0px)); transition: transform .5s ease-out; }
+  .set .pl { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.5, 0, .2, 1); animation: setin .9s var(--ease-spring) backwards; animation-delay: var(--dl); }
+  @keyframes setin { from { transform: translateY(50vh) rotate(60deg) scale(.6); } }
+  .set.flip .pl { transform: rotateY(180deg); }
+  .set .pl > span { position: absolute; inset: 0; border-radius: 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .set .f { background: radial-gradient(circle, #fff 0 60%, #ece7da 61%, #fff 64%, #f7f4ea 97%, #ddd6c3 100%); box-shadow: 0 30px 40px -18px rgba(110,65,0,.6), 0 6px 12px rgba(110,65,0,.25); }
+  .set .f img { position: absolute; inset: 11%; width: 78%; height: 78%; border-radius: 50%; object-fit: cover; }
+  .set .b { transform: rotateY(180deg); background: var(--green); color: var(--cream); box-shadow: 0 30px 40px -18px rgba(20,50,40,.7), inset 0 0 0 10px #2d5a50; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 14%; }
+  .set .b small { font-size: clamp(11px, .95vw, 14px); letter-spacing: .06em; opacity: .75; margin-bottom: 8px; }
+  .set .b b { font-size: clamp(15px, 1.65vw, 24px); line-height: 1.12; letter-spacing: -.02em; }
+  .set .b b i { font-style: normal; color: var(--yellow); display: block; }
+  .tent { width: max-content; position: absolute; z-index: 4; left: 50%; bottom: -4%; translate: -50% 0; rotate: var(--r, -4deg); display: inline-flex; align-items: center; gap: 8px; background: #fff; border-radius: 8px; padding: 8px 15px 8px 9px; font-weight: 700; font-size: clamp(14px, 1.2vw, 17px); white-space: nowrap; box-shadow: 0 10px 16px -8px rgba(110,65,0,.7), 0 -1px 0 #e8e1cd inset; }
+  .tent img { width: 28px; height: 28px; object-fit: contain; }
+  .set:hover .tent { background: var(--black); color: #fff; }
+  @media (max-width: 760px) {
+    .h3c { height: 940px; background-size: 60px 60px; }
+    .h3c .mid { margin-top: 26px; }
+    .h3c h1 { font-size: 3.1rem; }
+    .h3c .lede { font-size: 17px; padding: 0 7vw; }
+    .h3c .ctas .btn { padding: 15px 18px; font-size: 15px; }
+    .h3c .phone { display: none; }
+    .set { --s: 47vw; left: var(--mx); top: var(--my); }
+    .set.wide { display: none; }
+    .set .b b { font-size: 17px; }
+  }
+
+  /* ====================================================================
+     RH-4A · Check, please
+     ==================================================================== */
+  .thermal { filter: grayscale(1) contrast(1.45) brightness(1.12); mix-blend-mode: multiply; }
+  .zig { --z: 18px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / var(--z) 51% repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--z) / 2) no-repeat; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / var(--z) 51% repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--z) / 2) no-repeat; }
+  .r4a { position: relative; background: var(--orange); height: calc(100vh + var(--travel, 1100px)); }
+  .r4a-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; box-sizing: border-box; padding-top: 76px; }
+  .r4a h2 { position: absolute; left: 3vw; right: 3vw; top: calc(38px + 44vh); translate: 0 -50%; display: flex; justify-content: space-between; font-size: 9.5vw; letter-spacing: -.065em; line-height: .8; }
+  .r4a .side { position: absolute; z-index: 1; bottom: 6vh; width: min(300px, 24vw); font-size: 19px; line-height: 1.42; }
+  .r4a .side.l { left: 3.6vw; } .r4a .side.r { right: 3.6vw; text-align: right; }
+  .ppr { position: absolute; z-index: 2; left: 50%; top: 0; width: min(500px, 39vw); translate: -50% 0; transform: translateY(var(--y, 0px)) rotate(var(--rot, 0deg)); transform-origin: 50% 100%; will-change: transform; background: #FFFDF8; padding: 44px 38px 54px; filter: none; }
+  .ppr-sh { filter: drop-shadow(0 26px 26px rgba(110,30,0,.35)); position: absolute; inset: 0; z-index: 2; }
+  .ppr .g-logo { font-size: 52px; display: block; margin: 0 auto 12px; }
+  .ppr .c { text-align: center; font-size: 17px; color: #66604f; line-height: 1.4; }
+  .ppr hr { border: 0; border-top: 3px dashed #cfc8b6; margin: 26px 0; }
+  .ppr .li + .li { margin-top: 30px; }
+  .ppr .li b { display: flex; gap: 12px; font-size: clamp(26px, 2.55vw, 36px); letter-spacing: -.04em; line-height: 1; }
+  .ppr .li p { font-size: 17px; line-height: 1.42; color: #4b4639; margin: 9px 0 0; }
+  .ppr .li img.thermal { width: 100%; height: 150px; object-fit: cover; margin-top: 14px; }
+  .ppr .z0 { display: flex; align-items: baseline; gap: 8px; font-size: 20px; }
+  .ppr .z0 + .z0 { margin-top: 10px; }
+  .ppr .z0::after { content: ''; order: 1; flex: 1; border-bottom: 3px dotted #cfc8b6; }
+  .ppr .z0 b { order: 2; }
+  .ppr .tot { text-align: center; font-weight: 700; }
+  .ppr .tot span { font-size: 18px; } .ppr .tot b { display: block; font-size: clamp(56px, 6.4vw, 92px); letter-spacing: -.065em; line-height: .92; }
+  .bar { height: 58px; margin-top: 26px; background: repeating-linear-gradient(90deg, #131313 0 3px, transparent 3px 5px, #131313 5px 6px, transparent 6px 10px, #131313 10px 14px, transparent 14px 16px, #131313 16px 18px, transparent 18px 23px); }
+  .ptr { position: absolute; z-index: 5; left: 50%; bottom: 0; translate: -50% 0; width: min(600px, 47vw); height: 74px; background: linear-gradient(#2c2c2c, #131313 40%); border-radius: 26px 26px 0 0; box-shadow: 0 -10px 30px -10px rgba(90,20,0,.55); }
+  .ptr::before { content: ''; position: absolute; left: 26px; right: 26px; top: 12px; height: 9px; border-radius: 9px; background: #000; box-shadow: 0 1px 0 #444; }
+  .ptr::after { content: ''; position: absolute; right: 36px; bottom: 20px; width: 10px; height: 10px; border-radius: 50%; background: #7CE08A; box-shadow: 0 0 12px #7CE08A; animation: led 1.1s steps(2) infinite; }
+  @keyframes led { 50% { opacity: .35; } }
+  @media (max-width: 900px) {
+    .r4a h2 { left: 5vw; right: 5vw; top: 104px; translate: none; justify-content: center; gap: .22em; font-size: 13.4vw; line-height: 1; }
+    .r4a .side { display: none; }
+    .ppr { width: 82vw; max-width: 420px; padding: 34px 26px 46px; }
+    .ppr-sh { top: 176px; overflow: hidden; }
+    .ptr { width: 94vw; max-width: 480px; height: 58px; }
+    .ppr .li img.thermal { height: 120px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .r4a { height: auto; } .r4a-pin { position: relative; height: auto; } .ppr-sh { position: relative; inset: auto; } .ppr { position: relative; } .ptr { display: none; } }
+
+  /* ====================================================================
+     RH-4B · Two checks
+     ==================================================================== */
+  .r4b { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+  .hf { position: relative; padding: 76px 4vw 90px; display: grid; justify-items: center; align-content: start; }
+  .hf.no { background: #191614; color: var(--cream); } .hf.yes { background: var(--pink); }
+  .hf .t { justify-self: stretch; text-align: center; margin-bottom: 44px; }
+  .hf .t small { display: block; font-size: 16px; opacity: .7; margin-bottom: 10px; }
+  .hf .t h2 { font-size: clamp(2.8rem, 6.3vw, 6.2rem); letter-spacing: -.055em; line-height: .92; }
+  .ck { position: relative; width: min(400px, 100%); }
+  .ck .pg { background: #FFFDF8; color: var(--black); padding: 30px 28px 44px; }
+  .ck .hd { display: flex; justify-content: space-between; font-size: 15px; color: #77715f; border-bottom: 2px dashed #cfc8b6; padding-bottom: 14px; margin-bottom: 18px; }
+  .ck li { display: grid; grid-template-columns: 22px 1fr; gap: 4px; font-size: 20px; font-weight: 700; letter-spacing: -.02em; line-height: 1.22; }
+  .ck ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 15px; }
+  .ck li small { grid-column: 2; font-weight: 400; font-size: 15px; letter-spacing: 0; color: #66604f; line-height: 1.35; }
+  .ck li small b { color: #2f6b5c; }
+  .ck .tt { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 2px dashed #cfc8b6; margin-top: 20px; padding-top: 18px; font-weight: 700; }
+  .ck .tt b { font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
+  .no .ck { transform: rotate(-3.5deg); transition: transform .9s .9s var(--ease-out), filter .9s .9s; }
+  .no .pg { background: linear-gradient(112deg, transparent 38%, rgba(0,0,0,.13) 38.6%, transparent 47%), linear-gradient(64deg, transparent 55%, rgba(255,255,255,.75) 55.5%, transparent 63%), linear-gradient(158deg, transparent 22%, rgba(0,0,0,.1) 22.5%, transparent 33%), linear-gradient(20deg, transparent 70%, rgba(0,0,0,.12) 70.6%, transparent 80%), linear-gradient(95deg, transparent 72%, rgba(255,255,255,.6) 72.4%, transparent 79%), #DDD7C8; clip-path: polygon(1% 1%, 24% 0, 50% 1.2%, 78% 0, 99% 1.4%, 100% 24%, 98.6% 50%, 100% 77%, 98.8% 99%, 70% 100%, 44% 98.7%, 18% 100%, .6% 98.6%, 1.6% 70%, 0 42%); }
+  .no .pg .hd, .no .pg .tt { border-color: #a79f8c; } .no .ck li small { color: #575140; }
+  .void { position: absolute; left: 76%; top: 66%; translate: -50% -50%; rotate: -14deg; font-weight: 700; font-size: 66px; letter-spacing: -.02em; line-height: 1; color: #E0452B; border: 7px solid #E0452B; border-radius: 16px; padding: 8px 22px 12px; mix-blend-mode: multiply; opacity: 0; }
+  .r4b.go .void { animation: slam .45s 1s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+  @keyframes slam { from { opacity: 0; transform: scale(2.6); } to { opacity: .92; transform: scale(1); } }
+  .r4b.go .no .ck { transform: rotate(-6deg) translateY(10px); }
+  .yes .ck { transform-origin: 50% -140px; }
+  .r4b:not(.go) .yes .ck { opacity: 0; }
+  .r4b.go .yes .ck { animation: dropin 1.5s 1.5s cubic-bezier(.3, 1.3, .5, 1) backwards; }
+  @keyframes dropin { 0% { transform: translateY(-620px) rotate(9deg); } 45% { transform: translateY(0) rotate(-4deg); } 72% { transform: rotate(2.4deg); } 100% { transform: rotate(0); } }
+  .r4b .foot { grid-column: 1 / -1; background: var(--cream); padding: 54px 0 70px; }
+  .r4b .foot .wrap { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 40px; align-items: center; }
+  .r4b .foot h4 { font-size: 24px; letter-spacing: -.03em; margin-bottom: 6px; } .r4b .foot p { font-size: 16px; line-height: 1.45; color: #555; }
+  @media (max-width: 900px) { .r4b .foot .wrap { grid-template-columns: 1fr; gap: 22px; } .r4b .foot .btn { justify-self: start; } }
+  @media (max-width: 760px) { .r4b { grid-template-columns: 1fr; } .hf { padding: 54px 6vw 60px; } .hf .t { margin-bottom: 30px; } .hf .t h2 { font-size: 3.2rem; } .void { font-size: 58px; left: 71%; } }
+  @media (prefers-reduced-motion: reduce) { .r4b .void { opacity: .92; } }
+
+  /* ====================================================================
+     RH-4C · Order up
+     ==================================================================== */
+  .r4c { background: var(--green); color: var(--cream); padding: 80px 0 90px; overflow: hidden; }
+  .r4c .hd4 { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; margin-bottom: 46px; }
+  .r4c h2 { font-size: clamp(4rem, 12vw, 11.6rem); letter-spacing: -.065em; line-height: .82; }
+  .r4c .hd4 p { font-size: 20px; line-height: 1.42; max-width: 19em; margin-bottom: 20px; color: #dfe6e1; }
+  .rail4 { position: relative; }
+  .rail4::before { content: ''; position: absolute; z-index: 4; left: -10px; right: -10px; top: 0; height: 30px; background: linear-gradient(#fdfdfd, #b9bdbd 22%, #eef0f0 38%, #8c9292 72%, #5f6666); box-shadow: 0 14px 18px -8px rgba(0,0,0,.55); }
+  .tix { display: flex; justify-content: center; align-items: flex-start; gap: clamp(8px, 1vw, 16px); padding: 12px 1.6vw 60px; }
+  .tx { flex: 1 1 0; min-width: 0; max-width: 258px; filter: drop-shadow(0 22px 18px rgba(0,0,0,.35)); font-variant-ligatures: none; }
+  .paper-cv { position: absolute; z-index: 2; left: 0; top: 0; pointer-events: none; } /* shared/paper.js draws the moving tickets here */
+  .rail4.live .tx { filter: none; } .rail4.live .tx > div { opacity: 0; }
+  .tx > div { background: var(--c, #FFFDF8); color: var(--black); padding: 40px 20px 40px; }
+  .tx .m { display: flex; justify-content: space-between; font-size: 13px; opacity: .62; border-bottom: 2px dashed rgba(19,19,19,.3); padding-bottom: 10px; margin-bottom: 14px; }
+  .tx h3 { font-size: clamp(25px, 2.1vw, 31px); letter-spacing: -.045em; line-height: .96; margin-bottom: 11px; }
+  .tx p { font-size: 16px; line-height: 1.4; }
+  .tx img.thermal { width: 100%; object-fit: cover; margin-top: 16px; }
+  .tx .md { margin-top: 16px; padding-top: 12px; border-top: 2px dashed rgba(19,19,19,.3); font-size: 16px; line-height: 1.35; display: grid; gap: 8px; }
+  .tx .md b { display: block; }
+  .tx .ic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; } .tx .ic img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+  .tx svg.qr { width: 100%; margin-top: 16px; display: block; }
+  @media (max-width: 1180px) { .tix { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x proximity; padding: 12px 4vw 60px; scrollbar-width: none; } .tx { flex: 0 0 236px; scroll-snap-align: center; } }
+  @media (min-width: 761px) and (max-height: 800px) { .r4c { padding-top: 48px; } .r4c h2 { font-size: 9.6vw; } .r4c .hd4 { margin-bottom: 34px; } .hf { padding-top: 48px; } .hf .t { margin-bottom: 32px; } .hf .t h2 { font-size: 5.4vw; } }
+  @media (max-width: 760px) { .r4c { padding: 56px 0 50px; } .r4c .hd4 { grid-template-columns: 1fr; gap: 22px; margin-bottom: 34px; } .r4c h2 { font-size: 23vw; } .r4c .hd4 p { font-size: 18px; } }
+</style>
+</head>
+<body>
+
+<header class="rv">
+  <div class="wrap">
+    <a href="../concept-a-story/" aria-label="Concept A"><span class="g-logo"></span></a>
+    <span class="ttl">Round 2: One table + The check</span>
+    <nav>
+      <a href="#he3a">HE-3A</a><a href="#he3b">HE-3B</a><a href="#he3c">HE-3C</a><span></span>
+      <a href="#rh4a">RH-4A</a><a href="#rh4b">RH-4B</a><a href="#rh4c">RH-4C</a>
+    </nav>
+    <a class="back" href="../concept-a-options/">← Round 1</a>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <h1>One table, three ways.<br>One check, three ways.</h1>
+    <p>New versions of the two you liked: <a href="../concept-a-options/#he3">HE-3</a> and <a href="../concept-a-options/#rh4">RH-4</a>. All full size and working.</p>
+  </div>
+</section>
+
+<!-- ===================================================================== ONE TABLE ===================================================================== -->
+
+<div class="ib" id="he3a"><div class="wrap"><span class="ib-id">HE-3A</span><b>A menu for every seat</b><span class="what">Closest to the original, with Goldi now on the table. Tap a guest and the phone shows the menu that person would see.</span></div></div>
+<section class="hx h3a" id="h3a">
+  <div class="tbl" id="tbl3a"><img src="https://images.unsplash.com/photo-1547573854-74d2a71d0826?w=2400&q=80&auto=format&fit=crop" alt="Friends sharing a table full of plates, seen from above"></div>
+  <div class="navx"></div>
+  <h1>One table. <span>Every kind of eater.</span></h1>
+  <p class="lede">Same menu, same kitchen. Each guest sees the version that’s just right for them.</p>
+  <div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div>
+  <svg class="links" aria-hidden="true"><path id="link3a" pathLength="1"/></svg>
+  <div class="phone" id="phone3a" data-built="1" aria-live="polite">
+    <div class="screen">
+      <div class="app"><header><span class="g-logo"></span><b>Sample Bistro</b><i></i></header><div class="mine"><b>My Menu</b><span id="prof3a"></span></div><div class="list" id="list3a"></div></div>
+      <div class="status"><span>9:41</span><span class="icons"><i class="sig"></i><i class="bat"></i></span></div>
+      <div class="island"></div><div class="home-bar"></div><div class="glare"></div>
+    </div>
+  </div>
+  <div class="dock" id="dock3a" role="group" aria-label="Choose a guest"></div>
+</section>
+
+<div class="ib" id="he3b"><div class="wrap"><span class="ib-id">HE-3B</span><b>Seat by seat</b><span class="what">Daylight instead of dark, and it moves like a film: the camera glides to each plate, circles it, and shows the note for the server. The headline sits on a menu card on the table.</span></div></div>
+<section class="hx h3b" id="h3b">
+  <div class="cam" id="cam"><img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=3600&q=80&auto=format&fit=crop" alt="A bright brunch table seen from above: waffles, pancakes, avocado toast, strawberries and coffee"></div>
+  <div class="navx"></div>
+  <svg class="halo" id="halo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1" transform="rotate(-100 50 50)"/></svg>
+  <div class="say3" id="say3"><img src="../assets/brand/icons/vegan_filled.png" alt=""><div><small>Tell your server</small><b></b></div></div>
+  <div class="card3">
+    <h1>One table.<span class="sw" id="sw3"></span></h1>
+    <p>Goldi gives every guest a menu that’s just right, and your server the notes to match.</p>
+    <div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div>
+  </div>
+  <div class="dock" id="dock3b" role="group" aria-label="Go to a plate"></div>
+</section>
+
+<div class="ib" id="he3c"><div class="wrap"><span class="ib-id">HE-3C</span><b>Set the table</b><span class="what">The same idea built in Goldi’s own colours instead of one photo. Plates land on a yellow gingham cloth with place cards. Tap a plate and it flips to the server’s note.</span></div></div>
+<section class="hx h3c" id="h3c">
+  <div class="navx"></div>
+  <div class="mid">
+    <h1>One table.<br>Every kind<br>of eater.</h1>
+    <p class="lede">Goldi gives every guest a menu that’s just right, and your server the notes to match.</p>
+    <div class="ctas"><a class="btn dark" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div>
+  </div>
+  <div class="phone" data-clips="diet,avoid,menu" aria-label="Recording of the Goldi guest app"></div>
+</section>
+
+<!-- ===================================================================== THE CHECK ===================================================================== -->
+<section class="grp"><div class="wrap"><h2>For restaurants &amp; hotels: the check</h2></div></section>
+
+<div class="ib" id="rh4a"><div class="wrap"><span class="ib-id">RH-4A</span><b>Check, please.</b><span class="what">The check takes over the screen and prints upward like a real one, so you read it top to bottom as you scroll. Photos come out in receipt black and white.</span></div></div>
+<section class="r4a" id="r4a">
+  <div class="r4a-pin">
+    <h2><span>Check,</span> <span>please.</span></h2>
+    <p class="side l">What restaurants and hotels get with Goldi, itemized.</p>
+    <div class="side r"><a class="btn dark" href="../concept-a-story/#contact">Book a demo</a></div>
+    <div class="ppr-sh"><div class="ppr zig" id="ppr">
+      <span class="g-logo"></span>
+      <div class="c">For restaurants &amp; hotels<br>Works with the menu you already have</div>
+      <hr>
+      <div class="li"><b><span>1</span>Happier guests</b><p>Every guest sees a menu tailored to their needs, without your team rewriting a thing.</p><img class="thermal" src="https://images.unsplash.com/photo-1592861956120-e524fc739696?w=900&h=330&fit=crop&crop=faces&q=80&auto=format" alt=""></div>
+      <div class="li"><b><span>1</span>Cleaner tickets</b><p>Swaps and omissions spelled out, dish by dish. Fewer errors, less back-and-forth, fewer returns.</p></div>
+      <div class="li"><b><span>1</span>Bigger checks</b><p>Personalized recommendations and upsells nudge average check size up.</p><img class="thermal" src="https://images.unsplash.com/photo-1611765083444-a3ce30f1c885?w=900&h=330&fit=crop&q=80&auto=format" alt=""></div>
+      <div class="li"><b><span>1</span>In-room dining</b><p>Room service menus that know the guest.</p></div>
+      <div class="li"><b><span>1</span>Accessibility, simplified</b><p>Allergens and accommodations, communicated clearly to every guest.</p></div>
+      <hr>
+      <div class="z0">Apps to download <b>0</b></div>
+      <div class="z0">Integrations required <b>0</b></div>
+      <div class="z0">Menus to rewrite <b>0</b></div>
+      <hr>
+      <div class="tot"><span>Total</span><b>Just right.</b></div>
+      <div class="bar" aria-hidden="true"></div>
+    </div></div>
+    <div class="ptr" aria-hidden="true"></div>
+  </div>
+</section>
+
+<div class="ib" id="rh4b"><div class="wrap"><span class="ib-id">RH-4B</span><b>Two checks</b><span class="what">Same table, same night, two very different checks. The crumpled one gets stamped void, then the Goldi one swings in.</span></div></div>
+<section class="r4b" id="r4b">
+  <div class="hf no">
+    <div class="t"><small>Table 12, Friday, 7:42 pm</small><h2>Without Goldi.</h2></div>
+    <div class="ck"><div class="pg">
+      <div class="hd"><span>Table 12</span><span>4 guests</span></div>
+      <ul>
+        <li>1 <span>“Is there dairy in this?”</span></li>
+        <li>1 <span>Trip to ask the kitchen</span><small>And one more to be sure</small></li>
+        <li>1 <span>Burger, sent back</span><small>Guest doesn’t eat beef</small></li>
+        <li>1 <span>Burger, again</span></li>
+        <li>0 <span>Desserts</span><small>Skipped, to be safe</small></li>
+      </ul>
+      <div class="tt"><span>Total</span><b>One long night.</b></div>
+    </div><div class="void" aria-hidden="true">VOID</div></div>
+  </div>
+  <div class="hf yes">
+    <div class="t"><small>Table 12, Friday, 7:42 pm</small><h2>With Goldi.</h2></div>
+    <div class="ck"><div class="pg zig">
+      <div class="hd"><span>Table 12</span><span>4 guests</span></div>
+      <ul>
+        <li>4 <span>Menus, one per guest</span><small>Each showing only what works</small></li>
+        <li>0 <span>Trips to ask the kitchen</span></li>
+        <li>1 <span>Burger, right the first time</span><small><b>Substitute:</b> vegan patty for wagyu beef</small></li>
+        <li>2 <span>Desserts</span><small>Dairy free, straight from the menu</small></li>
+        <li>1 <span>Table that’ll be back</span></li>
+      </ul>
+      <div class="tt"><span>Total</span><b>Just right.</b></div>
+    </div></div>
+  </div>
+  <div class="foot"><div class="wrap">
+    <div><h4>Happier guests</h4><p>A menu tailored to each one, without your team rewriting a thing.</p></div>
+    <div><h4>Cleaner tickets</h4><p>Fewer errors, less back-and-forth, fewer returns.</p></div>
+    <div><h4>Bigger checks</h4><p>Personalized recommendations nudge average check size up.</p></div>
+    <a class="btn primary" href="../concept-a-story/#contact">Book a demo</a>
+  </div></div>
+</section>
+
+<div class="ib" id="rh4c"><div class="wrap"><span class="ib-id">RH-4C</span><b>Order up.</b><span class="what">The kitchen’s ticket rail. Each benefit is an order on white, yellow or pink paper, hanging like real paper: still until you scroll or brush past, then it ripples and bends.</span></div></div>
+<section class="r4c" id="r4c">
+  <div class="wrap hd4">
+    <h2>Order up.</h2>
+    <div><p>What restaurants and hotels get when every guest’s menu is just right.</p><a class="btn light" href="../concept-a-story/#contact">Book a demo</a></div>
+  </div>
+  <div class="rail4"><div class="tix" id="tix">
+    <article class="tx"><div class="zig"><div class="m"><span>Table 12</span><span>7:42</span></div><h3>Happier guests</h3><p>Every guest sees a menu tailored to their needs, without your team rewriting a thing.</p><img crossorigin="anonymous" class="thermal" style="height:130px" src="https://images.unsplash.com/photo-1592861956120-e524fc739696?w=500&h=280&fit=crop&crop=faces&q=80&auto=format" alt=""></div></article>
+    <article class="tx" style="--c:#FFDE8F"><div class="zig"><div class="m"><span>Table 4</span><span>7:44</span></div><h3>Cleaner tickets</h3><p>Fewer errors, less back-and-forth, fewer returns.</p><div class="md"><span><b>Substitute:</b> vegan patty for wagyu beef</span><span><b>Omit:</b> prosciutto</span></div></div></article>
+    <article class="tx" style="--c:#FFC9DD"><div class="zig"><div class="m"><span>Bar 2</span><span>7:45</span></div><h3>Bigger checks</h3><p>Personalized recommendations and upsells nudge average check size up.</p><img crossorigin="anonymous" class="thermal" style="height:170px" src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=500&h=360&fit=crop&q=80&auto=format" alt=""></div></article>
+    <article class="tx" style="--c:#FFDE8F"><div class="zig"><div class="m"><span>Room 508</span><span>7:47</span></div><h3>In-room dining, too</h3><p>Room service menus that know the guest.</p><img crossorigin="anonymous" class="thermal" style="height:136px" src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=500&h=300&fit=crop&q=80&auto=format" alt=""></div></article>
+    <article class="tx"><div class="zig"><div class="m"><span>Table 9</span><span>7:48</span></div><h3>Allergens, upfront</h3><p>Allergens and accommodations, communicated clearly to every guest.</p><div class="ic" id="ic4"></div></div></article>
+    <article class="tx" style="--c:#FFC9DD"><div class="zig"><div class="m"><span>Pool 3</span><span>7:50</span></div><h3>No integration</h3><p>Just a QR code.</p><svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><path fill="#131313" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h3v1H9zM8 5h2v2H8zM11 5h1v3h-1zM8 8h2v1H8zM0 8h2v1H0zM3 8h3v1H3zM13 8h3v1h-3zM17 8h4v1h-4zM1 10h3v1H1zM5 10h3v2H5zM9 10h3v1H9zM14 10h2v2h-2zM18 10h2v1h-2zM0 12h2v1H0zM10 12h3v1h-3zM16 12h4v1h-4zM8 14h2v1H8zM12 14h3v2h-3zM17 14h2v1h-2zM9 16h2v2H9zM16 16h5v1h-5zM13 18h3v1h-3zM18 18h2v3h-2zM8 19h4v1H8zM14 20h3v1h-3z"/></svg></div></article>
+  </div></div>
+</section>
+
+<section class="outro">
+  <div class="wrap">
+    <h2>Closer?</h2>
+    <p>Pick one of each, or tell me which parts to combine.</p>
+  </div>
+</section>
+
+<script src="../shared/goldi.js" data-assets="../assets"></script>
+<script src="../shared/paper.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = matchMedia('(max-width: 760px)');
+  const I = (n) => `../assets/brand/icons/${/^(dairy|onion)$/.test(n) ? n + '_slashed.svg' : n + '_filled.png'}`;
+  const $ = (id) => document.getElementById(id);
+  const seen = (el, th = .3) => { const s = { on: false }; new IntersectionObserver(([e]) => { s.on = e.isIntersecting; }, { threshold: th }).observe(el); return s; };
+  const again = (el, c) => { el.classList.remove(c); void el.getBoundingClientRect(); el.classList.add(c); };
+
+  document.querySelectorAll('.navx').forEach((n) => {
+    const k = n.closest('.h3a') ? 'light' : n.closest('.h3c') ? 'dark' : 'primary';
+    n.innerHTML = `<div class="wrap"><span class="g-logo"></span><ul><li>How it works</li><li>Try it</li><li>Tell your server</li><li>For restaurants &amp; hotels</li><li>Partners</li></ul><a class="btn small ${k}" href="../concept-a-story/#contact">Book a demo</a></div>`;
+  });
+
+  /* ---------- HE-3A: tap a guest, the phone shows their menu ---------- */
+  {
+    // sample menu, invented to match the plates in the photo
+    const M = { ball: ['House Meatballs', 22, 'Potatoes, parsley, onion gravy'], salad: ['Market Salad', 14, 'Cucumber, tomato, grated feta'], beef: ['Braised Beef', 28, 'Potatoes, red wine, onion'], stew: ['White Bean Stew', 16, 'Carrot, celery, sour cream'], bread: ['Bread Basket', 6, 'Sourdough, cultured butter'] };
+    // x, y on the photo (%), icon, name, dishes that fit with any note
+    const G = [
+      [17.5, 42, 'dairy', 'Dairy free', [['salad', 'Omit: grated feta'], ['ball'], ['beef'], ['stew', 'Omit: sour cream']]],
+      [14.5, 72, 'keto', 'Keto', [['beef', 'Substitute: side salad for potatoes'], ['salad'], ['ball', 'Substitute: side salad for potatoes']]],
+      [71, 53, 'onion', 'No onions', [['ball', 'Omit: onion gravy'], ['salad'], ['beef', 'Omit: onion'], ['bread']]],
+      [87, 41, 'gluten_free', 'Gluten free', [['beef'], ['salad'], ['stew'], ['bread', 'Substitute: gluten-free roll for sourdough']]],
+      [83, 77, 'vegetarian', 'Vegetarian', [['stew'], ['salad'], ['bread']]],
+    ];
+    const sec = $('h3a'), tbl = $('tbl3a'), ph = $('phone3a'), link = $('link3a'), dock = $('dock3a');
+    tbl.insertAdjacentHTML('beforeend', G.map(([x, y, ic, n], i) => `<button type="button" class="seat" data-i="${i}" style="--x:${x}%;--y:${y}%"><img src="${I(ic)}" alt="">${n}</button>`).join(''));
+    dock.innerHTML = G.map(([, , ic, n], i) => `<button type="button" data-i="${i}"><img src="${I(ic)}" alt="">${n}</button>`).join('');
+    const btns = [...sec.querySelectorAll('[data-i]')], vis = seen(sec); let cur = -1, held = 0;
+    const wire = () => { // curve from the seat to the near edge of the phone
+      const s = tbl.querySelector(`[data-i="${cur}"]`).getBoundingClientRect(), p = ph.getBoundingClientRect(), o = sec.getBoundingClientRect(); if (!s.width) return;
+      const left = s.left < p.left, x1 = (left ? s.right - 8 : s.left + 8) - o.left, y1 = s.top + s.height / 2 - o.top, x2 = (left ? p.left + 6 : p.right - 6) - o.left, y2 = Math.min(o.height - 60, Math.max(p.top - o.top + 90, y1 - 10)), mx = (x1 + x2) / 2;
+      link.setAttribute('d', `M${x1} ${y1} C ${mx} ${y1 - 46}, ${mx} ${y2 + 40}, ${x2} ${y2}`);
+    };
+    const show = (i) => {
+      cur = i; btns.forEach((b) => b.setAttribute('aria-pressed', +b.dataset.i === i));
+      const db = dock.children[i]; dock.scrollTo({ left: db.offsetLeft - (dock.clientWidth - db.offsetWidth) / 2, behavior: 'smooth' });
+      $('prof3a').textContent = G[i][3];
+      $('list3a').innerHTML = G[i][4].map(([k, note], n) => { const [v, w] = (note || '').split(': '); return `<div class="ds" style="--n:${n}"><div class="r"><span>${M[k][0]}</span><span>$${M[k][1]}.00</span></div><div class="g">${M[k][2]}</div>${note ? `<div class="tell">Tell your server:<br><b>${v}:</b> ${w}</div>` : ''}</div>`; }).join('');
+      setTimeout(() => { wire(); again(link, 'go'); }, 60);
+    };
+    btns.forEach((b) => b.addEventListener('click', () => { held = Date.now(); show(+b.dataset.i); }));
+    show(2); addEventListener('resize', wire); addEventListener('load', wire);
+    if (!reduce) setInterval(() => { if (vis.on && !document.hidden && Date.now() - held > 8000) show([3, 4, 0, 1, 2][[2, 3, 4, 0, 1].indexOf(cur)]); }, 3600);
+  }
+
+  /* ---------- HE-3B: the camera visits each plate ---------- */
+  {
+    // plate centre and radius on the photo (% of its width/height), zoom, icon, headline, note
+    const S = [
+      null,
+      [39.3, 17.4, 8.8, 2.1, 'vegan', 'Vegan', 'One vegan.', 'Omit', 'fried egg'],
+      [55.1, 30, 6, 2.5, 'dairy', 'Dairy free', 'One dairy free.', 'Substitute', 'oat milk for whole milk'],
+      [67.9, 60, 14, 1.5, 'gluten_free', 'Gluten free', 'One gluten free.', 'Substitute', 'gluten-free waffle for wheat waffle'],
+      [42.2, 50.6, 10.7, 1.9, 'vegetarian', 'Vegetarian', 'One vegetarian.', '', 'Good as it is'],
+    ];
+    const sec = $('h3b'), cam = $('cam'), halo = $('halo'), say = $('say3'), sw = $('sw3'), dock = $('dock3b'), vis = seen(sec);
+    dock.innerHTML = S.map((s, i) => `<button type="button" data-i="${i}">${s ? `<img src="${I(s[4])}" alt="">${s[5]}` : 'Everyone'}</button>`).join('');
+    let cur = 0, held = 0;
+    const place = () => {
+      const c = document.querySelector('.card3'), m = small.matches, W = sec.clientWidth, H = m ? c.offsetTop + 28 : sec.clientHeight, w = cam.offsetWidth, h = cam.offsetHeight; // on phones the card is a sheet, so only the photo above it counts
+      const l = m ? 0 : c.offsetLeft + c.offsetWidth, min = Math.max(W / w, H / h), s = S[cur];
+      let z = m ? min * 1.12 : 1, x = (W - z * w) * (m ? .55 : 1), y = (H - z * h) * .5;
+      if (s) {
+        z = m ? Math.min(W * .34, (H - 76) * .37) / (s[2] / 100 * w) : Math.min(s[3], (W - l) * .4 / (s[2] / 100 * w)); z = Math.max(z, min);
+        x = Math.min(0, Math.max(W - z * w, (l + W) / 2 - z * s[0] / 100 * w)); y = Math.min(0, Math.max(H - z * h, 76 + (H - 76) * (m ? .44 : .42) - z * s[1] / 100 * h));
+        sec.style.setProperty('--hx', x + z * s[0] / 100 * w + 'px'); sec.style.setProperty('--hy', y + z * s[1] / 100 * h + 'px'); sec.style.setProperty('--hr', z * s[2] / 100 * w + 'px');
+      }
+      cam.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${z.toFixed(3)})`;
+    };
+    const go = (i) => {
+      cur = i; const s = S[i];
+      dock.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+      sw.innerHTML = `<span>${s ? s[6] : 'Every kind of eater.'}</span>`;
+      halo.classList.remove('go'); say.classList.remove('go'); sec.classList.toggle('near', !!s);
+      if (s) { say.querySelector('img').src = I(s[4]); say.querySelector('b').innerHTML = s[7] ? `<i>${s[7]}:</i> ${s[8]}` : s[8]; }
+      place(); if (s) { again(halo, 'go'); again(say, 'go'); }
+    };
+    dock.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { held = Date.now(); go(+b.dataset.i); } });
+    go(0); addEventListener('resize', place); addEventListener('load', place);
+    let since = 0;
+    if (!reduce) setInterval(() => { if (!vis.on || document.hidden || Date.now() - held < 9000) { since = 0; return; } if (++since >= (cur ? 9 : 5)) { since = 0; go((cur + 1) % S.length); } }, 500);
+  }
+
+  /* ---------- HE-3C: plates on gingham, flip for the note ---------- */
+  {
+    // x, y desktop; x, y phone; tilt; photo; icon; name; note
+    const P = [
+      ['12.5%', '32cqh', '20vw', '510px', -5, '1600850056064-a8b380df8395', 'peanuts', 'No peanuts', 'Omit', 'peanut sauce'],
+      ['23.5%', '80cqh', '27vw', '745px', 4, '1551504734-5ee1c4a1479b', 'onion', 'No onions', 'Omit', 'onion'],
+      ['1.5%', '74cqh', '', '', 3, '1512621776951-a57141f2eefd', 'vegan', 'Vegan', '', 'Good as it is', 'wide'],
+      ['87.5%', '32cqh', '76vw', '560px', 5, '1600891964092-4316c288032e', 'keto', 'Keto', 'Substitute', 'side salad for fries'],
+      ['76.5%', '80cqh', '80vw', '800px', -4, '1563379926898-05f4575a45d8', 'dairy', 'Dairy free', 'Omit', 'parmesan'],
+      ['98.5%', '74cqh', '', '', -3, '1602881917445-0b1ba001addf', 'pescatarian', 'Pescatarian', '', 'Good as it is', 'wide'],
+    ];
+    const sec = $('h3c'), vis = seen(sec);
+    sec.insertAdjacentHTML('beforeend', P.map(([x, y, mx, my, r, id, ic, n, v, w, c], i) => `<button type="button" class="set ${c || ''}" style="--x:${x};--y:${y};--mx:${mx};--my:${my};--r:${r}deg;--dl:${.1 + i * .09}s" data-d="${[26, -20, 34, -26, 22, -34][i]}" aria-label="${n}. ${v ? v + ': ' : ''}${w}"><span class="pl"><span class="f"><img src="https://images.unsplash.com/photo-${id}?w=560&h=560&fit=crop&q=80&auto=format" alt=""></span><span class="b"><small>Tell your server</small><b>${v ? `<i>${v}:</i> ` : ''}${w}</b></span></span><span class="tent"><img src="${I(ic)}" alt="">${n}</span></button>`).join(''));
+    const sets = [...sec.querySelectorAll('.set')]; let k = 0, held = 0;
+    const flip = (s) => sets.forEach((x) => x.classList.toggle('flip', x === s && !x.classList.contains('flip')));
+    sets.forEach((s) => s.addEventListener('click', () => { held = Date.now(); flip(s); }));
+    if (!reduce) {
+      const order = [0, 4, 1, 3];
+      setInterval(() => { if (!vis.on || document.hidden || Date.now() - held < 6000) return; const s = sets[order[Math.floor(k / 2) % 4]]; s.classList.toggle('flip', !(k % 2)); k++; }, 1900);
+      if (matchMedia('(hover: hover)').matches) sec.addEventListener('pointermove', (e) => { const r = sec.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; sets.forEach((s) => { s.style.setProperty('--px', (x * s.dataset.d).toFixed(1) + 'px'); s.style.setProperty('--py', (y * s.dataset.d).toFixed(1) + 'px'); }); });
+    }
+  }
+
+  /* ---------- RH-4A: scroll feeds the paper up out of the printer ---------- */
+  if (!reduce) {
+    const sec = $('r4a'), ppr = $('ppr'), sh = ppr.parentElement;
+    let H = 0, S = 0;
+    const f = () => {
+      const span = sec.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / span));
+      const feed = Math.min(1, p / .9), tear = Math.max(0, (p - .92) / .08);
+      const y0 = S - Math.min(270, S * .46), y1 = S - H; // starts with the header showing, ends with the total just above the printer
+      ppr.style.setProperty('--y', (y0 + (y1 - y0) * feed - tear * 34).toFixed(1) + 'px'); ppr.style.setProperty('--rot', (tear * -1.6).toFixed(2) + 'deg');
+    };
+    const m = () => { H = ppr.offsetHeight; S = sh.offsetHeight - document.querySelector('.ptr').offsetHeight + 12; sec.style.setProperty('--travel', Math.round((H - S * .54) * 1.15 + 250) + 'px'); f(); };
+    m(); addEventListener('load', m); addEventListener('resize', m); addEventListener('scroll', f, { passive: true }); document.fonts && document.fonts.ready.then(m);
+  }
+
+  /* ---------- RH-4B: void, then the good one swings in. Replays each time you come back ---------- */
+  {
+    const sec = $('r4b');
+    if (reduce) sec.classList.add('go');
+    else new IntersectionObserver(([e]) => { if (e.intersectionRatio > .4 || e.intersectionRect.height > innerHeight * .55) sec.classList.add('go'); else if (!e.isIntersecting) sec.classList.remove('go'); }, { threshold: [0, .1, .2, .3, .4, .5, .6] }).observe(sec);
+  }
+
+  /* ---------- RH-4C: tickets are sheets of paper, see shared/paper.js ---------- */
+  {
+    $('ic4').innerHTML = ['peanuts', 'gluten', 'shellfish', 'dairy', 'fish', 'soy'].map((k) => `<img src="${I(k)}" alt="">`).join('');
+    GoldiPaper(document.querySelector('.rail4'), $('tix'), '.tx').then((p) => { window.paper4 = p; });
+  }
+})();
+</script>
+</body>
+</html>

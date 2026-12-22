@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldi · Concept C · Playground</title>
+<link rel="icon" href="../assets/brand/goldi-logo.svg">
+<link rel="stylesheet" href="../shared/goldi.css">
+<style>
+  body { background: #fff; color: var(--black); overflow-x: hidden; }
+  .wrap { width: min(1260px, 92vw); margin: 0 auto; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; border: 0; cursor: pointer; text-decoration: none; font: 700 17px/1 'Visuelt Pro', sans-serif; padding: 18px 28px; border-radius: 18px; transition: transform .2s var(--ease-spring), box-shadow .2s; box-shadow: 0 5px 0 var(--black); border: 2.5px solid var(--black); }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 0 var(--black); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--black); }
+  .btn.black { background: var(--black); color: #fff; box-shadow: 0 5px 0 var(--orange); border-color: var(--black); }
+  .btn.black:hover { box-shadow: 0 8px 0 var(--orange); }
+  .btn.white { background: #fff; }
+  .btn.orange { background: var(--orange); color: #fff; }
+  .kicker { display: inline-block; font-weight: 700; font-size: 14px; background: var(--black); color: #fff; padding: 8px 14px; border-radius: 10px; transform: rotate(-2deg); }
+
+  /* ---------- nav ---------- */
+  .nav { position: absolute; inset: 0 0 auto; z-index: 30; }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 88px; }
+  .nav .g-logo { font-size: 32px; color: var(--black); }
+  .nav ul { display: flex; gap: 10px; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { display: block; text-decoration: none; font-weight: 700; font-size: 15px; padding: 10px 16px; border-radius: 12px; transition: background .2s, transform .2s var(--ease-spring); }
+  .nav ul a:hover { background: rgba(19,19,19,.1); transform: rotate(-2deg); }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; background: var(--yellow); min-height: 100vh; overflow: hidden; padding: 130px 0 80px; border-radius: 0 0 56px 56px; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 40px; min-height: calc(100vh - 210px); }
+  .hero h1 { font-size: clamp(4.2rem, 10.5vw, 11rem); line-height: .84; letter-spacing: -.06em; margin: 22px 0 28px; position: relative; z-index: 2; pointer-events: none; }
+  .hero h1 .o { display: inline-block; color: #fff; -webkit-text-stroke: 3px var(--black); paint-order: stroke fill; transform: rotate(-3deg); }
+  .hero h1 .w { display: inline-block; animation: wob 3.2s ease-in-out infinite; }
+  .hero h1 .w:last-child { animation-delay: -.6s; }
+  @keyframes wob { 50% { transform: rotate(2deg) translateY(-4px); } }
+  .hero p { font-size: 21px; line-height: 1.45; max-width: 27em; margin: 0 0 32px; position: relative; z-index: 2; }
+  .hero .ctas { display: flex; gap: 16px; flex-wrap: wrap; position: relative; z-index: 2; }
+  .hint { position: absolute; z-index: 3; left: 0; bottom: -46px; font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; transform: rotate(-3deg); }
+  .hint svg { width: 46px; height: 30px; }
+  .hero-phone { position: relative; justify-self: center; z-index: 2; }
+  .hero-phone .phone { --pw: min(300px, 24vw); transform: rotate(6deg); box-shadow: 14px 14px 0 var(--black); }
+  .sticker-live { position: absolute; z-index: 6; top: 6%; left: -64px; background: var(--orange); color: #fff; font-weight: 700; font-size: 15px; padding: 12px 16px; border-radius: 50%; width: 108px; height: 108px; display: grid; place-items: center; text-align: center; line-height: 1.1; transform: rotate(-12deg); border: 2.5px solid var(--black); animation: spin 14s linear infinite; }
+  .sticker-live span { animation: spin 14s linear infinite reverse; }
+  @keyframes spin { to { rotate: 360deg; } }
+
+  .toy { position: absolute; left: 0; top: 0; z-index: 5; width: var(--s, 130px); aspect-ratio: 1; border-radius: 50%; cursor: grab; touch-action: none; user-select: none; }
+  .toy.grab { cursor: grabbing; }
+  .toy .in { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 3px solid var(--black); box-shadow: 6px 6px 0 var(--black); background: #fff; transition: transform .2s var(--ease-spring); }
+  .toy.grab .in { transform: scale(1.1) rotate(-4deg); }
+  .toy img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .toy.icon .in { background: #fff; display: grid; place-items: center; }
+  .toy.icon img { width: 62%; height: 62%; object-fit: contain; }
+
+  /* ---------- ticker ---------- */
+  .ticker { background: var(--black); color: #fff; margin-top: -28px; padding: 46px 0 22px; position: relative; z-index: -1; }
+  .ticker .marquee { --gap: 40px; --dur: 30s; -webkit-mask: none; mask: none; }
+  .ticker span { font-weight: 700; font-size: 30px; letter-spacing: -.02em; white-space: nowrap; display: inline-flex; align-items: center; gap: 40px; }
+  .ticker span::after { content: ''; width: 22px; height: 22px; background: var(--yellow); -webkit-mask: url('../assets/brand/goldi-logo.svg') no-repeat left / auto 100%; mask: url('../assets/brand/goldi-logo.svg') no-repeat left / auto 100%; }
+
+  /* ---------- playground ---------- */
+  .play { padding: 130px 0 120px; }
+  .play-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 30px; margin-bottom: 50px; }
+  h2 { font-size: clamp(2.8rem, 5.6vw, 5.4rem); line-height: .92; letter-spacing: -.05em; margin: 18px 0 0; }
+  .play-head p { font-size: 19px; max-width: 24em; line-height: 1.45; margin: 0; }
+  .board { display: grid; grid-template-columns: 1.15fr .85fr; gap: 50px; align-items: start; background: var(--cream); border: 2.5px solid var(--black); border-radius: 40px; padding: 44px; box-shadow: 10px 10px 0 var(--black); }
+  .group h3 { font-size: 15px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 14px; display: flex; justify-content: space-between; }
+  .group + .group { margin-top: 34px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tog { display: inline-flex; align-items: center; gap: 9px; font: 700 16px/1 'Visuelt Pro', sans-serif; padding: 9px 16px 9px 9px; border-radius: 999px; border: 2.5px solid var(--black); background: #fff; cursor: pointer; transition: transform .25s var(--ease-spring), background .2s, color .2s, box-shadow .2s; box-shadow: 0 3px 0 var(--black); }
+  .tog img { width: 30px; height: 30px; object-fit: contain; transition: transform .35s var(--ease-spring); }
+  .tog:hover { transform: translateY(-2px) rotate(-1.5deg); }
+  .tog[aria-pressed="true"] { background: var(--black); color: #fff; box-shadow: 0 3px 0 var(--orange); }
+  .tog[aria-pressed="true"] img { transform: rotate(-12deg) scale(1.15); }
+  .tog.diet[aria-pressed="true"] { background: var(--orange); color: #fff; box-shadow: 0 3px 0 var(--black); }
+  .auto { min-height: 52px; margin-top: 16px; font-size: 15px; line-height: 1.45; display: flex; gap: 10px; align-items: flex-start; background: #fff; border-radius: 14px; padding: 12px 14px; border: 2px dashed rgba(19,19,19,.25); transition: opacity .3s; }
+  .auto::before { content: ''; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat; }
+  .auto.empty { opacity: .55; }
+  .scoreboard { display: flex; align-items: center; gap: 22px; margin-top: 34px; flex-wrap: wrap; }
+  .score { font-size: 88px; font-weight: 700; letter-spacing: -.06em; line-height: .8; }
+  .score small { font-size: 26px; letter-spacing: -.02em; color: #8d877a; }
+  .score-label { font-size: 17px; line-height: 1.35; max-width: 11em; }
+  .dice { margin-left: auto; }
+  .demo-note { font-size: 12px; color: #8d877a; margin-top: 18px; }
+
+  .demo-phone { justify-self: center; position: sticky; top: 40px; }
+  .demo-phone .phone { --pw: min(330px, 27vw); }
+  .app { position: absolute; left: 0; right: 0; top: 4.87%; bottom: 1.77%; display: flex; flex-direction: column; font-family: 'Visuelt Pro', sans-serif; color: #131313; background: var(--app-cream); font-size: calc(var(--pw) * .041); }
+  .app header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px; padding: 3% 5%; border-bottom: 2px solid #F0C56A; }
+  .app header .g-logo { font-size: 1.15em; }
+  .app header .rest { text-align: center; font-weight: 500; font-size: .92em; line-height: 1.2; }
+  .app header .x { width: 1.2em; }
+  .app .mine { text-align: center; padding: 3.2% 6% 2.4%; }
+  .app .mine b { display: block; font-size: 1.05em; margin-bottom: .45em; }
+  .app .mine .prof { font-weight: 500; font-size: .9em; display: inline-flex; align-items: center; gap: .5em; }
+  .app .mine .prof i { width: 1.6em; height: 1.6em; border-radius: 50%; background: #ECE6D4; display: inline-grid; place-items: center; font-style: normal; font-size: .8em; }
+  .app .list { flex: 1; overflow-y: auto; padding: 0 5% 18%; scrollbar-width: none; scroll-behavior: smooth; }
+  .app .list::-webkit-scrollbar { display: none; }
+  .cat { color: var(--orange); font-size: 1.3em; margin: 1em 0 .2em; transition: opacity .3s; }
+  .cat.gone { display: none; }
+  .dish { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .45s var(--ease-out), opacity .35s, transform .45s var(--ease-out); }
+  .dish > div { overflow: hidden; }
+  .dish .row { display: flex; justify-content: space-between; gap: 10px; padding: .85em 0 .2em; border-top: 1px solid #E6E0CF; }
+  .dish:first-of-type .row { border-top: 0; }
+  .dish .nm { font-size: 1.02em; }
+  .dish .pr { font-size: 1.02em; }
+  .dish .ing { font-size: .86em; color: #555; line-height: 1.35; padding-bottom: .8em; }
+  .dish.gone { grid-template-rows: 0fr; opacity: 0; transform: translateX(-20px); }
+  .dish.flash .nm { animation: flash 1s ease; }
+  @keyframes flash { 0%, 100% { background: transparent; } 30% { background: #FFE6A3; } }
+  .tell { border: 1.5px solid #CFC9B8; border-radius: 12px; padding: .6em .8em; margin: 0 0 .9em; font-size: .86em; position: relative; background: #fff; animation: pop .45s var(--ease-spring); }
+  .tell::before { content: ''; position: absolute; top: -7px; left: 22px; width: 12px; height: 12px; background: #fff; border-left: 1.5px solid #CFC9B8; border-top: 1.5px solid #CFC9B8; transform: rotate(45deg); }
+  .tell b { display: block; font-size: .95em; margin-bottom: .2em; }
+  @keyframes pop { from { transform: scale(.85); opacity: 0; } }
+  .app .savebar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: 3% 5%; background: var(--app-cream); border-top: 1px solid #E6E0CF; }
+  .app .savebar b { display: block; font-size: .95em; }
+  .app .savebar small { color: #888; font-size: .75em; }
+  .app .savebar span.s { background: var(--orange); color: #fff; font-weight: 700; padding: .7em 1.2em; border-radius: 999px; font-size: .9em; }
+  .app .empty-state { text-align: center; color: #777; padding: 2em 1em; display: none; }
+
+  /* ---------- real recordings ---------- */
+  .reel { background: var(--pink); padding: 120px 0 140px; border-radius: 56px; margin: 0 2vw; position: relative; overflow: hidden; }
+  .reel h2 { text-align: center; }
+  .reel .sub { text-align: center; font-size: 19px; margin: 18px auto 0; max-width: 32em; line-height: 1.45; }
+  .phones { display: flex; justify-content: center; align-items: flex-end; gap: 4vw; margin-top: 70px; }
+  .ph-card { text-align: center; transition: transform .5s var(--ease-spring); }
+  .ph-card .phone { --pw: min(250px, 22vw); margin: 0 auto 26px; box-shadow: 10px 10px 0 var(--black); }
+  .ph-card:nth-child(1) { transform: rotate(-5deg) translateY(20px); }
+  .ph-card:nth-child(3) { transform: rotate(5deg) translateY(20px); }
+  .ph-card:hover { transform: rotate(0) translateY(-16px) scale(1.03); }
+  .ph-card .n { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--black); color: #fff; font-weight: 700; font-size: 18px; margin-bottom: 12px; }
+  .ph-card h4 { font-size: 24px; letter-spacing: -.03em; margin: 0 0 6px; }
+  .ph-card p { margin: 0 auto; max-width: 15em; font-size: 16px; line-height: 1.4; }
+  .squiggle { position: absolute; width: 380px; opacity: .9; }
+
+  /* ---------- partners ---------- */
+  .partners { padding: 120px 0 60px; text-align: center; }
+  .partners .kicker { background: var(--orange); }
+  .partners .marquee { --gap: 70px; --dur: 26s; margin-top: 46px; }
+  .pmark { display: flex; align-items: center; justify-content: center; height: 110px; padding: 0 34px; border: 2.5px solid var(--black); border-radius: 24px; background: #fff; box-shadow: 6px 6px 0 var(--black); white-space: nowrap; transition: transform .3s var(--ease-spring); }
+  .pmark:hover { transform: rotate(-3deg) scale(1.04); }
+  .pm-hyatt { font: 500 22px/1 Georgia, serif; letter-spacing: .3em; }
+  .pm-hyatt small { display: block; font-size: 11px; letter-spacing: .45em; margin-top: 6px; }
+  .pm-circa { font: italic 700 32px/1 Georgia, serif; background: var(--yellow); }
+  .pm-circa b { font: 700 34px/1 'Visuelt Pro'; margin-left: 6px; font-style: normal; }
+  .pm-army { font: 900 24px/1 'Arial Black', sans-serif; letter-spacing: .08em; background: var(--green); color: #fff; }
+  .pm-bci { font: 700 28px/1 'Visuelt Pro'; gap: 12px; background: var(--pink); }
+  .pm-bci i { width: 30px; height: 30px; background: currentColor; clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); }
+  .placeholder-note { font-size: 12px; color: #9b9586; margin-top: 26px; }
+
+  /* ---------- flip cards ---------- */
+  .why { padding: 90px 0 130px; }
+  .why .head { text-align: center; margin-bottom: 56px; }
+  .why .head p { font-size: 17px; color: #666; margin-top: 14px; }
+  .flips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .flip { perspective: 1200px; height: 330px; cursor: pointer; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; }
+  .flip .inner { position: relative; width: 100%; height: 100%; transition: transform .8s var(--ease-spring); transform-style: preserve-3d; }
+  .flip.on .inner { transform: rotateY(180deg) rotate(-2deg); }
+  .face { position: absolute; inset: 0; border-radius: 32px; border: 2.5px solid var(--black); box-shadow: 8px 8px 0 var(--black); padding: 30px; display: flex; flex-direction: column; justify-content: space-between; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+  .face h4 { font-size: 34px; line-height: .98; letter-spacing: -.04em; margin: 0; }
+  .face .tap { font-weight: 700; font-size: 14px; display: inline-flex; gap: 8px; align-items: center; }
+  .face .tap::before { content: '↻'; font-size: 18px; }
+  .face.back { transform: rotateY(180deg); background: var(--black); color: #fff; }
+  .face.back p { font-size: 19px; line-height: 1.5; margin: 0; }
+  .face.back .tap { color: var(--yellow); }
+  .face .ph { position: absolute; right: -30px; bottom: -30px; width: 190px; height: 190px; border-radius: 50%; overflow: hidden; border: 2.5px solid var(--black); }
+  .face .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .f1 .front { background: var(--yellow); } .f2 .front { background: var(--orange); color: #fff; } .f3 .front { background: #fff; }
+  .f4 .front { background: var(--green); color: #fff; } .f5 .front { background: var(--pink); } .f6 .front { background: var(--cream); }
+
+  /* ---------- final ---------- */
+  .final { background: var(--orange); color: #fff; padding: 140px 0 150px; text-align: center; border-radius: 56px 56px 0 0; position: relative; overflow: hidden; }
+  .final h2 { font-size: clamp(3.6rem, 9vw, 9.5rem); color: var(--black); }
+  .final h2 span { color: #fff; -webkit-text-stroke: 3px var(--black); paint-order: stroke fill; }
+  .final p { font-size: 21px; margin: 22px auto 40px; max-width: 28em; color: #fff; }
+  .final .btn { font-size: 20px; padding: 22px 34px; }
+  .final .plate { position: absolute; width: 220px; height: 220px; border-radius: 50%; overflow: hidden; border: 3px solid var(--black); box-shadow: 8px 8px 0 var(--black); animation: drift 7s ease-in-out infinite; }
+  .final .plate img { width: 100%; height: 100%; object-fit: cover; }
+  @keyframes drift { 50% { translate: 0 -16px; rotate: 8deg; } }
+  footer { background: var(--black); color: #c8c3b5; padding: 34px 0 96px; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  footer .g-logo { color: var(--yellow); font-size: 28px; }
+  footer nav { display: flex; gap: 22px; }
+  footer a { text-decoration: none; }
+  #confetti { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 100; }
+
+  @media (max-width: 900px) {
+    .nav ul { display: none; }
+    .hero .wrap, .board, .play-head { grid-template-columns: 1fr; }
+    .hero-phone .phone { --pw: 240px; }
+    .demo-phone { position: static; }
+    .demo-phone .phone { --pw: 290px; }
+    .phones { flex-direction: column; align-items: center; }
+    .ph-card .phone { --pw: 240px; }
+    .flips { grid-template-columns: 1fr; }
+    .final .plate { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#" aria-label="Goldi home"><span class="g-logo"></span></a>
+    <ul>
+      <li><a href="#play">Try it</a></li>
+      <li><a href="#reel">The real app</a></li>
+      <li><a href="#why">Why Goldi</a></li>
+      <li><a href="#partners">Partners</a></li>
+    </ul>
+    <a class="btn black" href="#demo" style="padding:13px 20px;font-size:15px">Book a demo</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero" data-section="C1 · Hero with throwable food">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Menus that know your guests</span>
+      <h1><span class="w">Picky?</span><br><span class="w o">Perfect.</span></h1>
+      <p>Vegan, keto, nut-free, “no cilantro please.” Goldi turns any restaurant or hotel menu into a personal one for every guest, in three taps from a QR code.</p>
+      <div class="ctas">
+        <a class="btn black" href="#play">Build a menu ↓</a>
+        <a class="btn white" href="#demo">Book a demo</a>
+      </div>
+      <div class="hint"><svg viewBox="0 0 46 30"><path d="M2 4 C 14 26, 30 26, 42 10" stroke="#131313" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 9 L43 9 L41 18" stroke="#131313" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>psst, you can throw the food</div>
+    </div>
+    <div class="hero-phone">
+      <div class="sticker-live"><span>Real app.<br>Real taps.</span></div>
+      <div class="phone" data-clips="diet,avoid,menu" aria-label="Recording of the Goldi guest app"></div>
+    </div>
+  </div>
+  <div id="toys"></div>
+</section>
+
+<section class="ticker" aria-hidden="true" data-section="C2 · Guest-request ticker">
+  <div class="marquee"><div class="marquee__track">
+    <span>Keto &amp; hates olives</span><span>Vegan, no soy</span><span>Shellfish allergy</span><span>Pescatarian</span><span>Gluten free</span><span>Hold the onions</span><span>Halal</span><span>Whole30</span><span>No peanuts, please</span>
+  </div></div>
+</section>
+
+<!-- ================= PLAYGROUND ================= -->
+<section class="play" id="play" data-section="C3 · Build-a-menu playground">
+  <div class="wrap">
+    <div class="play-head">
+      <div><span class="kicker" style="background:var(--orange)">Try it yourself</span><h2>Be the guest.<br>Watch the menu bend.</h2></div>
+      <p>Tap a diet and anything you skip. The menu on the phone rewrites itself, and tells the server exactly what to change.</p>
+    </div>
+    <div class="board">
+      <div>
+        <div class="group">
+          <h3>Do you follow any diets? <span style="opacity:.5;text-transform:none;letter-spacing:0">pick one</span></h3>
+          <div class="chips" id="diets"></div>
+          <div class="auto empty" id="auto">Pick a diet and Goldi auto-avoids what it rules out.</div>
+        </div>
+        <div class="group">
+          <h3>Avoid any foods? <span style="opacity:.5;text-transform:none;letter-spacing:0">pick any</span></h3>
+          <div class="chips" id="avoids"></div>
+        </div>
+        <div class="scoreboard">
+          <div class="score"><span id="fit">15</span><small> / <span id="total">15</span></small></div>
+          <div class="score-label">dishes that work for you, <b id="mods">0</b> with a server note</div>
+          <button class="btn orange dice" id="dice">🎲 Random guest</button>
+        </div>
+        <div class="demo-note">Interactive demo with a sample menu. The real app runs on each restaurant's own menu data.</div>
+      </div>
+      <div class="demo-phone">
+        <div class="phone" id="demoPhone" data-built="1">
+          <div class="screen">
+            <div class="app">
+              <header><span class="g-logo"></span><div class="rest">Sample Bistro<br>&amp; Bar</div><span class="x"></span></header>
+              <div class="mine"><b>My Menu</b><span class="prof"><span id="profile">No preferences yet</span><i>✎</i></span></div>
+              <div class="list" id="list"></div>
+              <div class="savebar"><div><b>Save my preferences</b><small>Skip the questions next time.</small></div><span class="s">Save</span></div>
+            </div>
+            <div class="status"><span>9:41</span><span class="icons"><i class="sig"></i><i class="bat"></i></span></div>
+            <div class="island"></div><div class="home-bar"></div><div class="glare"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REAL RECORDINGS ================= -->
+<section class="reel" id="reel" data-section="C4 · Three real recordings">
+  <div class="wrap">
+    <span class="kicker" style="display:table;margin:0 auto">No mockups here</span>
+    <h2>The real thing, recorded.</h2>
+    <p class="sub">Unedited screen recordings of the Goldi guest app on a real restaurant menu (Circa 55).</p>
+    <div class="phones">
+      <div class="ph-card" data-reveal><div class="phone" data-clips="diet"></div><span class="n">1</span><h4>Pick a diet</h4><p>Keto to Whole30, or none at all.</p></div>
+      <div class="ph-card" data-reveal style="--d:.1s"><div class="phone" data-clips="avoid"></div><span class="n">2</span><h4>Skip what you skip</h4><p>Allergies, dislikes, and the cilantro thing.</p></div>
+      <div class="ph-card" data-reveal style="--d:.2s"><div class="phone" data-clips="menu"></div><span class="n">3</span><h4>Eat happy</h4><p>A menu that fits, with server notes built in.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTNERS ================= -->
+<section class="partners" id="partners" data-section="C5 · Partner tiles">
+  <span class="kicker">Already serving guests at</span>
+  <div class="marquee">
+    <div class="marquee__track">
+      <div class="pmark pm-hyatt"><div>HYATT REGENCY<small>MAUI · IN-ROOM DINING</small></div></div>
+      <div class="pmark pm-circa">Circa<b>55</b></div>
+      <div class="pmark pm-army">ARMY DINEX</div>
+      <div class="pmark pm-bci"><i></i>BCI Marines</div>
+      <div class="pmark pm-hyatt"><div>HYATT REGENCY<small>MAUI · IN-ROOM DINING</small></div></div>
+      <div class="pmark pm-circa">Circa<b>55</b></div>
+      <div class="pmark pm-army">ARMY DINEX</div>
+      <div class="pmark pm-bci"><i></i>BCI Marines</div>
+    </div>
+  </div>
+  <div class="placeholder-note">Placeholder wordmarks: swap in official partner logos once approved.</div>
+</section>
+
+<!-- ================= WHY (flip cards) ================= -->
+<section class="why" id="why" data-section="C6 · Flip cards">
+  <div class="wrap">
+    <div class="head"><span class="kicker">For restaurants &amp; hotels</span><h2>Why kitchens love it.</h2><p>Tap a card.</p></div>
+    <div class="flips">
+      <button class="flip f1"><div class="inner"><div class="face front"><h4>Bigger<br>checks.</h4><span class="tap">Flip</span><div class="ph"><img src="https://images.unsplash.com/photo-1611765083444-a3ce30f1c885?w=400&h=400&fit=crop&q=80&auto=format" alt=""></div></div><div class="face back"><p>Personalized recommendations and upsells raise the average check, because guests order with confidence instead of ordering safe.</p><span class="tap">Flip back</span></div></div></button>
+      <button class="flip f2"><div class="inner"><div class="face front"><h4>Fewer<br>send-backs.</h4><span class="tap">Flip</span><div class="ph"><img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&h=400&fit=crop&q=80&auto=format" alt=""></div></div><div class="face back"><p>“Omit prosciutto.” “Substitute vegan patty.” Orders arrive with the modifier already written, so the kitchen gets it right first time.</p><span class="tap">Flip back</span></div></div></button>
+      <button class="flip f3"><div class="inner"><div class="face front"><h4>Zero<br>integration.</h4><span class="tap">Flip</span><div class="ph"><img src="https://images.unsplash.com/photo-1564697364552-7f25dd160f2f?w=400&h=400&fit=crop&q=80&auto=format" alt=""></div></div><div class="face back"><p>Put a QR code on the table and you're live. Connect leading ordering platforms later if you want to.</p><span class="tap">Flip back</span></div></div></button>
+      <button class="flip f4"><div class="inner"><div class="face front"><h4>Allergen<br>clarity.</h4><span class="tap">Flip</span><div class="ph"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=400&fit=crop&q=80&auto=format" alt=""></div></div><div class="face back"><p>Allergens and accommodations communicated clearly to every guest, with a reminder to confirm with the server.</p><span class="tap">Flip back</span></div></div></button>
+      <button class="flip f5"><div class="inner"><div class="face front"><h4>Room service<br>ready.</h4><span class="tap">Flip</span><div class="ph"><img src="https://images.unsplash.com/photo-1596701062351-8c2c14d1fdd0?w=400&h=400&fit=crop&q=80&auto=format" alt=""></div></div><div class="face back"><p>In-room dining menus that know the guest, with ordering built in.</p><span class="tap">Flip back</span></div></div></button>
+      <button class="flip f6"><div class="inner"><div class="face front"><h4>Insights<br>that sell.</h4><span class="tap">Flip</span><div class="ph"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&h=400&fit=crop&q=80&auto=format" alt=""></div></div><div class="face back"><p>See what your guests eat and avoid in real time, and tune the menu to match.</p><span class="tap">Flip back</span></div></div></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section class="final" id="demo" data-section="C7 · Confetti CTA">
+  <div class="plate" style="left:5%;top:14%"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=440&h=440&fit=crop&q=80&auto=format" alt=""></div>
+  <div class="plate" style="right:6%;top:30%;width:180px;height:180px;animation-delay:-2s"><img src="https://images.unsplash.com/photo-1602881917445-0b1ba001addf?w=400&h=400&fit=crop&q=80&auto=format" alt=""></div>
+  <div class="plate" style="left:12%;bottom:-40px;width:160px;height:160px;animation-delay:-4s"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=360&h=360&fit=crop&q=80&auto=format" alt=""></div>
+  <div class="wrap">
+    <h2>Get food.<br><span>Just right.</span></h2>
+    <p>Bring Goldi to your restaurant or hotel. We'll load your menu so you can play with it like you just did.</p>
+    <button class="btn white" id="party">Book a demo 🎉</button>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span class="g-logo"></span>
+    <nav><a href="#">Allergy disclaimer</a><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Instagram</a></nav>
+    <span>© 2026 Goldi</span>
+  </div>
+</footer>
+<canvas id="confetti"></canvas>
+
+<nav class="concept-switch" aria-label="Concepts">
+  <a href="../">All concepts</a><a href="../concept-a-story/">A · Story</a><a href="../concept-b-golden-hour/">B · Golden Hour</a><a class="on" href="../concept-c-playground/">C · Playground</a><button type="button" class="tags-toggle">Section tags</button>
+</nav>
+
+<script src="../shared/goldi.js" data-assets="../assets"></script>
+<script>
+(() => {
+  const I = (n) => `../assets/brand/icons/${n}.png`;
+  const U = (id, s = 360) => `https://images.unsplash.com/${id}?w=${s}&h=${s}&fit=crop&q=80&auto=format`;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ===================== throwable food toys ===================== */
+  const hero = document.getElementById('hero');
+  const toysEl = document.getElementById('toys');
+  const TOYS = [
+    { img: U('photo-1546069901-ba9599a7e63c'), s: 150, x: .5, y: .1 },
+    { img: U('photo-1568901346375-23c9450c58cd'), s: 128, x: .53, y: .6 },
+    { img: U('photo-1563612116625-3012372fccce'), s: 112, x: .95, y: .1 },
+    { img: U('photo-1565958011703-44f9829ba187'), s: 120, x: .97, y: .66 },
+    { icon: I('vegan_filled'), s: 92, x: .62, y: .86 },
+    { icon: I('peanuts_filled'), s: 84, x: .44, y: .93 },
+    { img: U('photo-1513104890138-7c749659a591'), s: 130, x: .3, y: .0 },
+    { icon: I('keto_filled'), s: 80, x: .68, y: .0 },
+  ];
+  const small = innerWidth < 900;
+  if (small) { // phones: fewer, smaller toys, placed in the gap beside the buttons (see layout)
+    TOYS.splice(5);
+    TOYS.forEach((t) => { t.s = Math.round(t.s * .6); });
+  }
+  const bodies = TOYS.map((t) => {
+    const el = document.createElement('div');
+    el.className = 'toy' + (t.icon ? ' icon' : '');
+    el.style.setProperty('--s', t.s + 'px');
+    el.innerHTML = `<div class="in"><img src="${t.img || t.icon}" alt="" draggable="false"></div>`;
+    toysEl.appendChild(el);
+    return { el, r: t.s / 2, x: 0, y: 0, vx: 0, vy: 0, fx: t.x, fy: t.y, drag: null, rot: 0, vr: 0 };
+  });
+  let W = 0, H = 0;
+  const layout = () => {
+    W = hero.clientWidth; H = hero.clientHeight;
+    let spots = null;
+    if (small) { // centers in px, relative to the CTA buttons, so no toy starts on top of one
+      const hr = hero.getBoundingClientRect(), cr = hero.querySelector('.ctas').getBoundingClientRect();
+      const gx = Math.max(...[...hero.querySelectorAll('.ctas .btn')].map((a) => a.getBoundingClientRect().right)) - hr.left;
+      const top = cr.top - hr.top, bot = cr.bottom - hr.top;
+      // salad, burger, sushi, cake, vegan icon: two columns right of the buttons, icon on the phone's edge
+      spots = [[W - 53, top + 45], [gx + 46, top + 109], [gx + 46, top + 34], [W - 53, top + 130], [W - 30, bot + 70]];
+    }
+    // where the words actually are (text extent, not the block's full width), so toys can start clear of them
+    const hr = hero.getBoundingClientRect();
+    const textBox = (el) => { const rg = document.createRange(); rg.selectNodeContents(el); return rg.getBoundingClientRect(); };
+    const avoid = [...hero.querySelectorAll('h1, h1 ~ p')].map(textBox).concat([...hero.querySelectorAll('.ctas .btn')].map((e) => e.getBoundingClientRect()));
+    bodies.forEach((b, i) => {
+      if (b.placed) return;
+      if (spots) { b.x = Math.min(W - b.r, Math.max(b.r, spots[i][0])); b.y = spots[i][1]; }
+      else {
+        b.x = b.fx * (W - b.r * 2) + b.r; b.y = b.fy * (H - b.r * 2) + b.r + 40;
+        avoid.forEach((a) => {
+          const ax = a.left - hr.left, ay = a.top - hr.top;
+          if (b.x + b.r > ax && b.x - b.r < ax + a.width && b.y + b.r > ay && b.y - b.r < ay + a.height) b.x = Math.min(W - b.r, ax + a.width + b.r + 16);
+        });
+      }
+      b.placed = 1;
+    });
+  };
+  layout(); addEventListener('resize', layout);
+  // text is measured again once Visuelt has loaded (the fallback font is narrower); toys already thrown stay put
+  document.fonts.ready.then(() => { bodies.forEach((b) => { if (!b.touched) b.placed = 0; }); layout(); });
+  bodies.forEach((b) => {
+    b.el.addEventListener('pointerdown', (e) => {
+      b.touched = 1;
+      b.el.setPointerCapture(e.pointerId); b.el.classList.add('grab');
+      const r = hero.getBoundingClientRect();
+      b.drag = { ox: e.clientX - r.left - b.x, oy: e.clientY - r.top - b.y, lx: e.clientX, ly: e.clientY, lt: performance.now() };
+      b.vx = b.vy = 0;
+    });
+    b.el.addEventListener('pointermove', (e) => {
+      if (!b.drag) return;
+      const r = hero.getBoundingClientRect(), now = performance.now(), dt = Math.max(8, now - b.drag.lt);
+      b.x = e.clientX - r.left - b.drag.ox; b.y = e.clientY - r.top - b.drag.oy;
+      b.vx = (e.clientX - b.drag.lx) / dt * 16; b.vy = (e.clientY - b.drag.ly) / dt * 16;
+      b.drag.lx = e.clientX; b.drag.ly = e.clientY; b.drag.lt = now;
+    });
+    const up = () => { if (!b.drag) return; b.drag = null; b.el.classList.remove('grab'); b.vr = b.vx * .8; };
+    b.el.addEventListener('pointerup', up); b.el.addEventListener('pointercancel', up);
+  });
+  let t = 0;
+  const step = () => {
+    t += 1;
+    bodies.forEach((b, i) => {
+      if (!b.drag) {
+        b.vy += .0; // floaty: no gravity, just drift
+        b.x += b.vx; b.y += b.vy; b.vx *= .965; b.vy *= .965; b.rot += b.vr; b.vr *= .95;
+        if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx) * .8; }
+        if (b.x > W - b.r) { b.x = W - b.r; b.vx = -Math.abs(b.vx) * .8; }
+        if (b.y < b.r + 70) { b.y = b.r + 70; b.vy = Math.abs(b.vy) * .8; }
+        if (b.y > H - b.r) { b.y = H - b.r; b.vy = -Math.abs(b.vy) * .8; }
+      }
+      // simple circle collisions
+      for (let j = i + 1; j < bodies.length; j++) {
+        const o = bodies[j], dx = o.x - b.x, dy = o.y - b.y, d = Math.hypot(dx, dy), min = b.r + o.r;
+        if (d > 0 && d < min) {
+          const nx = dx / d, ny = dy / d, push = (min - d) / 2;
+          if (!b.drag) { b.x -= nx * push; b.y -= ny * push; }
+          if (!o.drag) { o.x += nx * push; o.y += ny * push; }
+          const rv = (o.vx - b.vx) * nx + (o.vy - b.vy) * ny;
+          if (rv < 0) { const imp = -rv * .9; if (!b.drag) { b.vx -= imp * nx; b.vy -= imp * ny; } if (!o.drag) { o.vx += imp * nx; o.vy += imp * ny; } }
+        }
+      }
+      const bob = reduce ? 0 : Math.sin((t + i * 40) / 60) * 5;
+      b.el.style.transform = `translate(${b.x - b.r}px, ${b.y - b.r + (b.drag ? 0 : bob)}px) rotate(${b.rot}deg)`;
+    });
+    requestAnimationFrame(step);
+  };
+  step();
+
+  /* ===================== playground engine ===================== */
+  const DIETS = [
+    { id: 'none', label: 'No diet', icon: null },
+    { id: 'vegetarian', label: 'Vegetarian', icon: 'vegetarian', auto: ['meat', 'poultry', 'pork', 'fish', 'shellfish'] },
+    { id: 'vegan', label: 'Vegan', icon: 'vegan', auto: ['meat', 'poultry', 'pork', 'fish', 'shellfish', 'dairy', 'egg'] },
+    { id: 'pescatarian', label: 'Pescatarian', icon: 'pescatarian', auto: ['meat', 'poultry', 'pork'] },
+    { id: 'keto', label: 'Keto', icon: 'keto', auto: ['carb'] },
+    { id: 'gluten_free', label: 'Gluten free', icon: 'gluten_free', auto: ['gluten'] },
+  ];
+  const AUTO_LABEL = { meat: 'red meat', poultry: 'poultry', pork: 'pork', fish: 'fish', shellfish: 'shellfish', dairy: 'dairy', egg: 'eggs', carb: 'bread, pasta, rice and sugar', gluten: 'gluten' };
+  const AVOIDS = [
+    ['peanuts', 'Peanuts', 'peanuts'], ['treenuts', 'Tree nuts', 'tree_nuts'], ['dairy', 'Dairy', 'dairy'], ['gluten', 'Gluten', 'gluten'],
+    ['shellfish', 'Shellfish', 'shellfish'], ['fish', 'Fish', 'fish'], ['soy', 'Soy', 'soy'], ['onion', 'Onion', 'onion'],
+    ['cilantro', 'Cilantro', 'cilantro'], ['olives', 'Olives', 'olives'],
+  ];
+  // Sample menu. mods: tag -> [verb, what]
+  const MENU = [
+    ['Starters', [
+      ['Heirloom Tomato Salad', 14, 'Burrata, basil, olive oil, toasted pine nuts', ['dairy', 'treenuts'], { dairy: ['Omit', 'burrata'], treenuts: ['Omit', 'pine nuts'] }],
+      ['Crispy Calamari', 16, 'Lemon aioli, fried capers', ['shellfish', 'gluten', 'egg', 'carb'], {}],
+      ['Tuna Crudo', 19, 'Avocado, ponzu, chili, cilantro', ['fish', 'soy', 'cilantro'], { soy: ['Substitute', 'citrus dressing for ponzu'], cilantro: ['Omit', 'cilantro'] }],
+      ['Edamame', 8, 'Sea salt, togarashi', ['soy'], {}],
+      ['Hummus & Warm Pita', 12, 'Chickpeas, tahini, garlic, olive oil', ['gluten', 'carb'], { gluten: ['Substitute', 'cucumber for pita'], carb: ['Substitute', 'cucumber for pita'] }],
+    ]],
+    ['Mains', [
+      ['Wild Mushroom Risotto', 26, 'Parmesan, truffle, thyme', ['dairy', 'carb'], { dairy: ['Omit', 'parmesan'] }],
+      ['Grilled Salmon', 32, 'Lemon butter, asparagus, olive tapenade', ['fish', 'dairy', 'olives'], { dairy: ['Substitute', 'olive oil for lemon butter'], olives: ['Omit', 'tapenade'] }],
+      ['Steak Frites', 38, 'Herb butter, hand-cut fries', ['meat', 'dairy', 'carb'], { dairy: ['Omit', 'herb butter'], carb: ['Substitute', 'side salad for fries'] }],
+      ['Chicken Pad Thai', 24, 'Peanuts, egg, tamarind, fish sauce, cilantro', ['poultry', 'peanuts', 'egg', 'fish', 'cilantro', 'carb', 'soy'], { peanuts: ['Omit', 'peanuts'], cilantro: ['Omit', 'cilantro'], egg: ['Omit', 'egg'] }],
+      ['Plant-Based Burger', 22, 'Vegan patty, brioche, cheddar, pickled onion, fries', ['gluten', 'dairy', 'onion', 'carb', 'soy'], { gluten: ['Substitute', 'lettuce wrap for brioche'], carb: ['Substitute', ['lettuce wrap for brioche', 'side salad for fries']], dairy: ['Omit', 'cheddar'], onion: ['Omit', 'pickled onion'] }],
+      ['Margherita Pizza', 20, 'San Marzano tomato, mozzarella, basil', ['gluten', 'dairy', 'carb'], { dairy: ['Substitute', 'cashew mozzarella'] }],
+      ['Lobster Roll', 34, 'Brioche, lemon mayo, chives', ['shellfish', 'gluten', 'egg', 'dairy', 'carb'], { gluten: ['Substitute', 'lettuce cup for brioche'], carb: ['Substitute', 'lettuce cup for brioche'], dairy: ['Omit', 'butter on the roll'] }],
+    ]],
+    ['Sweets', [
+      ['Flourless Chocolate Torte', 12, 'Dark chocolate, whipped cream', ['dairy', 'egg', 'carb'], { dairy: ['Substitute', 'coconut cream'] }],
+      ['Pistachio Gelato', 9, 'Sicilian pistachio, sea salt', ['dairy', 'treenuts', 'carb'], {}],
+      ['Seasonal Fruit Sorbet', 8, 'Ask your server for today’s flavors', ['carb'], {}],
+    ]],
+  ];
+  const state = { diet: 'none', avoid: new Set() };
+  const dietsEl = document.getElementById('diets'), avoidsEl = document.getElementById('avoids');
+  dietsEl.innerHTML = DIETS.map((d) => `<button class="tog diet" data-d="${d.id}" aria-pressed="${d.id === 'none'}">${d.icon ? `<img src="${I(d.icon + '_filled')}" alt="">` : ''}${d.label}</button>`).join('');
+  avoidsEl.innerHTML = AVOIDS.map(([id, l, ic]) => `<button class="tog" data-a="${id}" aria-pressed="false"><img src="${I(ic + '_filled')}" alt="">${l}</button>`).join('');
+
+  const list = document.getElementById('list');
+  let total = 0;
+  list.innerHTML = MENU.map(([cat, dishes], ci) => `<h4 class="cat" data-c="${ci}">${cat}</h4>` + dishes.map(([n, p, ing], di) => { total++; return `<div class="dish" data-c="${ci}" data-k="${ci}-${di}"><div><div class="row"><span class="nm">${n}</span><span class="pr">$${p}.00</span></div><div class="ing">${ing}</div><div class="tw"></div></div></div>`; }).join('')).join('') + '<div class="empty-state" id="empty">Nothing on this menu fits. Goldi would let the kitchen know.</div>';
+  document.getElementById('total').textContent = total;
+
+  const fitEl = document.getElementById('fit'), modsEl = document.getElementById('mods'), profEl = document.getElementById('profile'), autoEl = document.getElementById('auto');
+  let shownFit = total;
+  const animateNum = (el, from, to) => { const t0 = performance.now(); const f = (t) => { const k = Math.min(1, (t - t0) / 450); el.textContent = Math.round(from + (to - from) * k); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+
+  // one line per verb, items comma separated and listed once: "Omit: burrata, pine nuts"
+  const groupNotes = (mods) => { const g = new Map(); mods.forEach(([v, w]) => { const items = g.get(v) || []; [].concat(w).forEach((x) => { if (!items.includes(x)) items.push(x); }); g.set(v, items); }); return [...g]; };
+  function render() {
+    const diet = DIETS.find((d) => d.id === state.diet);
+    const blockedSet = new Set([...(diet.auto || []), ...state.avoid]);
+    let fit = 0, mods = 0;
+    const catCount = {};
+    MENU.forEach(([cat, dishes], ci) => dishes.forEach(([n, p, ing, tags, m], di) => {
+      const el = list.querySelector(`[data-k="${ci}-${di}"]`);
+      const hits = tags.filter((t) => blockedSet.has(t));
+      const ok = hits.every((h) => m[h]);
+      const notes = ok ? groupNotes(hits.map((h) => m[h])) : [];
+      const wasGone = el.classList.contains('gone');
+      el.classList.toggle('gone', !ok);
+      const tw = el.querySelector('.tw');
+      const html = ok && notes.length ? `<div class="tell"><b>Tell your server:</b>${notes.map(([v, ws]) => `<div><b style="display:inline">${v}:</b> ${ws.join(', ')}</div>`).join('')}</div>` : '';
+      if (tw.dataset.h !== html) { tw.innerHTML = html; tw.dataset.h = html; }
+      if (ok) { fit++; catCount[ci] = (catCount[ci] || 0) + 1; if (notes.length) mods++; if (wasGone) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } }
+    }));
+    list.querySelectorAll('.cat').forEach((c) => c.classList.toggle('gone', !catCount[c.dataset.c]));
+    document.getElementById('empty').style.display = fit ? 'none' : 'block';
+    animateNum(fitEl, shownFit, fit); shownFit = fit; modsEl.textContent = mods;
+    // profile line, app style: "Vegetarian, no peanuts, tree nuts"
+    const av = AVOIDS.filter(([id]) => state.avoid.has(id)).map(([, l]) => l.toLowerCase());
+    const parts = [];
+    if (diet.id !== 'none') parts.push(diet.label);
+    if (av.length) parts.push('no ' + av.join(', '));
+    profEl.textContent = parts.length ? parts.join(', ').replace(/^./, (c) => c.toUpperCase()) : 'No preferences yet';
+    if (diet.auto) { autoEl.classList.remove('empty'); autoEl.innerHTML = `Because you're ${diet.label.toLowerCase()}, ${[...new Set(diet.auto.map((a) => AUTO_LABEL[a]))].join(', ')} ${diet.auto.length > 1 || /,| and /.test(AUTO_LABEL[diet.auto[0]]) ? 'are' : 'is'} automatically avoided.`; }
+    else { autoEl.classList.add('empty'); autoEl.textContent = 'Pick a diet and Goldi auto-avoids what it rules out.'; }
+  }
+  dietsEl.addEventListener('click', (e) => { const b = e.target.closest('.tog'); if (!b) return; state.diet = b.dataset.d; dietsEl.querySelectorAll('.tog').forEach((x) => x.setAttribute('aria-pressed', x === b)); render(); });
+  avoidsEl.addEventListener('click', (e) => { const b = e.target.closest('.tog'); if (!b) return; const id = b.dataset.a; state.avoid.has(id) ? state.avoid.delete(id) : state.avoid.add(id); b.setAttribute('aria-pressed', state.avoid.has(id)); render(); });
+  render();
+
+  // random guest: shuffle through chips, land on a combo
+  document.getElementById('dice').addEventListener('click', () => {
+    const dBtns = [...dietsEl.querySelectorAll('.tog')], aBtns = [...avoidsEl.querySelectorAll('.tog')];
+    let n = 0; const spins = reduce ? 1 : 12;
+    const tick = () => {
+      dBtns.forEach((b) => b.setAttribute('aria-pressed', false));
+      const d = dBtns[Math.floor(Math.random() * dBtns.length)]; d.setAttribute('aria-pressed', true);
+      aBtns.forEach((b) => b.setAttribute('aria-pressed', false));
+      const pick = aBtns.slice().sort(() => Math.random() - .5).slice(0, 1 + Math.floor(Math.random() * 2));
+      pick.forEach((b) => b.setAttribute('aria-pressed', true));
+      if (++n < spins) setTimeout(tick, 60 + n * 12);
+      else { state.diet = d.dataset.d; state.avoid = new Set(pick.map((b) => b.dataset.a)); render(); }
+    };
+    tick();
+  });
+
+  /* ===================== flip cards ===================== */
+  document.querySelectorAll('.flip').forEach((f) => f.addEventListener('click', () => f.classList.toggle('on')));
+
+  /* ===================== icon confetti ===================== */
+  const cv = document.getElementById('confetti'), cx = cv.getContext('2d');
+  const icons = ['vegan', 'vegetarian', 'keto', 'paleo', 'pescatarian', 'whole_30', 'mediterranean', 'halal', 'gluten_free', 'high_protein'].map((n) => { const im = new Image(); im.src = I(n + '_filled'); return im; });
+  let parts = [];
+  const size = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; };
+  size(); addEventListener('resize', size);
+  const burst = (x, y) => {
+    for (let i = 0; i < 70; i++) {
+      const a = -Math.PI / 2 + (Math.random() - .5) * 2.2, v = 9 + Math.random() * 12;
+      parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6, vr: (Math.random() - .5) * .3, s: 26 + Math.random() * 22, im: icons[i % icons.length], life: 0 });
+    }
+    if (parts.length === 70) requestAnimationFrame(draw);
+  };
+  const draw = () => {
+    cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    parts.forEach((p) => {
+      p.vy += .45; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+      if (!p.im.complete || !p.im.naturalWidth) return;
+      const k = p.s / Math.max(p.im.naturalWidth, p.im.naturalHeight);
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.globalAlpha = Math.max(0, 1 - p.life / 140);
+      cx.drawImage(p.im, -p.im.naturalWidth * k / 2, -p.im.naturalHeight * k / 2, p.im.naturalWidth * k, p.im.naturalHeight * k);
+      cx.restore();
+    });
+    parts = parts.filter((p) => p.y < innerHeight + 80 && p.life < 140);
+    if (parts.length) requestAnimationFrame(draw); else cx.clearRect(0, 0, innerWidth, innerHeight);
+  };
+  document.getElementById('party').addEventListener('click', (e) => { const r = e.currentTarget.getBoundingClientRect(); burst(r.left + r.width / 2, r.top); });
+})();
+</script>
+</body>
+</html>

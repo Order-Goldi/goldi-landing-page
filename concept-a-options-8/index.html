@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldi · Round 8 · Try it yourself and heroes</title>
+<link rel="icon" href="../assets/brand/goldi-logo.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&display=swap">
+<link rel="stylesheet" href="../shared/goldi.css">
+<style>
+  /* Review page, round 8: Try it yourself four ways, and HE-3 on photos with people clearly at the table. Local only. */
+  body { background: var(--cream); color: var(--black); overflow-x: clip; }
+  .wrap { width: min(1240px, 92vw); margin: 0 auto; }
+  h1, h2, h3, h4, p { margin: 0; }
+  .label { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a857a; }
+  [id] { scroll-margin-top: 76px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; cursor: pointer; text-decoration: none; font: 700 16px/1 'Visuelt Pro', sans-serif; padding: 17px 26px; border-radius: 999px; white-space: nowrap; transition: transform .25s var(--ease-spring), box-shadow .25s; }
+  .btn:hover { transform: translateY(-2px) scale(1.03); }
+  .btn.primary { background: var(--orange); color: #fff; box-shadow: 0 10px 24px -10px rgba(254,129,84,.9); }
+  .btn.dark { background: var(--black); color: #fff; }
+  .btn.light { background: var(--cream); color: var(--black); }
+  .btn.ghost { box-shadow: inset 0 0 0 2px currentColor; }
+  .btn.small { padding: 12px 20px; font-size: 14px; }
+  .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+  /* ---------- review chrome ---------- */
+  .rv { position: sticky; top: 0; z-index: 90; background: rgba(248,245,235,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(19,19,19,.08); }
+  .rv .wrap { height: 76px; display: flex; align-items: center; gap: 22px; }
+  .rv .g-logo { font-size: 28px; }
+  .rv .ttl { font-weight: 700; font-size: 14px; background: var(--black); color: var(--yellow); padding: 7px 12px; border-radius: 9px; white-space: nowrap; }
+  .rv nav { display: flex; gap: 4px; margin-left: auto; }
+  .rv nav a { text-decoration: none; font-weight: 700; font-size: 14px; padding: 9px 11px; border-radius: 999px; white-space: nowrap; }
+  .rv nav a:hover { background: rgba(19,19,19,.07); }
+  .rv nav span { width: 1px; background: rgba(19,19,19,.16); margin: 4px 8px; }
+  .rv .back { font-size: 14px; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--black); white-space: nowrap; }
+  .intro { padding: 70px 0 60px; }
+  .intro h1 { font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: .95; letter-spacing: -.045em; margin: 0 0 18px; }
+  .intro p { font-size: 19px; line-height: 1.5; color: #555; max-width: 40em; }
+  .grp { padding: 100px 0 40px; }
+  .grp .hint { font-size: 19px; color: #555; margin-top: 14px; }
+  .grp h2 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -.04em; }
+  .ib { background: var(--black); color: #fff; position: relative; z-index: 5; }
+  .ib .wrap { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 12px 0; flex-wrap: wrap; }
+  .ib-id { font-weight: 700; font-size: 14px; color: var(--black); background: var(--yellow); padding: 6px 11px; border-radius: 8px; }
+  .ib b { font-size: 17px; }
+  .ib .what { color: #c9c4b6; font-size: 15px; line-height: 1.4; flex: 1 1 380px; }
+  .outro { padding: 110px 0 140px; text-align: center; }
+  .outro h2 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); letter-spacing: -.04em; line-height: 1; margin: 0 0 16px; }
+  .outro p { font-size: 19px; color: #555; max-width: 36em; margin: 0 auto; line-height: 1.5; }
+  @media (max-width: 1000px) { .rv .ttl { display: none; } }
+  @media (max-width: 760px) { .rv nav { overflow-x: auto; margin-left: 0; scrollbar-width: none; } .rv .back { display: none; } .rv .wrap { gap: 12px; } .intro { padding: 44px 0 40px; } .grp { padding: 70px 0 30px; } }
+
+  .navx { position: relative; z-index: 20; width: 100%; }
+  .navx .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .navx .g-logo { font-size: 30px; }
+  .navx ul { display: flex; gap: 34px; list-style: none; margin: 0; padding: 0; font-weight: 500; font-size: 15px; }
+  @media (max-width: 900px) { .navx ul { display: none; } }
+
+  .hx { position: relative; overflow: hidden; height: max(640px, calc(100vh - 76px)); display: flex; flex-direction: column; isolation: isolate; }
+  .hx h1 { font-weight: 700; letter-spacing: -.045em; line-height: .95; }
+  @media (max-width: 1240px) { .rv .ttl { display: none; } .rv nav a { padding: 9px 7px; font-size: 13px; } }
+
+  /* ====================================================================
+     HE-3 · One table, with the people at it
+     ==================================================================== */
+  .he3 { color: var(--cream); background: var(--bgc, #1d120b); container-type: size; }
+  .he3 .navx { width: 100%; }
+  .tbl { position: absolute; z-index: -1; left: 50%; top: -2cqh; width: var(--w, max(103cqw, 166cqh)); aspect-ratio: var(--ar, 3 / 2); transform: translate(calc(-50% + var(--sx, 0px) + var(--mx, 0px)), calc(var(--sy, 0px) + var(--my, 0px))); transition: transform .5s ease-out; }
+  .tbl > img { width: 100%; height: 100%; object-fit: cover; }
+  .he3::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(20,10,4,.92) 0%, rgba(20,10,4,.78) 30%, rgba(20,10,4,.12) 58%, transparent 70%), linear-gradient(rgba(20,10,4,.75), transparent 22%); }
+  .he3 .txt { position: relative; z-index: 3; margin-top: auto; padding-bottom: 7vh; pointer-events: none; }
+  .he3 .txt a { pointer-events: auto; }
+  .he3 h1 { font-size: min(7vw, 14vh); }
+  .he3 h1 span { color: var(--yellow); }
+  .he3 .lede { font-size: 19px; line-height: 1.5; color: #e4dccd; max-width: 27em; margin: 2.6vh 0 3vh; }
+  .pin { all: unset; cursor: pointer; position: absolute; z-index: 2; left: var(--x); top: var(--y); width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(255,255,255,.35), 0 8px 20px rgba(0,0,0,.5); transition: background .3s, scale .4s var(--ease-spring); }
+  .pin::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #fff; animation: ping 2.6s ease-out infinite; animation-delay: var(--dl, 0s); }
+  @keyframes ping { to { transform: scale(3.1); opacity: 0; } }
+  .pin .card { position: absolute; left: 50%; bottom: 40px; translate: calc(-50% + var(--dx, 0px)) 0; width: max-content; background: #fff; color: var(--black); border-radius: 18px; padding: 9px 16px 9px 10px; font-size: 15px; line-height: 1.35; white-space: nowrap; box-shadow: 0 18px 34px -14px rgba(0,0,0,.75); transition: border-radius .3s; }
+  .pin .who { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .pin .who img { width: 26px; height: 26px; object-fit: contain; }
+  .pin .note { display: grid; width: 0; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease-out); }
+  .pin .note > div { overflow: hidden; min-height: 0; padding-left: 4px; }
+  .pin .note p { border-top: 1px solid #ECE6D4; margin-top: 8px; padding-top: 7px; font-size: 14px; }
+  .pin .note b { color: #C9501F; }
+  .pin.on { background: var(--yellow); scale: 1.12; z-index: 4; }
+  .pin.on .note { width: auto; grid-template-rows: 1fr; }
+  .pin.on .card { animation: cardpop .45s var(--ease-spring); }
+  @keyframes cardpop { from { scale: .82; } }
+  .pin.dn .card { bottom: auto; top: 40px; }
+  .flip .tbl > img { transform: scaleX(-1); }
+  .fade .tbl > img { -webkit-mask: linear-gradient(90deg, transparent, #000 16%); mask: linear-gradient(90deg, transparent, #000 16%); }
+  @media (max-width: 760px) { /* same phone layout as HE-3: photo on top, words below */
+    .he3 { height: max(700px, calc(100svh - 76px)); }
+    .he3::before { background: linear-gradient(rgba(20,10,4,.7), transparent 20%, transparent 36%, rgba(20,10,4,.93) 60%, var(--bgc, #1d120b) 72%); }
+    .he3 .tbl { left: 50%; top: 0; width: var(--mw, 128cqh); transform: translate(calc(var(--fx, 65%) * -1), var(--fy, 0px)); }
+    .he3 .tbl > img { -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
+    .he3 h1 { font-size: 3.3rem; } .he3 .lede { font-size: 17px; margin: 14px 0 20px; } .he3 .txt { padding-bottom: 30px; } .he3 .btn { padding: 15px 20px; }
+    .pin:not(.on) .card { display: none; }
+  }
+
+  @media (min-width: 761px) and (max-width: 1240px) { .he3 .lede { max-width: 21em; } }
+  .tbl.dots { z-index: 1; pointer-events: none; } .dots .pin { pointer-events: auto; }
+  /* ====================================================================
+     Try it yourself, four ways
+     ==================================================================== */
+  .tog { display: inline-flex; align-items: center; gap: 9px; font: 500 15px/1 'Visuelt Pro', sans-serif; padding: 8px 16px 8px 8px; border-radius: 999px; border: 0; background: var(--cream); color: var(--black); cursor: pointer; transition: transform .3s var(--ease-spring), background .2s, color .2s, box-shadow .3s; }
+  .tog.noimg { padding: 15px 18px; }
+  .tog img { width: 28px; height: 28px; object-fit: contain; transition: transform .4s var(--ease-spring); }
+  .tog:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -12px rgba(40,30,0,.45); }
+  .tog[aria-pressed="true"] { background: var(--black); color: #fff; font-weight: 700; }
+  .tog[aria-pressed="true"] img { transform: rotate(-10deg) scale(1.12); }
+  .tog.diet[aria-pressed="true"] { background: var(--orange); box-shadow: 0 10px 22px -10px rgba(254,129,84,.9); }
+  /* the in-phone app: same markup and styles as C3, mirroring the real guest menu */
+  .app { position: absolute; left: 0; right: 0; top: 4.87%; bottom: 1.77%; display: flex; flex-direction: column; font-family: 'Visuelt Pro', sans-serif; color: #131313; background: var(--app-cream); font-size: calc(var(--pw) * .041); }
+  .app header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; padding: 3% 5%; border-bottom: 2px solid #F0C56A; }
+  .app header .g-logo { font-size: 1.15em; }
+  .app header .rest { white-space: nowrap; font-weight: 500; font-size: .92em; line-height: 1.2; }
+  .app header .x { width: 1.2em; }
+  .app .mine { text-align: center; padding: 3.2% 6% 2.4%; }
+  .app .mine b { display: block; font-size: 1.05em; margin-bottom: .45em; }
+  .app .mine .prof { font-weight: 500; font-size: .9em; display: inline-flex; align-items: center; gap: .5em; }
+  .app .mine .prof i { width: 1.6em; height: 1.6em; border-radius: 50%; background: #ECE6D4; display: inline-grid; place-items: center; font-style: normal; font-size: .8em; }
+  .app .list { flex: 1; overflow-y: auto; padding: 0 5% 18%; scrollbar-width: none; scroll-behavior: smooth; }
+  .app .list::-webkit-scrollbar { display: none; }
+  .cat { color: var(--orange); font-size: 1.3em; margin: 1em 0 .2em; }
+  .cat.gone { display: none; }
+  .dish { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .45s var(--ease-out), opacity .35s, transform .45s var(--ease-out); }
+  .dish > div { overflow: hidden; }
+  .dish .row { display: flex; justify-content: space-between; gap: 10px; padding: .85em 0 .2em; border-top: 1px solid #E6E0CF; }
+  .dish:first-of-type .row { border-top: 0; }
+  .dish .nm, .dish .pr { font-size: 1.02em; }
+  .dish .ing { font-size: .86em; color: #555; line-height: 1.35; padding-bottom: .8em; }
+  .dish.gone { grid-template-rows: 0fr; opacity: 0; transform: translateX(-20px); }
+  .dish.flash .nm { animation: flash 1s ease; }
+  @keyframes flash { 0%, 100% { background: transparent; } 30% { background: #FFE6A3; } }
+  .tell { border: 1.5px solid #CFC9B8; border-radius: 12px; padding: .6em .8em; margin: 0 0 .9em; font-size: .86em; position: relative; background: #fff; animation: pop .45s var(--ease-spring); }
+  .tell::before { content: ''; position: absolute; top: -7px; left: 22px; width: 12px; height: 12px; background: #fff; border-left: 1.5px solid #CFC9B8; border-top: 1.5px solid #CFC9B8; transform: rotate(45deg); }
+  .tell b { display: block; font-size: .95em; margin-bottom: .2em; }
+  @keyframes pop { from { transform: scale(.85); opacity: 0; } }
+  .app .savebar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: 3% 5%; background: var(--app-cream); border-top: 1px solid #E6E0CF; }
+  .app .savebar b { display: block; font-size: .95em; }
+  .app .savebar small { color: #888; font-size: .75em; }
+  .app .savebar span.s { background: var(--orange); color: #fff; font-weight: 700; padding: .7em 1.2em; border-radius: 999px; font-size: .9em; }
+  .app .empty-state { text-align: center; color: #777; padding: 2em 1em; display: none; }
+
+  @media (max-width: 1240px) { .rv nav { min-width: 0; overflow-x: auto; scrollbar-width: none; } }
+  /* ---------- the same phone in all four ---------- */
+  .ty { position: relative; overflow: hidden; min-height: max(640px, calc(100vh - 134px)); display: grid; align-items: center; } .ty h2 { font-size: clamp(2.7rem, 5vw, 4.7rem); line-height: .96; letter-spacing: -.045em; } .ty h2 + p { font-size: 19px; line-height: 1.45; margin-top: 18px; max-width: 22em; }
+  .ty .phone { --pw: clamp(236px, calc((100vh - 206px) / 2.25), 296px); }
+
+  /* ---------- TY-1 · Stickers ---------- */
+  .ty1 { background: var(--yellow); } .ty1 .wrap { position: relative; height: max(640px, calc(100vh - 134px)); } .ty1 h2 { position: absolute; left: 0; top: 8%; } .ty1 h2 + p { position: absolute; left: 0; top: calc(8% + 2em * .96 + clamp(5.4rem, 10vw, 9.2rem) * .8); width: 17.5em; max-width: 30%; margin: 0; }
+  .ty1 .phone { position: absolute; left: calc(50% - var(--pw) / 2); top: 50%; translate: 0 -50%; }
+  .ty1 .cnt { position: absolute; right: 0; bottom: 7%; display: flex; align-items: flex-end; gap: 14px; font-size: 19px; line-height: 1.25; font-weight: 500; } .ty1 .cnt b { font-size: clamp(5rem, 9vw, 8.4rem); line-height: .74; letter-spacing: -.06em; min-width: 1.1em; text-align: right; } .ty1 .cnt button { all: unset; cursor: pointer; font-weight: 700; font-size: 15px; border-bottom: 2px solid; margin-top: 8px; display: inline-block; } .ty1 .cnt button:focus-visible { outline: 3px solid var(--black); outline-offset: 4px; }
+  .stk { --s: clamp(60px, min(6.4vw, 10.2vh), 92px); position: absolute; left: var(--x); top: var(--y); width: calc(var(--s) * 1.24); padding: 0; border: 0; background: none; font: 700 14px/1 'Visuelt Pro', sans-serif; color: var(--black); display: grid; justify-items: center; gap: 9px; cursor: grab; z-index: 3; touch-action: manipulation; transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--r)) scale(var(--k, 1)); transition: transform .55s var(--ease-spring); user-select: none; -webkit-user-select: none; }
+  .stk img { width: var(--s); height: var(--s); object-fit: contain; pointer-events: none; filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 2px 2px rgba(80,50,0,.34)); transition: filter .3s; }
+  .stk span { background: #fff; padding: 6px 10px 5px; border-radius: 999px; box-shadow: 0 2px 3px rgba(80,50,0,.22); white-space: nowrap; transition: opacity .2s; } .stk.d span { background: var(--orange); color: #fff; }
+  .stk:hover { --k: 1.08; } .stk.drag { cursor: grabbing; z-index: 9; transition: none; --k: 1.16; } .stk.drag img { filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 18px 12px rgba(80,50,0,.32)); }
+  .stk.on { --k: .68; z-index: 6; } .stk.on:hover { --k: .76; } .stk.on span { opacity: 0; } .stk.slap { animation: slap .34s ease-in; } @keyframes slap { 0% { scale: 1.5; } 70% { scale: .92; } 100% { scale: 1; } }
+  .ty1 .phone.jolt { animation: jolt .3s .16s ease-out; } @keyframes jolt { 30% { transform: translateY(5px) rotate(.8deg); } 65% { transform: translateY(-2px) rotate(-.4deg); } }
+  @media (max-width: 860px) { .ty1 .wrap { height: auto; padding: 48px 0 56px; display: flex; flex-direction: column; align-items: center; } .ty1 h2, .ty1 h2 + p, .ty1 .phone, .ty1 .cnt { position: static; translate: none; max-width: none; } .ty1 h2, .ty1 h2 + p { align-self: flex-start; } .ty1 h2 + p { width: auto; margin: 14px 0 30px; } .ty1 .phone { --pw: 236px; position: relative; left: 0; top: 0; } .ty1 .stks { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 12px; margin: 34px 0 30px; } .stk { --s: 58px; position: relative; left: auto; top: auto; font-size: 12.5px; width: auto; min-width: 74px; } }
+
+  /* ---------- TY-2 · Finish the sentence ---------- */
+  .ty2 { background: var(--cream); } .ty2 .wrap { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; padding: 40px 0; }
+  .ty2 .say { font-size: clamp(2.8rem, 6.7vw, 6.5rem); font-weight: 700; line-height: 1.06; letter-spacing: -.05em; margin: 0; } .ty2 .say > span { display: block; white-space: nowrap; }
+  .bl { all: unset; cursor: pointer; color: var(--orange); position: relative; display: inline-block; min-width: .6em; } .bl::before { content: ''; position: absolute; left: 0; right: 0; bottom: .02em; height: .075em; border-radius: 9px; background: var(--yellow); transition: height .25s var(--ease-out); z-index: -1; } .ty2 .wrap { isolation: isolate; } .bl:hover::before, .bl[aria-expanded="true"]::before { height: .34em; } .bl:focus-visible { outline: 3px solid var(--black); outline-offset: 2px; border-radius: 8px; }
+  .bl.ty-ing::after { content: ''; position: absolute; right: -.09em; top: .16em; bottom: .12em; width: .05em; background: var(--black); animation: blink .7s steps(2) infinite; } @keyframes blink { 50% { opacity: 0; } }
+  .ty2 .so { font-size: 21px; line-height: 1.45; color: #444; margin: 30px 0 0; max-width: 25em; } .ty2 .so b { color: var(--black); font-size: 1.2em; } .ty2 .tip { display: inline-block; font-size: 15px; font-weight: 700; color: #8a857a; margin-top: 14px; }
+  .ty2 .side { position: relative; padding: 0 60px 0 30px; } .ty2 .side::before { content: ''; position: absolute; left: 50%; top: 50%; width: 134%; aspect-ratio: 1; translate: -52% -50%; border-radius: 50%; background: var(--pink); } .ty2 .phone { transform: rotate(3deg); }
+  .pick { position: absolute; z-index: 30; background: #fff; border-radius: 24px; padding: 14px; width: min(430px, 100%); display: flex; flex-wrap: wrap; gap: 8px; box-shadow: 0 30px 60px -24px rgba(60,40,0,.5), 0 0 0 1px rgba(60,40,0,.07); animation: pop .3s var(--ease-spring); transform-origin: 40px 0; } .pick[hidden] { display: none; }
+  @media (max-width: 900px) { .ty2 .wrap { grid-template-columns: 1fr; padding: 48px 0 60px; } .ty2 .say { font-size: min(13vw, 5.4rem); } .ty2 .side { justify-self: center; padding: 20px 0 0; } .ty2 .phone { --pw: 250px; } .ty2 .so { font-size: 18px; } }
+
+  /* ---------- TY-3 · Put the red pen down ---------- */
+  .ty3 { background: var(--green); color: var(--cream); --pen: #D63A22; } .ty3 .wrap { padding: 24px 0 30px; } .ty3-h { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 20px; } .ty3-h h2 { white-space: nowrap; font-size: clamp(2.7rem, 4.6vw, 4.2rem); } .ty3-h p { margin: 0 0 4px !important; font-size: 18px !important; opacity: .86; max-width: 25em; }
+  .ty3-b { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(30px, 5vw, 84px); align-items: center; } .ty3 .phone { --pw: clamp(230px, calc((100vh - 330px) / 2.25), 270px); transform: rotate(2deg); margin-right: 26px; }
+  .pm { position: relative; background: linear-gradient(90deg, rgba(120,90,40,0) 49.6%, rgba(120,90,40,.13) 50%, rgba(255,255,255,.5) 50.3%, rgba(255,255,255,0) 54%), #FBF7EC; color: #2a2622; padding: 18px 34px 16px; rotate: -1.2deg; box-shadow: 0 1px 0 #fff inset, 0 40px 60px -34px rgba(0,0,0,.7), 0 6px 14px -6px rgba(0,0,0,.35); cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M2 38l4-11 7 7z' fill='%23f3e2c8'/%3E%3Cpath d='M2 38l1.500-4.200 2.700 2.700z' fill='%23D63A22'/%3E%3Cpath d='M6 27L28 5l7 7-22 22z' fill='%23D63A22'/%3E%3Cpath d='M28 5l3-3a3 3 0 0 1 4 0l3 3a3 3 0 0 1 0 4l-3 3z' fill='%23131313'/%3E%3C/svg%3E") 2 38, pointer; }
+  .pm-t { text-align: center; font-weight: 700; font-size: 23px; letter-spacing: -.02em; } .pm-q { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 4px; font-size: 14px; margin-top: 4px; } .pm-q > span { font-weight: 700; margin-right: 6px; }
+  .pm-q button { all: unset; position: relative; cursor: inherit; padding: 5px 9px; font-weight: 500; } .pm-q button:hover { color: var(--pen); } .pm-q button:focus-visible { outline: 2px solid var(--pen); border-radius: 6px; }
+  .pm-m { columns: 2; column-gap: 52px; margin-top: 9px; border-top: 1.5px solid #2a2622; padding-top: 10px; } .pm-c { break-inside: avoid; } .pm-c h4 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 3px; } .pm-c + .pm-c { margin-top: 6px; }
+  .pd { position: relative; padding-bottom: 1px; } .pd .l { position: relative; display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; line-height: 1.2; } .pd .g { position: relative; font-size: 12.5px; line-height: 1.25; color: #6d665b; width: fit-content; max-width: 100%; } .pd .n { min-height: 14px; }
+  .pd .n span { display: inline-block; font: 400 18.5px/.86 'Covered By Your Grace', 'Bradley Hand', cursive; color: var(--pen); rotate: -1deg; transform-origin: 0 50%; padding: 0 4px 0 2px; animation: wipe .5s linear calc(var(--i, 0) * 70ms + .2s) both; } @keyframes wipe { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -4% -20% 0); } }
+  .pm svg.mk { position: absolute; overflow: visible; pointer-events: none; fill: none; stroke: var(--pen); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; mix-blend-mode: multiply; } .pm svg.mk path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ink .34s ease-out calc(var(--i, 0) * 70ms) forwards; } @keyframes ink { to { stroke-dashoffset: 0; } }
+  .pm .sry { position: absolute; right: 30px; bottom: 14px; font: 400 31px/1 'Covered By Your Grace', 'Bradley Hand', cursive; color: var(--pen); rotate: -7deg; opacity: 0; } .pm .sry.on { opacity: 1; animation: wipe .7s linear 1s both; }
+  .ty3 .cap { text-align: center; margin: 0 26px 14px 0; font-weight: 700; font-size: 17px; } .ty3 .cap b { color: var(--yellow); }
+  @media (max-width: 1000px) { .ty3-h { display: block; } .ty3-h h2 { white-space: normal; } .ty3-h p { margin-top: 14px !important; } } @media (max-width: 860px) { .ty3-b { grid-template-columns: 1fr; justify-items: center; } .ty3 .phone, .ty3 .cap { margin-right: 0; } } @media (max-width: 600px) { .pm { padding: 22px 18px 44px; margin: 0 -6px; } .pm-m { columns: 1; } .pm { background: #FBF7EC; } .pm-q { justify-content: flex-start; } .pm .sry { right: 18px; } }
+
+  /* ---------- TY-4 · Spin up a guest ---------- */
+  .ty4 { background: var(--pink); } .ty4 .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(70px, 9vw, 150px); align-items: center; padding: 34px 0; } .ty4 .phone { transform: rotate(2deg); margin-right: 30px; }
+  .ty4 h2 + p { max-width: none; }
+  .slot { position: relative; margin-top: 30px; max-width: 610px; background: linear-gradient(#FF9A73, #FE8154 30%, #ee6c3d); border-radius: 40px 40px 26px 26px; padding: 20px 24px 24px; box-shadow: inset 0 3px 0 rgba(255,255,255,.45), inset 0 -9px 0 rgba(130,40,10,.24), 0 44px 60px -34px rgba(130,20,70,.6), 0 14px 0 -4px #c9532b; }
+  .slot-s { display: flex; justify-content: center; align-items: center; gap: 12px; color: #fff; font-weight: 700; font-size: 17px; margin-bottom: 15px; } .slot-s i { width: 9px; height: 9px; border-radius: 50%; background: #FFE7B0; box-shadow: 0 0 0 2px rgba(130,40,10,.25); } .slot.run .slot-s i, .slot.win .slot-s i { animation: bulb .32s steps(2) infinite; } .slot-s i:nth-child(even) { animation-delay: .16s !important; } .slot.win .slot-s i { animation-iteration-count: 5; } @keyframes bulb { 50% { background: var(--yellow); box-shadow: 0 0 14px 4px #FFE08A; } }
+  .reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: #1b1413; border-radius: 22px; padding: 12px; box-shadow: inset 0 6px 14px #000; } .reel { all: unset; --h: clamp(132px, 21vh, 184px); position: relative; height: var(--h); border-radius: 12px; overflow: hidden; background: var(--cream); cursor: pointer; } .reel:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .reel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(40,20,0,.5), rgba(40,20,0,0) 26%, rgba(255,255,255,.22) 48%, rgba(40,20,0,0) 74%, rgba(40,20,0,.5)); } .strip { will-change: transform; } .strip.sp { filter: blur(2.2px); }
+  .rit { height: var(--h); display: grid; place-content: center; justify-items: center; gap: 10px; font-weight: 700; font-size: clamp(14px, 1.35vw, 18px); text-align: center; color: var(--black); } .rit img { width: calc(var(--h) * .46); height: calc(var(--h) * .46); object-fit: contain; } .rit .big { font-size: calc(var(--h) * .36); line-height: 1; }
+  .slot-o { margin-top: 14px; background: #FFFDF6; border-radius: 6px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 16px; line-height: 1.35; font-weight: 500; min-height: 74px; box-shadow: inset 0 5px 8px -5px rgba(60,20,0,.5); } .slot-o b { font-size: 44px; letter-spacing: -.05em; line-height: .8; color: var(--orange); white-space: nowrap; } .slot-o b small { font-size: 16px; color: #8a857a; letter-spacing: -.01em; }
+  @property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
+  .lever { all: unset; cursor: grab; position: absolute; right: -62px; top: 74px; width: 62px; height: 250px; --p: 0; transition: --p .5s var(--ease-spring); } .lever.dn { --p: 1; transition: --p .2s ease-in; } .lever:hover:not(.dn) { --p: .07; } .lever:focus-visible { outline: 3px solid var(--black); border-radius: 20px; }
+  .lever i { position: absolute; left: 0; top: 118px; width: 26px; height: 54px; border-radius: 0 14px 14px 0; background: linear-gradient(90deg, #7c3318, #d85e31); } .lever u { position: absolute; left: 15px; bottom: 105px; width: 11px; height: 118px; border-radius: 6px; background: linear-gradient(90deg, #9a9a9a, #fff 40%, #7f7f7f); transform-origin: 50% 100%; transform: scaleY(calc(1 - 1.75 * var(--p))); } .lever u::before { content: ''; } .lever s { position: absolute; left: -2px; top: 0; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff3c8, var(--yellow) 42%, #d99400); box-shadow: 0 6px 10px -3px rgba(100,20,40,.5); transform: translateY(calc(207px * var(--p))) scale(calc(1 + .16 * var(--p) * (1 - var(--p)) * 4)); }
+  @media (max-width: 960px) { .ty4 .wrap { grid-template-columns: 1fr; padding: 48px 0 60px; gap: 44px; } .slot { margin-right: 54px; padding: 16px 14px 18px; border-radius: 30px 30px 20px 20px; } .ty4 .phone { justify-self: center; margin: 0; --pw: 250px; } .reels { gap: 6px; padding: 8px; } .reel { --h: 118px; } .lever { right: -56px; top: 44px; scale: .86; transform-origin: 0 50%; } .slot-o { padding: 12px 14px; font-size: 14.5px; } .slot-o b small { display: block; font-size: 13px; margin-top: 8px; } }
+</style>
+</head>
+<body>
+
+<header class="rv">
+  <div class="wrap">
+    <a href="../concept-a-story/" aria-label="Concept A"><span class="g-logo"></span></a>
+    <span class="ttl">Round 8</span>
+    <nav><a href="#ty1">Stickers</a><a href="#ty2">Sentence</a><a href="#ty3">Red pen</a><a href="#ty4">Spin</a><span></span><a href="#he3v">Everyone digging in</a><a href="#he3p">Cheers</a><a href="#he3q">Long table</a><a href="#he3w">Garden supper</a><a href="#he3x">Garden toast</a><a href="#he3y">Brunch</a></nav>
+    <a class="back" href="../concept-a-options-7/">← Round 7</a>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <h1>Try it,<br>four ways.</h1>
+    <p>Four new takes on Try it yourself, all live and all running on the same sample menu as concept A. Below them, <a href="#heroes">six heroes with people at the table</a>.</p>
+  </div>
+</section>
+<div class="ib" id="ty1"><div class="wrap"><span class="ib-id">TY-1</span><b>Stickers</b><span class="what">Drag a sticker onto the phone, or tap it. It slaps on, the phone jolts, the menu rewrites. Pull it off to undo.</span></div></div>
+<section class="ty ty1"><div class="wrap">
+  <h2>Stick on what<br>you skip.</h2><p>Drag a sticker onto the phone, or just tap it. The menu rewrites itself.</p>
+  <div class="phone" data-built="1" aria-label="Sample menu that updates as you choose"></div>
+  <div class="stks"></div>
+  <div class="cnt"><b aria-live="polite">15</b><div>of 15 dishes<br>still work<br><button type="button">Peel them off</button></div></div>
+</div></section>
+
+<div class="ib" id="ty2"><div class="wrap"><span class="ib-id">TY-2</span><b>Finish the sentence</b><span class="what">The headline is the control. It introduces a few guests by itself, until you tap an orange word and take over.</span></div></div>
+<section class="ty ty2"><div class="wrap">
+  <div><h2 class="say"><span>I’m <button type="button" class="bl" aria-expanded="false">vegan</button></span><span><i class="and" style="font-style:normal">and</i> I don’t eat</span><span><button type="button" class="bl" aria-expanded="false">peanuts</button><i class="or" style="font-style:normal"> or</i></span><span><button type="button" class="bl" aria-expanded="false">cilantro</button>.</span></h2>
+  <p class="so" aria-live="polite"></p><span class="tip">Tap an orange word to change it.</span></div>
+  <div class="side"><div class="phone" data-built="1" aria-label="Sample menu that updates as you choose"></div></div>
+  <div class="pick" hidden></div>
+</div></section>
+
+<div class="ib" id="ty3"><div class="wrap"><span class="ib-id">TY-3</span><b>Put the red pen down</b><span class="what">Your red pen again. Mark up a real paper menu and watch it turn into a mess, while the phone next to it stays clean. My pick.</span></div></div>
+<section class="ty ty3"><div class="wrap">
+  <div class="ty3-h"><h2>Put the red pen down.</h2><p>Circle a diet and cross off a food. See what it does to a paper menu, then see it on Goldi.</p></div>
+  <div class="ty3-b"><div class="pm"></div><div><div class="cap" aria-live="polite">On Goldi</div><div class="phone" data-built="1" aria-label="Sample menu that updates as you choose"></div></div></div>
+</div></section>
+
+<div class="ib" id="ty4"><div class="wrap"><span class="ib-id">TY-4</span><b>Spin up a guest</b><span class="what">The Random guest button, grown up. Pull the lever for a new guest, or tap one reel to change just that.</span></div></div>
+<section class="ty ty4"><div class="wrap">
+  <div><h2>Who’s at table 12?</h2><p>Pull the lever. Whoever sits down, the menu’s ready.</p>
+  <div class="slot"><div class="slot-s"><i></i><i></i><i></i><span>Tonight’s guest</span><i></i><i></i><i></i></div><div class="reels"><button type="button" class="reel"></button><button type="button" class="reel"></button><button type="button" class="reel"></button></div><div class="slot-o" aria-live="polite"></div><button type="button" class="lever" aria-label="Pull the lever for a new guest"><i></i><u></u><s></s></button></div></div>
+  <div class="phone" data-built="1" aria-label="Sample menu that updates as you choose"></div>
+</div></section>
+
+<section class="intro" id="heroes">
+  <div class="wrap">
+    <h1>People at<br>the table.</h1>
+    <p>Six heroes, all with people clearly eating together: the two you liked and four new ones. Every note now matches the plate it’s pinned to. If it says omit, it isn’t on the plate. If it says substitute, you can see the swap.</p>
+  </div>
+</section>
+
+<div class="ib" id="he3v"><div class="wrap"><span class="ib-id">HE-3V</span><b>Everyone digging in</b><span class="what">Same table as Cheers, a minute later. Eight people, nobody’s arms in the way, every plate full. My pick.</span></div></div>
+<section class="hx he3" data-pins="V" style="--w:max(108cqw, 168cqh); --sy:-3cqh; --fx:62%; --mw:104cqh;">
+  <div class="tbl"><img src="https://images.pexels.com/photos/3184195/pexels-photo-3184195.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2400" alt="Eight friends eating pasta and sharing salads around a dark wood table, seen from above"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<div class="ib" id="he3p"><div class="wrap"><span class="ib-id">HE-3P</span><b>Cheers</b><span class="what">The one you liked, with the notes rewritten to match the plates.</span></div></div>
+<section class="hx he3" data-pins="P" style="--w:max(112cqw, 172cqh); --sy:-7cqh; --fx:65%; --mw:118cqh; --fy:-12cqh;">
+  <div class="tbl"><img src="https://images.pexels.com/photos/3184183/pexels-photo-3184183.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2400" alt="Friends clinking glasses over plates of pasta and salad on a dark wood table, seen from above"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<div class="ib" id="he3q"><div class="wrap"><span class="ib-id">HE-3Q</span><b>Long table</b><span class="what">The other one you liked, notes rewritten too. Still the most food of any of them.</span></div></div>
+<section class="hx he3" data-pins="Q" style="--ar:1000 / 569; --w:max(108cqw, 190cqh); --fx:69%; --mw:114cqh;">
+  <div class="tbl"><img src="https://images.pexels.com/photos/5638752/pexels-photo-5638752.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2400" alt="Hands reaching for pasta, toasts, salads and potatoes along a candlelit wooden table, seen from above"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<div class="ib" id="he3w"><div class="wrap"><span class="ib-id">HE-3W</span><b>Garden supper</b><span class="what">The same dinner as Long table, from a seat at it instead of from above. You can see who’s eating.</span></div></div>
+<section class="hx he3" data-pins="W" style="--w:max(104cqw, 168cqh); --sy:-2cqh; --fx:49%; --mw:100cqh;">
+  <div class="tbl"><img src="https://images.pexels.com/photos/5638732/pexels-photo-5638732.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2400" alt="A family sharing pasta, tomato toasts, quinoa salad and roast potatoes at a long outdoor table"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<div class="ib" id="he3x"><div class="wrap"><span class="ib-id">HE-3X</span><b>Garden toast</b><span class="what">The only one where you see faces. The food is still there, but the people are the story.</span></div></div>
+<section class="hx he3 fade" data-pins="X" style="--w:max(84cqw, 164cqh); --sx:10cqw; --sy:-4cqh; --bgc:#120d09; --fx:72%; --mw:90cqh;">
+  <div class="tbl"><img src="https://images.pexels.com/photos/5638751/pexels-photo-5638751.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2400" alt="Friends laughing and clinking glasses over a full table outdoors"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<div class="ib" id="he3y"><div class="wrap"><span class="ib-id">HE-3Y</span><b>Brunch</b><span class="what">Daytime, on pale marble. Four plates, two people, and the easiest one to read the notes on.</span></div></div>
+<section class="hx he3 fade" data-pins="Y" style="--w:max(78cqw, 160cqh); --sx:17cqw; --bgc:#1a1410; --fx:43%; --mw:86cqh;">
+  <div class="tbl"><img src="https://images.pexels.com/photos/5711228/pexels-photo-5711228.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2400" alt="Two people eating pancakes, eggs, bacon and sausages at a round marble table, seen from above"></div>
+  <div class="navx"></div>
+  <div class="wrap txt"><h1>One table.<br><span>Every kind<br>of eater.</span></h1><p class="lede">Goldi gives each guest a menu that’s just right for them, and gives your server the notes to match.</p><div class="ctas"><a class="btn primary" href="../concept-a-story/#contact">Book a demo</a><a class="btn ghost" href="../concept-a-story/#try">See it in action</a></div></div>
+</section>
+
+<section class="outro">
+  <div class="wrap">
+    <h2>Pick one of each.</h2>
+    <p>One Try it yourself and one hero, and they go into concept A. <a href="../concept-a-story/">See concept A</a>.</p>
+  </div>
+</section>
+
+<script src="../shared/goldi.js" data-assets="../assets"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 760px)');
+  const I = (n) => `../assets/brand/icons/${/^(dairy|onion)$/.test(n) ? n + '_slashed.svg' : n + '_filled.png'}`;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seen = (el, th = .25) => { const s = { on: false }; new IntersectionObserver(([e]) => { s.on = e.isIntersecting; }, { threshold: th }).observe(el); return s; };
+  document.querySelectorAll('.navx').forEach((n) => { n.innerHTML = '<div class="wrap"><span class="g-logo"></span><ul><li>How it works</li><li>Try it</li><li>Tell your server</li><li>For restaurants &amp; hotels</li><li>Partners</li></ul><a class="btn small light" href="../concept-a-story/#contact">Book a demo</a></div>'; });
+
+  // position on the photo (%), icon, who, verb, note.
+  // The photo shows the plate as served: anything a note omits is NOT on it, and a substitute IS on it (and what it replaced isn't).
+  const PINS = {
+    V: [[71, 26, 'tree_nuts', 'No tree nuts', 'Omit', 'pine nuts'], [82.3, 48.6, 'garlic', 'No garlic', 'Omit', 'roasted garlic'], [52.6, 21.8, 'pork', 'No pork', 'Substitute', 'shrimp for pancetta'], [49.4, 48.8, 'gluten_free', 'Gluten free', 'Omit', 'croutons'], [71, 71.4, 'onion', 'No onion', 'Omit', 'shallots'], [40.2, 53.4, 'vegan', 'Vegan', 'Substitute', 'avocado for cheese'], [49.8, 70.6, 'pescatarian', 'Pescatarian', 'Substitute', 'shrimp for chicken']],
+    P: [[69, 31, 'tree_nuts', 'No tree nuts', 'Omit', 'pine nuts'], [80.6, 53.6, 'garlic', 'No garlic', 'Omit', 'roasted garlic'], [50, 27.6, 'pork', 'No pork', 'Substitute', 'shrimp for pancetta'], [63.4, 61.4, 'gluten_free', 'Gluten free', 'Omit', 'croutons'], [70.6, 76.4, 'onion', 'No onion', 'Omit', 'shallots'], [46.4, 76.6, 'pescatarian', 'Pescatarian', 'Substitute', 'shrimp for chicken'], [36, 63.6, 'vegan', 'Vegan', 'Substitute', 'avocado for cheese']],
+    Q: [[65.6, 54, 'vegetarian', 'Vegetarian', 'Omit', 'prosciutto'], [57.6, 13.3, 'halal', 'Halal', 'Substitute', 'beef meatballs for pork'], [83.6, 20.6, 'shellfish', 'No shellfish', 'Substitute', 'meatballs for shrimp'], [45, 85, 'low_carb', 'Low carb', 'Substitute', 'salad for noodles'], [78.4, 60.6, 'refined_sugar_free', 'No refined sugar', 'Substitute', 'fruit for cake'], [84.4, 84.6, 'red_meat', 'No red meat', 'Omit', 'meatballs'], [36.4, 56, 'gluten_free', 'Gluten free', 'Substitute', 'quinoa for couscous']],
+    W: [[49, 47.6, 'vegetarian', 'Vegetarian', 'Omit', 'prosciutto'], [69.6, 31.4, 'shellfish', 'No shellfish', 'Substitute', 'meatballs for shrimp'], [39.6, 20.4, 'gluten_free', 'Gluten free', 'Substitute', 'quinoa for couscous'], [61.4, 17.4, 'halal', 'Halal', 'Substitute', 'beef meatballs for pork'], [78.4, 58, 'fish', 'No fish', 'Omit', 'anchovies'], [44.6, 63.8, 'refined_sugar_free', 'No refined sugar', 'Substitute', 'fruit for cake'], [22.6, 37.6, 'dairy_free', 'Dairy free', 'Omit', 'parmesan'], [64.6, 90.4, 'wheat', 'No wheat', 'Substitute', 'potatoes for bread']],
+    X: [[68, 21.6, 'pork', 'No pork', 'Substitute', 'chicken for ribs'], [73, 51.2, 'halal', 'Halal', 'Substitute', 'beef meatballs for pork'], [69.6, 80, 'fish', 'No fish', 'Omit', 'anchovies'], [45, 81.4, 'vegetarian', 'Vegetarian', 'Omit', 'prosciutto']],
+    Y: [[45.4, 47.4, 'tree_nuts', 'No tree nuts', 'Omit', 'pecans'], [64, 36.4, 'tomatoes', 'No tomatoes', 'Omit', 'grilled tomato'], [38.4, 79.4, 'dairy_free', 'Dairy free', 'Omit', 'whipped cream'], [25.4, 50.4, 'halal', 'Halal', 'Substitute', 'beef bacon for pork']],
+  };
+  const DOWN = 82 + 40 * 1.12 + 92; // pins this close to the menu hang their card below
+  document.querySelectorAll('.he3').forEach((sec) => {
+    const tbl = sec.insertBefore(document.createElement('div'), sec.querySelector('.navx')), txt = sec.querySelector('.txt'), vis = seen(sec);
+    tbl.className = 'tbl dots'; tbl.insertAdjacentHTML('beforeend', PINS[sec.dataset.pins].map(([x, y, ic, who, verb, what], i) => `<button type="button" class="pin" style="--x:${x}%;--y:${y}%;--dl:${-i * .4}s"><span class="card"><span class="who"><img src="${I(ic)}" alt="">${who}</span><span class="note"><div><p><b>${verb}:</b> ${what}</p></div></span></span></button>`).join(''));
+    const pins = [...tbl.querySelectorAll('.pin')]; let i = -1, held = 0, shown = [];
+    const words = () => [...txt.querySelectorAll('h1, h2, p, .btn')].flatMap((e) => { if (e.matches('.btn')) return [e.getBoundingClientRect()]; const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()]; });
+    const reach = (p, on) => (Math.max(p.querySelector('.who').offsetWidth, on ? p.querySelector('.note p').scrollWidth + 4 : 0) + 26) * (on ? 1.12 : 1) / 2;
+    const edge = (x, y, b) => small.matches ? 0 : Math.max(0, ...words().filter((q) => q.width && q.left - b.left < x && q.bottom - b.top > y - (y < DOWN ? 22 : 120) && q.top - b.top < y + (y < DOWN ? 128 : 22)).map((q) => q.right - b.left + 14)); // where the headline and paragraph end beside this pin
+    const fit = (p) => { // keep the whole card on screen and off the words: slide it sideways, or hang it below the pin
+      const b = sec.getBoundingClientRect(), r = p.getBoundingClientRect(), x = r.left + r.width / 2 - b.left, y = r.top + r.height / 2 - b.top, on = p.classList.contains('on'), k = on ? 1.12 : 1, w = reach(p, on), m = 16, lo = Math.max(m, edge(x, y, b));
+      p.style.setProperty('--dx', (clamp(x, lo + w, b.width - m - w) - x) / k + 'px'); p.classList.toggle('dn', y < DOWN);
+    };
+    const open = (n) => { i = n; pins.forEach((p, j) => p.classList.toggle('on', j === n)); pins.forEach(fit); };
+    const lay = () => { const b = sec.getBoundingClientRect(), t = txt.getBoundingClientRect().top; shown = pins.filter((p) => { p.style.display = ''; const r = p.getBoundingClientRect(), x = r.left + 13, y = r.top + 13, ok = x > b.left + 24 && x < b.right - 24 && y > b.top + 84 && y < (small.matches ? t - 24 : b.bottom - 26) && x - b.left > edge(x - b.left, y - b.top, b) + 24; if (!ok) p.style.display = 'none'; return ok; }).map((p) => pins.indexOf(p)); open(shown.includes(i) ? i : shown[0] ?? -1); };
+    pins.forEach((p, n) => ['pointerenter', 'focus', 'click'].forEach((ev) => p.addEventListener(ev, () => { held = Date.now(); if (i !== n) open(n); })));
+    document.fonts.ready.then(lay); let rz; addEventListener('resize', () => { lay(); clearTimeout(rz); rz = setTimeout(lay, 600); }); // again once the photo has settled
+    if (reduce) return;
+    setInterval(() => { if (!vis.on || document.hidden || Date.now() - held < 5000 || shown.length < 2) return; open(shown[(shown.indexOf(i) + 1) % shown.length]); }, 2600);
+    if (matchMedia('(hover: hover) and (min-width: 761px)').matches) sec.addEventListener('pointermove', (e) => { const r = sec.getBoundingClientRect(); sec.style.setProperty('--mx', ((.5 - (e.clientX - r.left) / r.width) * 20).toFixed(1) + 'px'); sec.style.setProperty('--my', ((.5 - (e.clientY - r.top) / r.height) * 14).toFixed(1) + 'px'); });
+  });
+
+
+  /* ====================================================================
+     Try it yourself, four ways. One engine and one sample menu (concept A's), four ways to drive it.
+     ==================================================================== */
+  const DIETS = [
+    { id: 'none', label: 'No diet', icon: null },
+    { id: 'vegetarian', label: 'Vegetarian', icon: 'vegetarian', auto: ['meat', 'poultry', 'pork', 'fish', 'shellfish'] },
+    { id: 'vegan', label: 'Vegan', icon: 'vegan', auto: ['meat', 'poultry', 'pork', 'fish', 'shellfish', 'dairy', 'egg'] },
+    { id: 'pescatarian', label: 'Pescatarian', icon: 'pescatarian', auto: ['meat', 'poultry', 'pork'] },
+    { id: 'keto', label: 'Keto', icon: 'keto', auto: ['carb'] },
+    { id: 'gluten_free', label: 'Gluten free', icon: 'gluten_free', auto: ['gluten'] },
+  ];
+  const AVOIDS = [
+    ['peanuts', 'Peanuts', 'peanuts'], ['treenuts', 'Tree nuts', 'tree_nuts'], ['dairy', 'Dairy', 'dairy'], ['gluten', 'Gluten', 'gluten'],
+    ['shellfish', 'Shellfish', 'shellfish'], ['fish', 'Fish', 'fish'], ['soy', 'Soy', 'soy'], ['onion', 'Onion', 'onion'],
+    ['cilantro', 'Cilantro', 'cilantro'], ['olives', 'Olives', 'olives'],
+  ];
+  // Sample menu (invented). Each dish: name, price, description, tags, mods (tag -> [verb, what])
+  const MENU = [
+    ['Starters', [
+      ['Heirloom Tomato Salad', 14, 'Burrata, basil, olive oil, toasted pine nuts', ['dairy', 'treenuts'], { dairy: ['Omit', 'burrata'], treenuts: ['Omit', 'pine nuts'] }],
+      ['Crispy Calamari', 16, 'Lemon aioli, fried capers', ['shellfish', 'gluten', 'egg', 'carb'], {}],
+      ['Tuna Crudo', 19, 'Avocado, ponzu, chili, cilantro', ['fish', 'soy', 'cilantro'], { soy: ['Substitute', 'citrus dressing for ponzu'], cilantro: ['Omit', 'cilantro'] }],
+      ['Edamame', 8, 'Sea salt, togarashi', ['soy'], {}],
+      ['Hummus & Warm Pita', 12, 'Chickpeas, tahini, garlic, olive oil', ['gluten', 'carb'], { gluten: ['Substitute', 'cucumber for pita'], carb: ['Substitute', 'cucumber for pita'] }],
+    ]],
+    ['Mains', [
+      ['Wild Mushroom Risotto', 26, 'Parmesan, truffle, thyme', ['dairy', 'carb'], { dairy: ['Omit', 'parmesan'] }],
+      ['Grilled Salmon', 32, 'Lemon butter, asparagus, olive tapenade', ['fish', 'dairy', 'olives'], { dairy: ['Substitute', 'olive oil for lemon butter'], olives: ['Omit', 'tapenade'] }],
+      ['Steak Frites', 38, 'Herb butter, hand-cut fries', ['meat', 'dairy', 'carb'], { dairy: ['Omit', 'herb butter'], carb: ['Substitute', 'side salad for fries'] }],
+      ['Chicken Pad Thai', 24, 'Peanuts, egg, tamarind, fish sauce, cilantro', ['poultry', 'peanuts', 'egg', 'fish', 'cilantro', 'carb', 'soy'], { peanuts: ['Omit', 'peanuts'], cilantro: ['Omit', 'cilantro'], egg: ['Omit', 'egg'] }],
+      ['Plant-Based Burger', 22, 'Vegan patty, brioche, cheddar, pickled onion, fries', ['gluten', 'dairy', 'onion', 'carb', 'soy'], { gluten: ['Substitute', 'lettuce wrap for brioche'], carb: ['Substitute', ['lettuce wrap for brioche', 'side salad for fries']], dairy: ['Omit', 'cheddar'], onion: ['Omit', 'pickled onion'] }],
+      ['Margherita Pizza', 20, 'San Marzano tomato, mozzarella, basil', ['gluten', 'dairy', 'carb'], { dairy: ['Substitute', 'cashew cheese for mozzarella'] }],
+      ['Lobster Roll', 34, 'Brioche, lemon mayo, chives', ['shellfish', 'gluten', 'egg', 'dairy', 'carb'], { gluten: ['Substitute', 'lettuce cup for brioche'], carb: ['Substitute', 'lettuce cup for brioche'], dairy: ['Omit', 'butter on the roll'] }],
+    ]],
+    ['Sweets', [
+      ['Flourless Chocolate Torte', 12, 'Dark chocolate, whipped cream', ['dairy', 'egg', 'carb'], { dairy: ['Substitute', 'coconut cream for whipped cream'] }],
+      ['Pistachio Gelato', 9, 'Sicilian pistachio, sea salt', ['dairy', 'treenuts', 'carb'], {}],
+      ['Seasonal Fruit Sorbet', 8, 'Ask your server for today’s flavors', ['carb'], {}],
+    ]],
+  ];
+  const RAF = (f) => requestAnimationFrame(f), dietOf = (id) => DIETS.find((d) => d.id === id), foodOf = (id) => AVOIDS.find((a) => a[0] === id), TOTAL = MENU.reduce((n, [, d]) => n + d.length, 0);
+  // one line per verb, items comma separated and listed once: "Omit: burrata, pine nuts"
+  const groupNotes = (mods) => { const g = new Map(); mods.forEach(([v, w]) => { const items = g.get(v) || []; [].concat(w).forEach((x) => { if (!items.includes(x)) items.push(x); }); g.set(v, items); }); return [...g]; };
+  const run = (st) => { // what does this guest's menu look like?
+    const no = new Set([...(dietOf(st.diet).auto || []), ...st.avoid]), out = { fit: 0, mods: 0, dishes: {} };
+    MENU.forEach(([, dishes], c) => dishes.forEach(([, , , tags, m], d) => { const hits = tags.filter((t) => no.has(t)), ok = hits.every((h) => m[h]), notes = ok ? groupNotes(hits.map((h) => m[h])) : []; out.dishes[c + '-' + d] = { ok, notes }; if (ok) { out.fit++; if (notes.length) out.mods++; } }));
+    return out;
+  };
+  const who = (st) => { const p = []; if (st.diet !== 'none') p.push(dietOf(st.diet).label); const a = AVOIDS.filter(([id]) => st.avoid.has(id)).map(([, l]) => l.toLowerCase()); if (a.length) p.push('no ' + a.join(', ')); return p.length ? p.join(', ').replace(/^./, (c) => c.toUpperCase()) : 'No preferences yet'; };
+  const menuPhone = (el) => { // fills a .phone with the guest menu; returns a function that shows it for one guest
+    el.innerHTML = '<div class="screen"><div class="app"><header><span class="g-logo"></span><div class="rest">Sample Bistro &amp; Bar</div><span class="x"></span></header><div class="mine"><b>My Menu</b><span class="prof"><span class="pt"></span><i>✎</i></span></div><div class="list">' + MENU.map(([cat, ds], c) => `<h4 class="cat" data-c="${c}">${cat}</h4>` + ds.map(([n, p, ing], d) => `<div class="dish" data-k="${c}-${d}"><div><div class="row"><span class="nm">${n}</span><span class="pr">$${p}.00</span></div><div class="ing">${ing}</div><div class="tw"></div></div></div>`).join('')).join('') + '<div class="empty-state">Nothing on this menu fits. Goldi would let the kitchen know.</div></div></div><div class="status"><span>9:41</span><span class="icons"><i class="sig"></i><i class="bat"></i></span></div><div class="island"></div><div class="home-bar"></div><div class="glare"></div></div>';
+    const q = (s) => el.querySelector(s);
+    return (st) => {
+      const r = run(st), cats = {}; q('.pt').textContent = who(st); q('.empty-state').style.display = r.fit ? 'none' : 'block';
+      for (const [k, { ok, notes }] of Object.entries(r.dishes)) { const e = q(`[data-k="${k}"]`), tw = e.querySelector('.tw'), html = notes.length ? `<div class="tell"><b>Tell your server:</b>${notes.map(([v, ws]) => `<div><b style="display:inline">${v}:</b> ${ws.join(', ')}</div>`).join('')}</div>` : ''; e.classList.toggle('gone', !ok); if (tw.dataset.h !== html) { tw.innerHTML = html; tw.dataset.h = html; } if (ok) cats[k[0]] = 1; }
+      el.querySelectorAll('.cat').forEach((c) => c.classList.toggle('gone', !cats[c.dataset.c])); return r;
+    };
+  };
+  const once = (el, f, th = .45) => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); f(); } }, { threshold: th }); o.observe(el); };
+
+  /* TY-1 · Stickers */
+  {
+    const sec = document.querySelector('.ty1'), wrap = sec.querySelector('.wrap'), ph = sec.querySelector('.phone'), show = menuPhone(ph), num = sec.querySelector('.cnt b'), st = { diet: 'none', avoid: new Set() }; let touched = false;
+    const HOME = [[67, 5], [79, 8.5], [90, 4], [71, 26], [84.5, 28], [1, 50], [12.5, 46], [24, 51], [3.5, 67], [15, 64], [26, 70], [68, 47], [80, 50], [90.5, 46], [10, 83]], TILT = [-7, 5, 9, 6, -8, -9, 6, -5, 8, -6, 10, -6, 8, -9, -5];
+    const S = [...DIETS.slice(1).map((d) => ['d', d.id, d.label, d.icon]), ...AVOIDS.map(([id, l, ic]) => ['a', id, l, ic])].map(([k, id, l, ic], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'stk ' + k; b.setAttribute('aria-pressed', 'false'); b.innerHTML = `<img src="${I(ic)}" alt="" draggable="false"><span>${l}</span>`; b.style.cssText = `--x:${HOME[i][0]}%;--y:${HOME[i][1]}%;--r:${TILT[i]}deg`; sec.querySelector('.stks').append(b); return { k, id, b, tilt: TILT[i], slot: null }; });
+    const SLOTS = [0, 1].flatMap((side) => [.13, .25, .37, .49, .61, .73, .85].map((y) => ({ side, y })));
+    const at = (s) => { const sl = SLOTS[s.slot], im = s.b.querySelector('img'), cx = s.b.offsetLeft + s.b.offsetWidth / 2, cy = s.b.offsetTop + s.b.offsetHeight / 2, top = ph.offsetTop - (getComputedStyle(ph).translate.includes('-50%') ? ph.offsetHeight / 2 : 0), x = ph.offsetLeft + (sl.side ? ph.offsetWidth + im.offsetWidth * .12 : -im.offsetWidth * .12), y = top + ph.offsetHeight * sl.y; s.b.style.setProperty('--tx', x - cx + 'px'); s.b.style.setProperty('--ty', y - cy + 12 + 'px'); s.b.style.setProperty('--r', (sl.side ? 1 : -1) * (6 + s.tilt * .7) + 'deg'); };
+    const update = () => { const r = show(st); num.textContent = r.fit; sec.querySelector('.cnt button').style.visibility = S.some((s) => s.slot !== null) ? '' : 'hidden'; };
+    const off = (s) => { s.slot = null; s.b.classList.remove('on', 'slap'); s.b.setAttribute('aria-pressed', 'false'); s.b.style.setProperty('--tx', '0px'); s.b.style.setProperty('--ty', '0px'); s.b.style.setProperty('--r', s.tilt + 'deg'); s.k === 'd' ? (st.diet = 'none') : st.avoid.delete(s.id); };
+    const on = (s, px, py) => { // the nearest free spot along the phone's edge
+      if (s.k === 'd') S.filter((o) => o !== s && o.k === 'd' && o.slot !== null).forEach(off); // one diet at a time
+      const r = ph.getBoundingClientRect(), used = new Set(S.map((o) => o.slot)), b = s.b.getBoundingClientRect(), x = px ?? b.left + b.width / 2, y = py ?? r.top + r.height * (s.k === 'd' ? .13 : .37); let best = 0, bd = 1e9; SLOTS.forEach((sl, i) => { if (used.has(i)) return; const d = Math.hypot((sl.side ? r.right : r.left) - x, (r.top + r.height * sl.y - y) * 1.4); if (d < bd) { bd = d; best = i; } });
+      s.slot = best; s.b.classList.add('on'); s.b.setAttribute('aria-pressed', 'true'); at(s); s.b.classList.remove('slap'); void s.b.offsetWidth; s.b.classList.add('slap'); ph.classList.remove('jolt'); void ph.offsetWidth; ph.classList.add('jolt'); s.k === 'd' ? (st.diet = s.id) : st.avoid.add(s.id);
+    };
+    const flip = (s, x, y) => { s.slot === null ? on(s, x, y) : off(s); update(); };
+    S.forEach((s) => { let d = null, skip = false;
+      s.b.addEventListener('pointerdown', (e) => { touched = true; if (e.pointerType === 'touch' || e.button) return; const c = getComputedStyle(s.b); d = { x: e.clientX, y: e.clientY, tx: parseFloat(c.getPropertyValue('--tx')) || 0, ty: parseFloat(c.getPropertyValue('--ty')) || 0, go: false }; s.b.setPointerCapture(e.pointerId); });
+      s.b.addEventListener('pointermove', (e) => { if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; if (!d.go && Math.hypot(dx, dy) < 6) return; d.go = true; s.b.classList.add('drag'); s.b.style.setProperty('--tx', d.tx + dx + 'px'); s.b.style.setProperty('--ty', d.ty + dy + 'px'); s.b.style.setProperty('--r', clamp(e.movementX * 1.2, -16, 16) + 'deg'); });
+      const up = (e) => { if (!d) return; const go = d.go; d = null; s.b.classList.remove('drag'); if (!go) return; skip = true; setTimeout(() => { skip = false; }, 0); const r = ph.getBoundingClientRect(), hit = e.type === 'pointerup' && e.clientX > r.left - 60 && e.clientX < r.right + 60 && e.clientY > r.top - 40 && e.clientY < r.bottom + 40; if (s.slot !== null) off(s); if (hit) on(s, e.clientX, e.clientY); update(); };
+      s.b.addEventListener('pointerup', up); s.b.addEventListener('pointercancel', up); s.b.addEventListener('click', () => { if (!skip) flip(s); });
+    });
+    sec.querySelector('.cnt button').addEventListener('click', () => { S.filter((s) => s.slot !== null).forEach(off); update(); });
+    addEventListener('resize', () => S.forEach((s) => { if (s.slot !== null) at(s); })); update();
+    once(ph, () => [['d', 'vegetarian', 500], ['a', 'peanuts', 1250]].forEach(([k, id, t]) => setTimeout(() => { if (!touched) flip(S.find((s) => s.k === k && s.id === id)); }, reduce ? 0 : t))); // sticks two on by itself, so it's obvious what to do
+  }
+
+  /* TY-2 · Finish the sentence */
+  {
+    const sec = document.querySelector('.ty2'), wrap = sec.querySelector('.wrap'), show = menuPhone(sec.querySelector('.phone')), B = [...sec.querySelectorAll('.bl')], pick = sec.querySelector('.pick'), or = sec.querySelector('.or'), and = sec.querySelector('.and'), so = sec.querySelector('.so'), v = ['vegan', 'peanuts', 'cilantro']; let touched = false, open = -1;
+    const word = (i) => i === 0 ? (v[0] === 'none' ? 'not picky' : dietOf(v[0]).label.toLowerCase()) : v[i] ? foodOf(v[i])[1].toLowerCase() : 'and that’s it';
+    const update = () => { const r = show({ diet: v[0], avoid: new Set(v.slice(1).filter(Boolean)) }); and.textContent = v[0] === 'none' ? 'but' : 'and'; or.textContent = v[2] ? ' or' : ''; so.innerHTML = `So <b>${r.fit} ${r.fit === 1 ? 'dish' : 'dishes'}</b> on this menu ${r.fit === 1 ? 'is' : 'are'} just right for me${r.mods ? `, and <b>${r.mods}</b> ${r.mods === 1 ? 'comes' : 'come'} with a note for my server` : ', exactly as written'}.`; };
+    const type = (i) => { const b = B[i], to = word(i); clearTimeout(b.t); if (reduce) { b.textContent = to; return; } b.classList.add('ty-ing'); const step = () => { const now = b.textContent; if (now === to) { b.t = setTimeout(() => b.classList.remove('ty-ing'), 500); return; } b.textContent = to.startsWith(now) ? to.slice(0, now.length + 1) : now.slice(0, -1); b.t = setTimeout(step, to.startsWith(now) ? 52 : 26); }; step(); };
+    const set = (nv) => { nv.forEach((x, i) => { if (v[i] !== x) { v[i] = x; type(i); } }); update(); };
+    const close = (focus) => { if (open < 0) return; B[open].setAttribute('aria-expanded', 'false'); if (focus) B[open].focus(); pick.hidden = true; open = -1; };
+    const openAt = (i) => { close(); open = i; B[i].setAttribute('aria-expanded', 'true'); const other = v[i === 1 ? 2 : 1]; pick.innerHTML = (i === 0 ? DIETS.map((d) => [d.id, d.id === 'none' ? 'Not picky' : d.label, d.icon]) : [...AVOIDS.filter(([id]) => id !== other), ...(i === 2 ? [['', 'And that’s it', null]] : [])]).map(([id, l, ic]) => `<button type="button" class="tog${ic ? '' : ' noimg'}" data-v="${id}" aria-pressed="${(v[i] || '') === id}">${ic ? `<img src="${I(ic)}" alt="">` : ''}${l}</button>`).join(''); pick.hidden = false; const w = wrap.getBoundingClientRect(), b = B[i].getBoundingClientRect(); pick.style.left = clamp(b.left - w.left - 14, 0, Math.max(0, w.width - pick.offsetWidth)) + 'px'; let y = b.bottom - w.top + 10; if (y + pick.offsetHeight > w.height + 20) y = b.top - w.top - pick.offsetHeight - 10; pick.style.top = y + 'px'; };
+    B.forEach((b, i) => b.addEventListener('click', (e) => { e.stopPropagation(); touched = true; open === i ? close() : openAt(i); }));
+    pick.addEventListener('click', (e) => { e.stopPropagation(); const t = e.target.closest('.tog'); if (!t) return; const nv = v.slice(); nv[open] = t.dataset.v || null; close(true); set(nv); }); document.addEventListener('click', () => close()); sec.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(true); });
+    const SHOW = [['pescatarian', 'dairy', 'olives'], ['gluten_free', 'onion', 'cilantro'], ['none', 'shellfish', null], ['vegetarian', 'treenuts', 'soy'], ['vegan', 'peanuts', 'cilantro']], vis = seen(sec, .5); let n = 0; update();
+    if (!reduce) setInterval(() => { if (!touched && vis.on && !sec.matches(':focus-within')) set(SHOW[n++ % SHOW.length]); }, 4200); // introduces a few guests until someone takes over
+  }
+
+  /* TY-3 · Put the red pen down */
+  {
+    const sec = document.querySelector('.ty3'), pm = sec.querySelector('.pm'), show = menuPhone(sec.querySelector('.phone')), cap = sec.querySelector('.cap'), st = { diet: 'none', avoid: new Set() }; let touched = false;
+    const col = (i) => `<div class="pm-c"><h4>${MENU[i][0]}</h4>${MENU[i][1].map(([n, p, g], d) => `<div class="pd" data-k="${i}-${d}"><div class="l"><span class="nm">${n}</span><span>${p}</span></div><div class="g">${g}</div><div class="n"></div></div>`).join('')}</div>`;
+    pm.innerHTML = `<div class="pm-t">Sample Bistro &amp; Bar</div><div class="pm-q"><span>Circle one:</span>${DIETS.slice(1).map((d) => `<button type="button" data-d="${d.id}" aria-pressed="false">${d.label}</button>`).join('')}</div><div class="pm-q"><span>Cross off:</span>${AVOIDS.map(([id, l]) => `<button type="button" data-a="${id}" aria-pressed="false">${l}</button>`).join('')}</div><div class="pm-m">${col(0)}${col(2)}${col(1)}</div><div class="sry">sorry, chef!</div>`;
+    const j = (s, k) => { let h = k * 97; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 9973; return h / 9973 * 2 - 1; }; // steady wobble, so a mark never redraws differently
+    const mark = (el, kind, i = 0) => { // draws in real pixels, sized to the word
+      if (el.querySelector(':scope > .mk')) return; const w = el.offsetWidth, h = el.offsetHeight, s = el.textContent, a = (k, m) => (j(s, k) * m).toFixed(1); let d;
+      if (kind === 'ring') d = `M${w * .3} ${1 + +a(1, 2)}C${w * .7} ${-5 + +a(2, 2)} ${w + 7} ${h * .1} ${w + 3} ${h * .55}C${w} ${h + 5} ${w * .55} ${h + 4 + +a(3, 2)} ${w * .3} ${h + 1}C${-w * .08} ${h - 2} ${-6} ${h * .5} ${w * .06} ${h * .22}C${w * .16} ${-3} ${w * .42} ${-5} ${w * .62} ${2 + +a(4, 2)}`;
+      else if (kind === 'x') d = `M3 ${h * .68 + +a(1, 3)}C${w * .3} ${h * .48} ${w * .6} ${h * .6} ${w - 1} ${h * .34 + +a(2, 3)}`;
+      else d = `M-5 ${h * .58 + +a(1, 3)}C${w * .25} ${h * .4 + +a(2, 4)} ${w * .55} ${h * .66 + +a(3, 4)} ${w + 6} ${h * .42 + +a(4, 3)}`;
+      el.insertAdjacentHTML('beforeend', `<svg class="mk" style="left:0;top:0;--i:${i}" width="${w}" height="${h}" aria-hidden="true"><path pathLength="1" d="${d}"/></svg>`);
+    }, wipe = (el) => el.querySelector(':scope > .mk')?.remove();
+    const update = () => {
+      pm.querySelectorAll('[data-d]').forEach((b) => { const y = st.diet === b.dataset.d; b.setAttribute('aria-pressed', y); y ? mark(b, 'ring') : wipe(b); }); pm.querySelectorAll('[data-a]').forEach((b) => { const y = st.avoid.has(b.dataset.a); b.setAttribute('aria-pressed', y); y ? mark(b, 'x') : wipe(b); });
+      const r = show(st); let i = 0; pm.querySelectorAll('.pd').forEach((e) => { const { ok, notes } = r.dishes[e.dataset.k], nm = e.querySelector('.nm'), g = e.querySelector('.g'), n = e.querySelector('.n'); nm.style.position = 'relative'; if (!ok) { mark(nm, 'line', i); mark(g, 'line', i++ + 1); } else { wipe(nm); wipe(g); } const t = notes.map(([v, w]) => (v === 'Omit' ? 'no ' : 'sub ') + w.join(', ')).join(', '), h = t ? `<span style="--i:${i++}">${t}</span>` : ''; if (n.dataset.t !== t) { n.innerHTML = h; n.dataset.t = t; } });
+      pm.querySelector('.sry').classList.toggle('on', TOTAL - r.fit + r.mods >= 7); cap.innerHTML = r.fit === TOTAL && !r.mods ? 'On Goldi' : `On Goldi: <b>${r.fit} ${r.fit === 1 ? 'dish' : 'dishes'}</b>, zero scribbles`;
+    };
+    pm.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; touched = true; if (b.dataset.d) st.diet = st.diet === b.dataset.d ? 'none' : b.dataset.d; else st.avoid.has(b.dataset.a) ? st.avoid.delete(b.dataset.a) : st.avoid.add(b.dataset.a); update(); });
+    update(); document.fonts.ready.then(() => once(pm, () => { setTimeout(() => { if (!touched) { st.diet = 'vegetarian'; update(); } }, reduce ? 0 : 600); setTimeout(() => { if (!touched) { st.avoid.add('dairy'); update(); } }, reduce ? 0 : 2100); }, .3));
+    let rz, lw = innerWidth; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (lw === innerWidth) return; lw = innerWidth; pm.querySelectorAll('.mk').forEach((m) => m.remove()); update(); }, 250); });
+  }
+
+  /* TY-4 · Spin up a guest */
+  {
+    const sec = document.querySelector('.ty4'), slot = sec.querySelector('.slot'), lever = sec.querySelector('.lever'), show = menuPhone(sec.querySelector('.phone')), out = sec.querySelector('.slot-o'), R = [...sec.querySelectorAll('.reel')]; let busy = false, touched = false;
+    const SETS = [DIETS.map((d) => [d.id, d.id === 'none' ? 'Eats anything' : d.label, d.icon]), AVOIDS.map(([id, l, ic]) => [id, 'No ' + l.toLowerCase(), ic]), AVOIDS.map(([id, l, ic]) => [id, 'No ' + l.toLowerCase(), ic])], pos = [2, 0, 8], LOOPS = [5, 5, 6];
+    const strips = R.map((r, i) => { const one = SETS[i].map(([, l, ic]) => `<div class="rit">${ic ? `<img src="${I(ic)}" alt="">` : '<span class="big">🍽️</span>'}${l}</div>`).join(''); r.innerHTML = `<div class="strip">${one.repeat(LOOPS[i] + 2)}</div>`; return r.firstElementChild; });
+    const place = (i, n) => { strips[i].style.transition = 'none'; strips[i].style.transform = `translateY(calc(var(--h) * ${-n}))`; };
+    const land = () => { const st = { diet: SETS[0][pos[0]][0], avoid: new Set([SETS[1][pos[1]][0], SETS[2][pos[2]][0]]) }, r = show(st); R.forEach((e, i) => e.setAttribute('aria-label', `${SETS[i][pos[i]][1]}. Tap to change.`)); out.innerHTML = `<span>${st.diet === 'none' ? 'Eats anything' : dietOf(st.diet).label}, no ${foodOf([...st.avoid][0])[1].toLowerCase()}, no ${foodOf([...st.avoid][1])[1].toLowerCase()}.<br>${r.mods ? `${r.mods} ${r.mods === 1 ? 'dish needs' : 'dishes need'} a note, already written.` : 'Nothing to change.'}</span><b>${r.fit}<small> of ${TOTAL} dishes</small></b>`; };
+    const roll = (i, to, loops, ms) => new Promise((ok) => { const s = strips[i], N = SETS[i].length; if (reduce) { pos[i] = to; place(i, to); return ok(); } place(i, pos[i]); void s.offsetWidth; s.classList.toggle('sp', loops > 0); s.style.transition = `transform ${ms}ms cubic-bezier(${loops ? '.18,.7,.24,1.03' : '.34,1.5,.64,1'})`; s.style.transform = `translateY(calc(var(--h) * ${-(to + loops * N)}))`; setTimeout(() => s.classList.remove('sp'), ms * .5); setTimeout(() => { pos[i] = to; place(i, to); ok(); }, ms + 30); });
+    const rnd = (n, not) => { let k; do k = Math.floor(Math.random() * n); while (not.includes(k)); return k; };
+    const spin = async (to) => { if (busy) return; busy = true; lever.classList.add('dn'); setTimeout(() => lever.classList.remove('dn'), 330); slot.classList.remove('win'); slot.classList.add('run'); to = to || [rnd(6, [pos[0]]), rnd(10, [pos[1]])]; if (to.length < 3) to.push(rnd(10, [to[1], pos[2]])); await new Promise((r) => setTimeout(r, reduce ? 0 : 230)); await Promise.all(to.map((t, i) => roll(i, t, LOOPS[i], 1250 + i * 420))); slot.classList.remove('run'); slot.classList.add('win'); land(); busy = false; };
+    R.forEach((r, i) => r.addEventListener('click', async () => { if (busy) return; touched = true; busy = true; const N = SETS[i].length; let to = pos[i] + 1; if (i && SETS[i][to % N][0] === SETS[3 - i][pos[3 - i]][0]) to++; const s = strips[i]; if (!reduce) { place(i, pos[i]); void s.offsetWidth; s.style.transition = 'transform 380ms cubic-bezier(.34,1.4,.64,1)'; s.style.transform = `translateY(calc(var(--h) * ${-to}))`; await new Promise((q) => setTimeout(q, 400)); } pos[i] = to % N; place(i, pos[i]); land(); busy = false; })); // tap one reel to nudge just that one
+    lever.addEventListener('click', () => { touched = true; spin(); }); lever.addEventListener('pointerdown', (e) => { const y = e.clientY, mv = (m) => { if (m.clientY - y > 46) { done(); touched = true; spin(); } }, done = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', done); }; addEventListener('pointermove', mv); addEventListener('pointerup', done); });
+    pos.forEach((p, i) => place(i, p)); land(); once(sec, () => setTimeout(() => { if (!touched) spin([5, 8, 2]); }, reduce ? 0 : 600));
+  }
+
+})();
+</script>
+</body>
+</html>
