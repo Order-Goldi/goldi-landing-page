@@ -305,7 +305,7 @@
 
   /* ---------- eaters carousel ---------- */
   /* pinned: vertical scroll drives the cards sideways (--travel is set in JS to the track's overflow) */
-  .eaters { position: relative; height: calc(100vh + var(--travel, 1600px)); margin: 60px 0 clamp(110px, 18vh, 190px); }
+  .eaters { position: relative; height: calc(100vh + var(--travel, 1600px)); margin: 60px 0 var(--after, 60px); } /* --after is set in JS, so the space under the last line is the same in every window */
   /* The pinned block is centred in the space below the nav (none now), with equal room above and below.
      If the window is short, the headings scale with its height and the card photos shrink, so nothing is cut off. */
   .eaters-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 3vh, 34px); padding: calc(var(--nav) + 3vh) 0 3vh; box-sizing: border-box; }
@@ -360,8 +360,8 @@
   /* ---------- A8: Good for the table (RH-4C, header HD-1). The tickets move with shared/paper.js ---------- */
   .thermal { filter: grayscale(1) contrast(1.45) brightness(1.12); mix-blend-mode: multiply; }
   .zig { --z: 18px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / var(--z) 51% repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--z) / 2) no-repeat; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / var(--z) 51% repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--z) / 2) no-repeat; }
-  .r4c { background: var(--green); color: var(--cream); padding: 52px 0 90px; overflow: hidden; scroll-margin-top: calc(var(--nav) - 12px); }
-  .r4c .hd4 { margin-bottom: 32px; }
+  .r4c { background: var(--green); color: var(--cream); padding: 96px 0 90px; overflow: hidden; scroll-margin-top: calc(var(--nav) - 12px); }
+  .r4c .hd4 { margin-bottom: 50px; }
   .r4c h2 { font-size: min(5.05vw, 68px); letter-spacing: -.05em; line-height: 1; white-space: nowrap; margin: 0; } .r4c h2 em { font-style: normal; color: var(--yellow); }
   .rail4 { position: relative; }
   .rail4::before { content: ''; position: absolute; z-index: 4; left: -10px; right: -10px; top: 0; height: 30px; background: linear-gradient(#fdfdfd, #b9bdbd 22%, #eef0f0 38%, #8c9292 72%, #5f6666); box-shadow: 0 14px 18px -8px rgba(0,0,0,.55); }
@@ -379,8 +379,8 @@
   .tx .ic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; } .tx .ic img { width: 100%; aspect-ratio: 1; object-fit: contain; }
   .tx svg.qr { width: 100%; margin-top: 16px; display: block; }
   @media (max-width: 1180px) { .tix { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x proximity; padding: 12px 4vw 60px; scrollbar-width: none; } .tx { flex: 0 0 236px; scroll-snap-align: center; } }
-  @media (max-width: 760px) { .r4c { padding-top: 40px; } .r4c .hd4 { margin-bottom: 28px; } .r4c h2 { font-size: 10.4vw; } .r4c h2 em { display: block; } }
-  .r4c { position: relative; padding-bottom: 64px; } /* the receipt section's rounded corners sit over the green */
+  @media (max-width: 760px) { .r4c { padding-top: 68px; } .r4c .hd4 { margin-bottom: 40px; } .r4c h2 { font-size: 10.4vw; } .r4c h2 em { display: block; } }
+  .r4c { position: relative; padding-bottom: 124px; } /* the receipt section's rounded corners sit over the green */ @media (max-width: 760px) { .r4c { padding-bottom: 96px; } }
 
   /* ---------- A9: Check, please. The register receipt (CK-1B) closes the page, on top of the footer ---------- */
   .cp { position: relative; background: var(--orange); color: var(--black); height: calc(100vh + 520px); margin-top: -60px; border-radius: 60px 60px 0 0; } .cp h2, .cp h3, .cp p { margin: 0; }
@@ -398,9 +398,9 @@
   .slip input:hover { border-bottom-color: var(--soft); } .slip input:focus { border-bottom: 3px solid var(--orange); }
   .slip .btn { width: 100%; box-sizing: border-box; border-radius: .7em; font-size: 1.1em; padding: 1.08em; margin-top: .35em; } .slip .btn { justify-content: center; } .slip .btn:hover { transform: none; background: #2b2b2b; } .slip .btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
   .slip .fine { font-size: .78em; color: var(--soft); text-align: center; margin-top: .1em; }
-  .slip.ty { text-align: center; padding: 2.6em 1.9em 3em; } .slip.ty .g-logo { font-size: 2.3em; } .slip.ty b { display: block; font-size: 3.6em; letter-spacing: -.055em; line-height: .95; margin: .42em 0 .36em; overflow-wrap: anywhere; } .slip.ty p { font-size: 1.12em; line-height: 1.42; } .slip.ty { visibility: hidden; transition: transform 1.5s steps(24); } .cp.done .slip.ty { visibility: visible; transform: translateY(calc(var(--e) * -21)); }
+  .slip.ty { text-align: center; padding: 2.6em 1.9em 4.6em; } .slip.ty .g-logo { font-size: 2.3em; } .slip.ty b { display: block; font-size: 3.6em; letter-spacing: -.055em; line-height: .95; margin: .42em 0 .36em; overflow-wrap: anywhere; } .slip.ty p { font-size: 1.12em; line-height: 1.42; } .slip.ty { visibility: hidden; transition: transform 1.5s steps(24); } .cp.done .slip.ty { visibility: visible; }
   .cp.rip .slip.ty { visibility: visible; transition: none; transform: translateY(calc(-12px - var(--tooth))); } /* the next bit of paper, already waiting behind the teeth */
-  .cp.done .slip.ty { transition: transform 1.5s steps(24); transform: translateY(calc(var(--e) * -21)); }
+  .cp.done .slip.ty { transition: transform 1.5s steps(24); transform: translateY(calc(-100% + 1.4em)); } /* its own height, less a bit: however short the name, its foot stays in the machine */
   .cp .paper-cv { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; }
   /* The machine sits on the bottom edge of the screen from the moment it shows, and the check comes up out of it. The browser holds it there (sticky), so it never wobbles. It can't rise past the line under the headline (--dock). */
   .dock { position: absolute; z-index: 2; left: 0; right: 0; top: var(--dock, 40%); bottom: 0; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; } .dock.over { z-index: 4; } .stand { position: sticky; bottom: 0; flex: none; height: 74px; } .cp.loose .stand { position: relative; }
@@ -1051,13 +1051,15 @@
   // eaters: while the section is pinned, vertical scroll slides the row of cards left
   if (!reduce) {
     const eatSec = document.getElementById('eaters'), track = document.getElementById('rail'), pin = eatSec.querySelector('.eaters-pin');
-    let travel = 0;
+    let travel = 0, early = 0; const lastLine = eatSec.querySelector('.eat-h.bottom');
     const slide = () => {
-      const span = eatSec.offsetHeight - pin.offsetHeight;
+      const span = eatSec.offsetHeight - pin.offsetHeight - early;
       const p = span > 0 ? Math.min(1, Math.max(0, -eatSec.getBoundingClientRect().top / span)) : 0;
       track.style.transform = `translate3d(${(-p * travel).toFixed(1)}px, 0, 0)`;
     };
-    const measure = () => { travel = Math.max(0, track.scrollWidth - innerWidth); eatSec.style.setProperty('--travel', travel + 'px'); slide(); };
+    const measure = () => { travel = Math.max(0, track.scrollWidth - innerWidth); eatSec.style.setProperty('--travel', travel + 'px');
+      const room = pin.getBoundingClientRect().bottom - lastLine.getBoundingClientRect().bottom, after = Math.min(90, Math.max(-90, (innerWidth <= 760 ? 84 : 108) - room)); early = Math.max(0, -after); eatSec.style.setProperty('--after', after.toFixed(1) + 'px'); slide(); }; // in a tall window the green slides up over the empty part, once the cards are done
+    document.fonts.ready.then(() => measure());
     measure();
     addEventListener('resize', measure);
     addEventListener('scroll', slide, { passive: true });
