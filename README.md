@@ -1,5 +1,7 @@
 # Goldi landing page concepts
 
+Demo site: https://order-goldi.github.io/goldi-landing-page/ (concept A only, built by `tools/build-demo.sh` and published on every push to `main`).
+
 Three directions for a new Goldi marketing homepage, built for critique. This is a
 standalone, non-git folder (like `goldi-parallax-showcase`). It touches no product
 repository, and nothing here is published anywhere.
